@@ -21,7 +21,7 @@ Morphe Manager untuk membuat APK yang dimodifikasi.
 Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam bahasa Inggris.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.2.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;Total 62 patch
+> **[v4.3.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.3.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 63 patch
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 patch</summary>
 <br>
@@ -57,7 +57,7 @@ Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam
 </details>
 
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 patch</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;43 patch</summary>
 <br>
 
 **🎯 Versi yang didukung:**
@@ -106,6 +106,7 @@ Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam
 | [[Premium] Hide premium unsend upsells](#premium-hide-premium-unsend-upsells) | Menghapus promosi Premium untuk batal kirim yang tersisa dari "Disable LINE Premium". Batal kirim biasa tetap berfungsi. |  |
 | [[Premium] Unlock app icons](#premium-unlock-app-icons) | Memungkinkan Anda memakai semua ikon aplikasi, termasuk ikon Premium dan ikon kolaborasi lama. Halaman Ikon aplikasi tetap ada di Pengaturan meskipun "Disable LINE Premium" aktif. |  |
 | [[Tab] Hide LINE TODAY tab](#tab-hide-line-today-tab) | Menghapus tab LINE TODAY (Berita) dari bilah bawah. |  |
+| [[Tab] Hide OpenChat tab](#tab-hide-openchat-tab) | Menghapus tab OpenChat dari bilah bawah. |  |
 | [[Tab] Hide Shopping tab](#tab-hide-shopping-tab) | Menghapus tab Belanja dari bilah bawah, termasuk Discover (逛逛) di Taiwan. |  |
 | [[Tab] Hide VOOM tab](#tab-hide-voom-tab) | Menghapus tab VOOM (dulu Linimasa) dari navigasi bawah utama. |  |
 | [[Tab] Hide Wallet tab](#tab-hide-wallet-tab) | Menghapus tab Dompet (LINE Pay) dari bilah bawah. |  |

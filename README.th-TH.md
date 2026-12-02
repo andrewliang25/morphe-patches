@@ -21,7 +21,7 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 คำอธิบายแพตช์สร้างและแปลโดยอัตโนมัติ ชื่อแพตช์ยังเป็นภาษาอังกฤษ
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.2.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 62 แพตช์
+> **[v4.3.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.3.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 63 แพตช์
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 แพตช์</summary>
 <br>
@@ -57,7 +57,7 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 </details>
 
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 แพตช์</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;43 แพตช์</summary>
 <br>
 
 **🎯 เวอร์ชันที่รองรับ:**
@@ -106,6 +106,7 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 | [[Premium] Hide premium unsend upsells](#premium-hide-premium-unsend-upsells) | ลบข้อเสนอ Premium สำหรับการยกเลิกการส่งที่ "Disable LINE Premium" ทิ้งไว้ การยกเลิกการส่งแบบปกติยังใช้ได้ |  |
 | [[Premium] Unlock app icons](#premium-unlock-app-icons) | ให้คุณใช้ไอคอนแอปได้ทุกแบบ รวมถึงไอคอน Premium และไอคอนคอลแลบเก่า หน้าไอคอนแอปยังอยู่ในการตั้งค่าแม้เปิด "Disable LINE Premium" |  |
 | [[Tab] Hide LINE TODAY tab](#tab-hide-line-today-tab) | ลบแท็บ LINE TODAY (ข่าว) ออกจากแถบด้านล่าง |  |
+| [[Tab] Hide OpenChat tab](#tab-hide-openchat-tab) | ลบแท็บโอเพนแชทออกจากแถบด้านล่าง |  |
 | [[Tab] Hide Shopping tab](#tab-hide-shopping-tab) | ลบแท็บช้อปปิ้งออกจากแถบด้านล่าง รวมถึง Discover (逛逛) ในไต้หวัน |  |
 | [[Tab] Hide VOOM tab](#tab-hide-voom-tab) | ลบแท็บ VOOM (เดิมคือไทม์ไลน์) ออกจากแถบนำทางหลักด้านล่าง |  |
 | [[Tab] Hide Wallet tab](#tab-hide-wallet-tab) | ลบแท็บกระเป๋าเงิน (LINE Pay) ออกจากแถบด้านล่าง |  |
