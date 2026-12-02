@@ -10,7 +10,7 @@ import app.morphe.patcher.patch.bytecodePatch
 val hideOpenChatTabPatch = bytecodePatch(
     name = "[Tab] Hide OpenChat tab",
     description = "Removes the OpenChat tab from the bottom bar.",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_LINE)
 
