@@ -267,6 +267,9 @@ final class LineStrings {
         put("Hide Shopping tab", "ショッピングタブを非表示", "隱藏購物分頁",
                 "ซ่อนแท็บ Shopping",
                 "Sembunyikan tab Shopping");
+        put("Hide OpenChat tab", "オープンチャットタブを非表示", "隱藏社群分頁",
+                "ซ่อนแท็บโอเพนแชท",
+                "Sembunyikan tab OpenChat");
         put("Hide VOOM tab", "VOOM タブを非表示", "隱藏 VOOM 分頁",
                 "ซ่อนแท็บ VOOM",
                 "Sembunyikan tab VOOM");

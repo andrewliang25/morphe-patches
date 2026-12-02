@@ -125,6 +125,7 @@ final class LineSettingsScreen {
         boolean general = LineSettings.externalBrowserIncluded() || LineSettings.disableVoomIncluded()
                 || LineSettings.customFontIncluded() || LineSettings.blockAnalyticsIncluded();
         boolean tabs = LineSettings.hideTodayTabIncluded() || LineSettings.hideShoppingTabIncluded()
+                || LineSettings.hideOpenChatTabIncluded()
                 || LineSettings.hideVoomTabIncluded() || LineSettings.hideWalletTabIncluded();
         boolean buttons = LineSettings.hideAiFriendsIncluded() || LineSettings.hideCommunityButtonIncluded()
                 || LineSettings.hideCalendarIncluded() || LineSettings.hideEventsIncluded()
@@ -275,6 +276,9 @@ final class LineSettingsScreen {
             }
             if (LineSettings.hideShoppingTabIncluded()) {
                 content.addView(toggle(activity, LineSettings.HIDE_SHOPPING_TAB, "Hide Shopping tab", null, showRestart));
+            }
+            if (LineSettings.hideOpenChatTabIncluded()) {
+                content.addView(toggle(activity, LineSettings.HIDE_OPENCHAT_TAB, "Hide OpenChat tab", null, showRestart));
             }
             if (LineSettings.hideVoomTabIncluded()) {
                 content.addView(toggle(activity, LineSettings.HIDE_VOOM_TAB, "Hide VOOM tab", null, showRestart));
