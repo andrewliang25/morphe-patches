@@ -116,7 +116,7 @@ skips it while its switch in "Andrew's Patch Setting" is on (`skipTab` in `line/
 | `CHAT` | `chatlist` | — | always | — |
 | `COMMERCE` | `commercetab` | `gnb_commerce` — "Shopping" / ja **ショッピング** | `function.maintab.commercetab` (JP) | **[Tab] Hide Shopping tab** |
 | `COMMERCE_TW` | `commercetwtab` | `tw_commerce_tab_gnb` — "Discover" / zh-TW **逛逛** | `function.maintab.commercetwtab` (TW) | **[Tab] Hide Shopping tab** |
-| `SQUARE` | `squaretab` | — | `rm5.b.C()` | — |
+| `SQUARE` | `squaretab` | `access_chatstab_button_openchat` — "OpenChat" | `rm5.b.C()` (`n76.b.B()` in 26.19.0) | **[Tab] Hide OpenChat tab** |
 | `TIMELINE` | `timeline` | — | `db0.k0.a(m2)` | [Tab] Hide VOOM tab |
 | `NEWS` / `NEWS_ROW` | `newstab` / `newsrowtab` | — | `s28.a.b()` / `kc3.d.a()` | [Tab] Hide LINE TODAY tab |
 | `CALL` | `call` | — | `y28.d.c()` | — |
@@ -166,6 +166,21 @@ tab (`xy7.g` → `R.id.bnb_*`), so an absent entry never renders.
 disassembly: both pairs gone, `if-eqz`/`goto` skeletons and the `SQUARE`/`TIMELINE` pairs intact,
 whole-dex branch-offset sweep clean, all four tab patches coexisting under the full bundle. Then
 **device-confirmed in JP on `v1.7.0-dev.1`** (2026-08-20, reporter of issue #59).
+
+**The OpenChat tab is region-gated too, but can be tested from TW by force.** On a TW account
+(26.19.0, 2026-12-02) a probe logged `COMMERCE_TW` gate `true` and `SQUARE` gate `false`. So
+`n76.b.B()` (`pc6.a.B()` = server flag `u2.g0()` && `l()`) turns the tab off on TW, and 逛逛 is not
+the only reason it is missing. Forcing the `COMMERCE_TW` gate false and the `SQUARE` gate true shows
+a working OpenChat tab with the joined OpenChats. *[Tab] Hide OpenChat tab* removed it with the
+switch on and brought it back with the switch off (device-confirmed with the forced gates).
+
+**OpenChat tab ▸ + ▸ Your chats is a server web page, not app code.** The + menu (`jk6/x`) calls
+`jk6.g.i()`, which opens the URL in server key `function.square.tab.yourchat_url`
+(`n76.b.S()` → `nh5.u2.Q()`) through `nf6.a0.i(...)`. The "Your OpenChats" page (Joined / Pending,
+an ad card, "Recommended for you") is that page, so its text is in no `strings.xml` and
+*[Ad] Hide ad views* cannot reach its ad. On TW the key is empty and the row does nothing.
+`SquareGroupListWithJoinRequestActivity` is "Manage join requests", not this page. Not patched: the
+only clean lever is to remove the row, which also removes the Pending list.
 
 **A region-gated patch needs a pre-release and a tester in the region — plan for it.** Land on `dev`,
 point the reporter at the auto-published pre-release tag, and hold the `dev → main` merge for a
