@@ -1,3 +1,9 @@
+## [4.3.0-dev.2](https://github.com/andrewliang25/morphe-patches/compare/v4.3.0-dev.1...v4.3.0-dev.2) (2026-12-05)
+
+### 🚀 Updated App Support
+
+* **LINE:** add support for LINE 26.19.2 ([d1e4505](https://github.com/andrewliang25/morphe-patches/commit/d1e4505d4a53de0475e2012b520131affb8cb9e8))
+
 ## [4.3.0-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v4.2.0...v4.3.0-dev.1) (2026-12-02)
 
 ### ✨ New Features
