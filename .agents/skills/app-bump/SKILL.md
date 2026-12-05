@@ -102,6 +102,10 @@ notes for your app at the end of this file before step 1.
   between `L` and the prefix of a JVM descriptor, so `\bfg1/` skips every `Lfg1/…;`. Map each
   `(prefix, member)` pair in a single pass through a lookup table.
 - **R8 reorders two reads in one method.** Two `fieldAccess` filters match in program order, so a swap breaks the fingerprint while both fields still exist (26.19.0, `UNAVAILABLE` and `NOT_SUBSCRIBED`). Keep the one filter that is unique, and drop the other.
+- **R8 can merge a lambda with other lambdas.** The merged `invoke` starts with a `packed-switch` on
+  a field, and the old body becomes one case (26.19.2, the App icon list parse). A patch that
+  expects a fixed instruction at index 0 breaks. Find the instruction by its shape before the
+  first match of the fingerprint.
 - **A `methodOrNull` site that drifts** applies with no error. Only the method diff of step 5 shows
   it.
 - **Injected smali must not name an obfuscated class.** The patch applies, and the call points at a

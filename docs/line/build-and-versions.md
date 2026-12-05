@@ -2,7 +2,7 @@
 
 The supported LINE versions, the anchors that survive a version bump, and the offline build and apply recipe. See [README.md](README.md) for the other LINE docs.
 
-## Supported versions (26.16.0, 26.17.1, 26.18.2 and 26.19.0)
+## Supported versions (26.16.0, 26.17.1, 26.18.2, 26.19.0 and 26.19.2)
 
 26.16.0 needs Android 11 (API 30), so it is the version for Android 11 and 12. 26.17.1 needs
 Android 12L (API 32), and so does 26.18.2. The versions cover the same phones that 26.14.0, 26.15.1 and 26.16.0
@@ -17,6 +17,7 @@ and its `minSdk`. All splits of a LINE bundle share one `versionCode`, so the si
 | 26.17.1 | 261710173 | 32 |
 | 26.18.2 | 261820153 | 32 |
 | 26.19.0 | 261900178 | 30 |
+| 26.19.2 | 261920183 | 30 |
 
 Each fingerprint must match every version, so no patch has a table of names per version. Each
 anchor is a name that R8 keeps:
@@ -59,6 +60,13 @@ dex with the original dex method by method:
 26.19.0 changed 105 LINE methods, 26.16.0 changed 107, and 26.17.1 and 26.18.2 changed 106. On
 26.18.2 the changed methods were the same as those of the released v4.2.0-dev.1 bundle. The one
 26.19.0 method above the expected 104 was not traced.
+
+On the 26.19.2 bump, 26.19.0 and 26.19.2 each changed 104 LINE methods, with the same edits.
+26.16.0 changed 107, and 26.17.1 and 26.18.2 changed 106. On 26.19.0 the changed methods were the
+same as those of the released v4.3.0-dev.1 bundle. 26.19.2 has the same minSdk (30) as 26.19.0.
+Only *Unlock app icons* broke: R8 merged its list parse lambda with another lambda behind a
+`packed-switch`. `COMPATIBILITY_LINE_VOOM` keeps the targets before 26.19.0, so a new version
+needs no edit there.
 
 On the 26.18.2 bump, 26.17.1 and 26.18.2 each changed 105 LINE methods, and 26.16.0 changed 106. On
 26.16.0 and 26.17.1 the changed methods and their edits were the same as those of the released
