@@ -1,3 +1,13 @@
+## [4.3.0](https://github.com/andrewliang25/morphe-patches/compare/v4.2.0...v4.3.0) (2026-12-05)
+
+### ✨ New Features
+
+* **LINE - Hide OpenChat tab:** remove the OpenChat tab from the bottom bar ([#284](https://github.com/andrewliang25/morphe-patches/issues/284)) ([bcd3d3b](https://github.com/andrewliang25/morphe-patches/commit/bcd3d3b9778fb16896a9fcb091903764560f3892))
+
+### 🚀 Updated App Support
+
+* **LINE:** add support for LINE 26.19.2 ([d1e4505](https://github.com/andrewliang25/morphe-patches/commit/d1e4505d4a53de0475e2012b520131affb8cb9e8))
+
 ## [4.3.0-dev.2](https://github.com/andrewliang25/morphe-patches/compare/v4.3.0-dev.1...v4.3.0-dev.2) (2026-12-05)
 
 ### 🚀 Updated App Support
