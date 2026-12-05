@@ -79,7 +79,7 @@ internal object EligibleToStringFingerprint : Fingerprint(
 
 /**
  * The parse lambda of the App icon list (`pf5.i.invoke` in 26.17.1). It gets the JSON of the
- * server's `/app-icons` answer as a String (`check-cast p1, String` first) and decodes it. In a
+ * server's `/app-icons` answer as a String (`check-cast p1, String`) and decodes it. In a
  * beta build it also logs the JSON with the tag "CustomAppIcon".
  */
 internal object AppIconListParseFingerprint : Fingerprint(

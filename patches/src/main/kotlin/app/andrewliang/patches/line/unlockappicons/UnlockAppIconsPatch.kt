@@ -66,13 +66,19 @@ val unlockAppIconsPatch = bytecodePatch(
         if (featureRegister > 15) throw PatchException("app icons: the feature is in v$featureRegister")
 
         // Lever 3: the App icon list gets the collaboration icons that ship in the APK but that the
-        // server does not list. The first instruction casts p1 to String, so the JSON is in p1 after it.
+        // server does not list. The parse casts p1 to String before "RELEASE", so the JSON is in p1
+        // after the cast. R8 can merge the lambda with others behind a switch, so find the cast.
         val listParse = AppIconListParseFingerprint.method
-        if (listParse.getInstruction(0).opcode != Opcode.CHECK_CAST) {
-            throw PatchException("app icons: the list parse does not start with a cast of the JSON")
-        }
         val jsonRegister = listParse.implementation!!.registerCount - 1
         if (jsonRegister > 15) throw PatchException("app icons: the JSON is in v$jsonRegister")
+        val jsonCast = listParse.implementation!!.instructions
+            .take(AppIconListParseFingerprint.instructionMatches.first().index)
+            .indexOfFirst { instruction ->
+                instruction.opcode == Opcode.CHECK_CAST &&
+                    (instruction as OneRegisterInstruction).registerA == jsonRegister &&
+                    ((instruction as ReferenceInstruction).reference as TypeReference).type == "Ljava/lang/String;"
+            }
+        if (jsonCast < 0) throw PatchException("app icons: the list parse does not cast the JSON")
 
         // Every lookup is resolved. The patch mutates from this point.
         gate.addInstructions(
@@ -96,7 +102,7 @@ val unlockAppIconsPatch = bytecodePatch(
         )
 
         listParse.addInstructions(
-            1,
+            jsonCast + 1,
             """
                 invoke-static {p1}, Lapp/andrewliang/extension/AppIcons;->addBundledIcons(Ljava/lang/String;)Ljava/lang/String;
                 move-result-object p1
