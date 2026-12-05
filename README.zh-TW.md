@@ -21,7 +21,7 @@ Morphe Manager 套用，產生修改過的 APK。
 修補程式的說明由程式自動產生並翻譯。修補程式的名稱維持英文。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.2.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;共 62 個修補
+> **[v4.3.0-dev.2](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.3.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 63 個修補
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 個修補</summary>
 <br>
@@ -57,13 +57,13 @@ Morphe Manager 套用，產生修改過的 APK。
 </details>
 
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 個修補</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;43 個修補</summary>
 <br>
 
 **🎯 支援版本:**
 
-| 26.16.0 | 26.17.1 | 26.18.2 | 26.19.0 |
-| :---: | :---: | :---: | :---: |
+| 26.16.0 | 26.17.1 | 26.18.2 | 26.19.0 | 26.19.2 |
+| :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;修補 | 📜&nbsp;說明 | ⚙️&nbsp;選項 |
 |----------|----------------|-----------|
@@ -106,6 +106,7 @@ Morphe Manager 套用，產生修改過的 APK。
 | [[Premium] Hide premium unsend upsells](#premium-hide-premium-unsend-upsells) | 移除「停用 LINE Premium」所遺留的 Premium 收回訊息推銷。一般收回訊息仍可使用。 |  |
 | [[Premium] Unlock app icons](#premium-unlock-app-icons) | 讓你使用所有應用程式圖示，包括 Premium 與舊的合作圖示。即使開啟「停用 LINE Premium」，「設定」中仍會保留應用程式圖示頁面。 |  |
 | [[Tab] Hide LINE TODAY tab](#tab-hide-line-today-tab) | 移除底部列的 LINE TODAY（新聞）分頁。 |  |
+| [[Tab] Hide OpenChat tab](#tab-hide-openchat-tab) | 移除底部列的社群分頁。 |  |
 | [[Tab] Hide Shopping tab](#tab-hide-shopping-tab) | 移除底部列的購物分頁，包括台灣的逛逛。 |  |
 | [[Tab] Hide VOOM tab](#tab-hide-voom-tab) | 移除主底部導覽列的 VOOM（前身為貼文串）分頁。 |  |
 | [[Tab] Hide Wallet tab](#tab-hide-wallet-tab) | 移除底部列的錢包（LINE Pay）分頁。 |  |

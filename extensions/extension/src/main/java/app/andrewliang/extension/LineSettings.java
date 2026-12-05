@@ -37,6 +37,7 @@ public final class LineSettings {
     static final String DISABLE_VOOM = "disable_voom";
     static final String HIDE_TODAY_TAB = "hide_today_tab";
     static final String HIDE_SHOPPING_TAB = "hide_shopping_tab";
+    static final String HIDE_OPENCHAT_TAB = "hide_openchat_tab";
     static final String HIDE_VOOM_TAB = "hide_voom_tab";
     static final String HIDE_WALLET_TAB = "hide_wallet_tab";
     static final String HIDE_AI_FRIENDS = "hide_ai_friends";
@@ -94,6 +95,10 @@ public final class LineSettings {
 
     public static boolean hideShoppingTab() {
         return isOn(HIDE_SHOPPING_TAB);
+    }
+
+    public static boolean hideOpenChatTab() {
+        return isOn(HIDE_OPENCHAT_TAB);
     }
 
     public static boolean hideVoomTab() {
@@ -284,6 +289,10 @@ public final class LineSettings {
     }
 
     static boolean hideShoppingTabIncluded() {
+        return false;
+    }
+
+    static boolean hideOpenChatTabIncluded() {
         return false;
     }
 

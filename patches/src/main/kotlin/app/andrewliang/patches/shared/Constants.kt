@@ -48,6 +48,11 @@ object Constants {
                 versionCode = 261900178,
                 minSdk = 30,
             ),
+            AppTarget(
+                version = "26.19.2",
+                versionCode = 261920183,
+                minSdk = 30,
+            ),
         ),
     )
 
@@ -57,7 +62,7 @@ object Constants {
         packageName = COMPATIBILITY_LINE.packageName!!,
         apkFileType = COMPATIBILITY_LINE.apkFileType,
         appIconColor = COMPATIBILITY_LINE.appIconColor,
-        targets = COMPATIBILITY_LINE.targets.filter { it.version != "26.19.0" },
+        targets = COMPATIBILITY_LINE.targets.filter { it.version!! < "26.19.0" },
     )
 
     /**

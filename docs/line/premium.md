@@ -246,7 +246,7 @@ The patch has three levers, and all read the switch `unlock_app_icons` (default 
 |---|---|---|
 | App icon gate | `hf5.t.c()` / `ce5.s.c()` | The result of the first `()Z` interface call (the Premium market flag `z()`) becomes `z() \|\| switch`. The server flag and the region check stay. |
 | Eligibility check | `bg3.m.A(sg3.c, Continuation)` / `be3.k.j(se3.b, Continuation)` (26.19.0: `gl3.o.e(wl3.c, Continuation)`) | At entry, for `APP_ICON` only, it returns the `Eligible` object (`sg3.i$b.a`). Other features keep LINE's answer. |
-| List parse | `pf5.i.invoke` / `ke5.i.invoke` | After `check-cast p1, String`, `AppIcons.addBundledIcons` adds one `collaboration` item for each launcher alias named `collaboration_*` that no section lists. Its `iconUrl` is `android.resource://<package>/<icon id of the alias>`, which Coil (`jl.g$a`) draws. |
+| List parse | `pf5.i.invoke` / `ke5.i.invoke` (26.19.2: `va2.b.invoke`) | After `check-cast p1, String`, `AppIcons.addBundledIcons` adds one `collaboration` item for each launcher alias named `collaboration_*` that no section lists. Its `iconUrl` is `android.resource://<package>/<icon id of the alias>`, which Coil (`jl.g$a`) draws. |
 
 The gate also decides the startup rollback (`hf5.t$b`): while it returns false, LINE puts the
 default icon back. The eligibility check decides the Premium lock on Apply, and the early end date
@@ -256,7 +256,9 @@ Anchors: the gate is the only `()Z` method with `getProfile`, `String.toUpperCas
 and an interface `()Z` call. The eligibility check is the only two-argument method of the LYP facade
 that reads `NOT_SUBSCRIBED`. `Eligible` is the `toString` "Eligible" of a class that holds its own
 instance in a static field. The feature enum keeps its constant name `APP_ICON`. The list parse is
-the `invoke` method with the strings "RELEASE", "beta" and "CustomAppIcon". The extension reads the
+the `invoke` method with the strings "RELEASE", "beta" and "CustomAppIcon". In 26.19.2 R8 merged it
+with another lambda: a `packed-switch` comes first, and the parse is the fall-through case. So the
+patch looks for the String cast of p1 before "RELEASE", not at index 0. The extension reads the
 aliases from `PackageManager` (`GET_ACTIVITIES | MATCH_DISABLED_COMPONENTS`, entries with a
 `targetActivity`), so it needs no list of names.
 

@@ -21,7 +21,7 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 パッチの説明は自動で生成され、翻訳されます。パッチの名前は英語のままです。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.2.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;合計 62 件のパッチ
+> **[v4.3.0-dev.2](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.3.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;合計 63 件のパッチ
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 件のパッチ</summary>
 <br>
@@ -57,13 +57,13 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 </details>
 
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 件のパッチ</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;43 件のパッチ</summary>
 <br>
 
 **🎯 対応バージョン:**
 
-| 26.16.0 | 26.17.1 | 26.18.2 | 26.19.0 |
-| :---: | :---: | :---: | :---: |
+| 26.16.0 | 26.17.1 | 26.18.2 | 26.19.0 | 26.19.2 |
+| :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;パッチ | 📜&nbsp;説明 | ⚙️&nbsp;オプション |
 |----------|----------------|-----------|
@@ -106,6 +106,7 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 | [[Premium] Hide premium unsend upsells](#premium-hide-premium-unsend-upsells) | 「LINE プレミアムを無効にする」が残す、送信取消のプレミアム案内を削除します。通常の送信取消は引き続き使えます。 |  |
 | [[Premium] Unlock app icons](#premium-unlock-app-icons) | プレミアムや過去のコラボアイコンを含む、すべてのアプリアイコンを使えるようにします。「LINE プレミアムを無効にする」がオンでも、アプリアイコンのページは設定に残ります。 |  |
 | [[Tab] Hide LINE TODAY tab](#tab-hide-line-today-tab) | 下部バーから LINE TODAY(ニュース)タブを削除します。 |  |
+| [[Tab] Hide OpenChat tab](#tab-hide-openchat-tab) | 下部バーからオープンチャットタブを削除します。 |  |
 | [[Tab] Hide Shopping tab](#tab-hide-shopping-tab) | 下部バーからショッピングタブを削除します。台湾の逛逛(Discover)も含みます。 |  |
 | [[Tab] Hide VOOM tab](#tab-hide-voom-tab) | 下部のメインナビゲーションから VOOM(旧タイムライン)タブを削除します。 |  |
 | [[Tab] Hide Wallet tab](#tab-hide-wallet-tab) | 下部バーからウォレット(LINE Pay)タブを削除します。 |  |
