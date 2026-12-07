@@ -160,6 +160,17 @@ bisa mengubah ini, dan MicroG-RE tidak membantu.
 **Solusi sementara:** pasang dengan **Root Mount**, atau masuk dengan nomor telepon dan kata sandi,
 atau dengan kode QR.
 
+### LINE: masuk dengan Google, cadangan chat, dan peta memerlukan MicroG-RE resmi
+
+**Masalah:** *Restore Google login*, *Restore chat backup sign-in*, dan *Restore location maps*
+tidak berfungsi jika aplikasi lain memakai nama paket MicroG-RE (`app.revanced.android.gms`),
+misalnya ReVanced GmsCore lama.
+
+**Penyebab:** Patch ini mengirim token Google ke MicroG-RE, dan peta menjalankan kodenya di dalam
+LINE. Jadi patch hanya memakainya jika sertifikat tanda tangannya sama dengan rilis resmi.
+
+**Solusi sementara:** pasang MicroG-RE dari [rilis resminya](https://github.com/MorpheApp/MicroG-RE/releases).
+
 ### Facebook: aplikasi Meta lain tidak bisa dipasang (build yang ditandatangani ulang)
 
 **Masalah:** Jika **Facebook** yang di-patch terpasang, **Facebook Lite** dan **Messenger** gagal

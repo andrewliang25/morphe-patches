@@ -159,6 +159,16 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 **วิธีแก้ชั่วคราว:** ติดตั้งแบบ **Root Mount** หรือเข้าสู่ระบบด้วยหมายเลขโทรศัพท์และรหัสผ่าน หรือด้วย
 QR code
 
+### LINE: การเข้าสู่ระบบ Google, การสำรองแชท และแผนที่ ต้องใช้ MicroG-RE ทางการ
+
+**ปัญหา:** *Restore Google login*, *Restore chat backup sign-in* และ *Restore location maps* จะไม่ทำงาน
+เมื่อแอปอื่นใช้ชื่อแพ็กเกจของ MicroG-RE (`app.revanced.android.gms`) เช่น ReVanced GmsCore รุ่นเก่า
+
+**สาเหตุ:** แพตช์เหล่านี้ส่งโทเค็นของ Google ไปให้ MicroG-RE และแผนที่จะรันโค้ดของมันใน LINE
+จึงใช้งานเฉพาะเมื่อใบรับรองการเซ็นตรงกับรุ่นทางการเท่านั้น
+
+**วิธีแก้ชั่วคราว:** ติดตั้ง MicroG-RE จาก[รุ่นทางการ](https://github.com/MorpheApp/MicroG-RE/releases)
+
 ### Facebook: ติดตั้งแอปอื่นของ Meta ไม่ได้ (บิลด์ที่เซ็นใหม่)
 
 **ปัญหา:** เมื่อติดตั้ง **Facebook** ที่ใส่แพตช์แล้ว **Facebook Lite** และ **Messenger** จะติดตั้งไม่สำเร็จ

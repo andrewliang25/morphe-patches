@@ -157,6 +157,17 @@ change this, and MicroG-RE does not help.
 **Workaround:** use a **Root Mount** install, or sign in with your phone number and password or a
 QR code.
 
+### LINE: Google sign-in, chat backup and maps need the official MicroG-RE
+
+**What:** *Restore Google login*, *Restore chat backup sign-in* and *Restore location maps* do
+nothing when another app uses MicroG-RE's package name (`app.revanced.android.gms`), for example
+the old ReVanced GmsCore.
+
+**Why:** These patches send Google tokens to MicroG-RE, and maps run its code inside LINE. So they
+use it only when its signing certificate is the one of the official release.
+
+**Workaround:** install MicroG-RE from its [official releases](https://github.com/MorpheApp/MicroG-RE/releases).
+
 ### Facebook: other Meta apps do not install (re-signed builds)
 
 **What:** With a patched **Facebook** installed, **Facebook Lite** and **Messenger** fail to install

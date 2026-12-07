@@ -7,8 +7,9 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * The Japanese, Traditional Chinese, Thai and Indonesian text of {@link LineSettingsScreen}, keyed
- * by the English text. The words follow LINE's own ja, zh-rTW, th and in strings.
+ * The Japanese, Traditional Chinese, Thai and Indonesian text of {@link LineSettingsScreen} and of
+ * the {@link MicrogRe} messages, keyed by the English text. The settings words follow LINE's own
+ * ja, zh-rTW, th and in strings.
  *
  * <p>The language is the locale of the Activity. LINE applies its own Language setting to that
  * locale, so the screen follows LINE and not only the phone. Any other language, and any text
@@ -55,6 +56,18 @@ final class LineStrings {
                 "這個版本中沒有可切換的修補程式。",
                 "ไม่มีแพตช์ในบิลด์นี้ที่มีสวิตช์",
                 "Tidak ada patch di build ini yang punya sakelar.");
+
+        put(MicrogRe.NOT_INSTALLED,
+                "MicroG-RE がインストールされていません。",
+                "尚未安裝 MicroG-RE。",
+                "ยังไม่ได้ติดตั้ง MicroG-RE",
+                "MicroG-RE belum terpasang.");
+
+        put(MicrogRe.NOT_TRUSTED,
+                "この MicroG-RE は信頼できません。GitHub から公式リリースをインストールしてください。",
+                "無法信任這個 MicroG-RE。請從 GitHub 安裝官方版本。",
+                "MicroG-RE นี้ไม่น่าเชื่อถือ ติดตั้งรุ่นทางการจาก GitHub",
+                "MicroG-RE ini tidak tepercaya. Pasang rilis resminya dari GitHub.");
 
         put("Chats", "トーク", "聊天",
                 "แชท",
