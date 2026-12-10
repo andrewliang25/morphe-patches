@@ -1,3 +1,9 @@
+## [4.3.1-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v4.3.0...v4.3.1-dev.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **LINE - Keep unsent messages:** show "Read" only for members who read before the unsend ([510359b](https://github.com/andrewliang25/morphe-patches/commit/510359bb79bd61acf6ab1875d9d7e53a92d87bb6))
+
 ## [4.3.0](https://github.com/andrewliang25/morphe-patches/compare/v4.2.0...v4.3.0) (2026-12-05)
 
 ### ✨ New Features
