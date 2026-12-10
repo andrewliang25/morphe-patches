@@ -157,6 +157,17 @@ change this, and MicroG-RE does not help.
 **Workaround:** use a **Root Mount** install, or sign in with your phone number and password or a
 QR code.
 
+### LINE: Google sign-in, chat backup and maps need the official MicroG-RE
+
+**What:** *Restore Google login*, *Restore chat backup sign-in* and *Restore location maps* do
+nothing when another app uses MicroG-RE's package name (`app.revanced.android.gms`), for example
+the old ReVanced GmsCore.
+
+**Why:** These patches send Google tokens to MicroG-RE, and maps run its code inside LINE. So they
+use it only when its signing certificate is the one of the official release.
+
+**Workaround:** install MicroG-RE from its [official releases](https://github.com/MorpheApp/MicroG-RE/releases).
+
 ### Facebook: other Meta apps do not install (re-signed builds)
 
 **What:** With a patched **Facebook** installed, **Facebook Lite** and **Messenger** fail to install
@@ -170,7 +181,7 @@ signature. A patched build is re-signed. The same conflict occurs in [patched-ap
 ## 🙏 Special thanks
 
 - [@f870103](https://github.com/f870103) — lent a LINE account for tests, and found the redirect URL of the LINE Pay app.
-- [@uta-a](https://github.com/uta-a) — the Google login fix, some Agent i entries of "Hide Agent i buttons" and "Show who read messages" take their idea from [linimal](https://github.com/uta-a/linimal).
+- [@uta-a](https://github.com/uta-a) — the Google login fix, the official MicroG-RE certificate check, some Agent i entries of "Hide Agent i buttons" and "Show who read messages" take their idea from [linimal](https://github.com/uta-a/linimal).
 - [@SapitoSucio](https://github.com/SapitoSucio) — some features and implementations here take their idea from [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches).
 - [@SysAdminDoc](https://github.com/SysAdminDoc) — found in [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) that some story and reel downloads saved with no sound.
 

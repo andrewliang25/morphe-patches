@@ -20,7 +20,7 @@ import android.util.Log;
  * MicroG-RE's {@link Context}, whose bundled MapLibre/VTM renderer validates no key and no
  * signature. MicroG-RE added Maps support for exactly this redirect.
  *
- * <p>Returns {@code null} when MicroG-RE is not installed, which makes the patch a no-op: LINE
+ * <p>Returns {@code null} when the official MicroG-RE is not installed, which makes the patch a no-op: LINE
  * falls through to its original body and keeps talking to real Play Services. Only the maps module
  * context is redirected — {@code DynamiteModule} itself is untouched, so ads, ML Kit and TFLite
  * still load from Play Services.
@@ -30,9 +30,6 @@ public final class LocationMaps {
     private LocationMaps() {}
 
     private static final String TAG = "AndrewLineMaps";
-
-    /** MicroG-RE's applicationId. Its namespace stays {@code com.google.android.gms}. */
-    private static final String MICROG_PACKAGE = "app.revanced.android.gms";
 
     /**
      * The class LINE loads by name out of the module context. MicroG-RE keeps this exact name on
@@ -61,12 +58,18 @@ public final class LocationMaps {
         if (context == null) return null;
         tried = true;
 
+        // The code of this package runs inside LINE, so it must be the official build.
+        if (!MicrogRe.isTrusted()) {
+            Log.i(TAG, "Leaving maps on Play Services.");
+            return null;
+        }
+
         try {
             // CONTEXT_INCLUDE_CODE loads MicroG-RE's classes and native libraries into LINE's
             // process, which is where the renderer has to run. IGNORE_SECURITY is required
             // because the two apps are signed with different certificates.
             Context microG = context.createPackageContext(
-                MICROG_PACKAGE,
+                MicrogRe.PACKAGE,
                 Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY
             );
 
