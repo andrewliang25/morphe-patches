@@ -1,3 +1,9 @@
+## [4.4.0-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v4.3.1-dev.1...v4.4.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* **LINE:** use MicroG-RE only when it is the official release ([8862611](https://github.com/andrewliang25/morphe-patches/commit/8862611d1f73de0ca64d5a3b627ebd6b9fd796bd))
+
 ## [4.3.1-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v4.3.0...v4.3.1-dev.1) (2026-12-10)
 
 ### 🐛 Bug Fixes
