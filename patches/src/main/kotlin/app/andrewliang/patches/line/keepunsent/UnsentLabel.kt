@@ -24,8 +24,9 @@ private const val OBJECT = "Ljava/lang/Object;"
 private const val TEXT_VIEW = "Landroid/widget/TextView;"
 private const val VIEW = "Landroid/view/View;"
 
-/** The field that the patch adds to the view data class. The extension reads it by this name. */
+/** The fields that the patch adds to the view data class. The extension reads them by these names. */
 private const val MARK_FIELD = "andrewUnsent"
+private const val READERS_FIELD = "andrewUnsentReaders"
 
 private val INSTANCE_FIELD_READS = setOf(
     Opcode.IGET, Opcode.IGET_WIDE, Opcode.IGET_OBJECT, Opcode.IGET_BOOLEAN,
@@ -67,6 +68,11 @@ private fun BytecodePatchContext.addMarkField(viewDataType: String) {
     val viewData = mutableClassDefBy(viewDataType)
     viewData.fields.add(
         ImmutableField(viewDataType, MARK_FIELD, "Z", AccessFlags.PUBLIC.value, null, null, null)
+            .toMutable(),
+    )
+    // The number of members who had read the message when it was unsent. -1: not known.
+    viewData.fields.add(
+        ImmutableField(viewDataType, READERS_FIELD, "I", AccessFlags.PUBLIC.value, null, null, null)
             .toMutable(),
     )
 

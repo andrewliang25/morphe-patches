@@ -2,15 +2,25 @@ package app.andrewliang.extension;
 
 import android.content.res.ColorStateList;
 import android.content.res.Resources;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.text.SpannableStringBuilder;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
+import java.io.File;
 import java.lang.reflect.Field;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Helper for the "[Chat] Keep unsent messages" patch.
@@ -36,6 +46,13 @@ import java.util.WeakHashMap;
  *   <li>{@link #noteBound} and {@link #bindLabel} set the label when LINE binds the row.</li>
  * </ol>
  *
+ * <p>LINE shows "Read" from each member's read range, which moves forward with every new read.
+ * Without a fix, a kept message shows as read by members who read the chat after the unsend and
+ * never saw the message. So {@link #markUnsent} also saves the members who had read the message at the unsend, as
+ * a second key. {@link #bindLabel} limits LINE's "Read" label to them, and "Read by"
+ * ({@link GroupReaders}) lists only them. A row marked before this key existed keeps LINE's live
+ * read state.
+ *
  * <p>Best-effort: any failure is caught, and the message then shows no label.
  */
 public final class KeepUnsentMessages {
@@ -50,8 +67,18 @@ public final class KeepUnsentMessages {
     /** The {@code key\tvalue} pair that the mark adds to the {@code parameter} column. */
     private static final String PAIR = KEY + "\ttrue";
 
-    /** The field that the patch adds to LINE's message view data class. */
+    /**
+     * The metadata key that holds the members who had read the message when it was unsent: their
+     * mids, separated by commas. The value is empty when nobody had read it.
+     */
+    private static final String READERS_KEY = "ANDREW_UNSENT_READERS";
+
+    /** The fields that the patch adds to LINE's message view data class. */
     private static final String FIELD = "andrewUnsent";
+    private static final String READERS_FIELD = "andrewUnsentReaders";
+
+    /** The number of saved readers when the row has no {@link #READERS_KEY}. */
+    private static final int READERS_UNKNOWN = -1;
 
     /**
      * The tombstone types, i.e. exactly what {@code na8.c.g()}, the guard the patch skips, returns
@@ -60,25 +87,36 @@ public final class KeepUnsentMessages {
      */
     private static final String TYPES_ALREADY_UNSENT = "27, 28, 38";
 
+    /** The row that has this id. It must not be a tombstone. */
+    private static final String FIND =
+            "SELECT id, chat_id, server_id, from_mid FROM chat_history"
+                    + " WHERE (server_id = ? OR id = ?)"
+                    + " AND server_id IS NOT NULL"
+                    + " AND type NOT IN (" + TYPES_ALREADY_UNSENT + ")"
+                    + " LIMIT 1";
+
     /**
-     * Adds the mark to the row that has this id. The row must not be a tombstone, and must not have
-     * the mark already.
+     * Adds the pairs to the row that has this local id, if the row does not have the mark already.
+     * A second unsend of the same message keeps the readers of the first.
      *
-     * <p>An empty {@code parameter} gets the pair alone. A leading tab would shift every key and value
+     * <p>An empty {@code parameter} gets the pairs alone. A leading tab shifts every key and value
      * that LINE splits from the column by one.
      */
     private static final String MARK =
             "UPDATE chat_history SET parameter ="
                     + " CASE WHEN parameter IS NULL OR parameter = '' THEN ?"
                     + " ELSE parameter || char(9) || ? END"
-                    + " WHERE id = ("
-                    + "  SELECT id FROM chat_history"
-                    + "  WHERE (server_id = ? OR id = ?)"
-                    + "  AND server_id IS NOT NULL"
-                    + "  AND type NOT IN (" + TYPES_ALREADY_UNSENT + ")"
-                    + "  LIMIT 1)"
+                    + " WHERE id = ?"
                     + " AND instr(char(9) || ifnull(parameter, '') || char(9),"
                     + " char(9) || ? || char(9)) = 0";
+
+    /** LINE's read state database, next to the chat database. */
+    private static final String READ_DATABASE = "read_notification";
+
+    /** The members who read message M: the same rule as LINE's "Read N" count. */
+    private static final String READERS =
+            "SELECT DISTINCT member_id FROM read_message_range"
+                    + " WHERE chat_id = ? AND from_msg_id < ? AND to_msg_id >= ?";
 
     /**
      * Earlier versions of the patch added a notice row, "X unsent a message.", below each kept
@@ -117,12 +155,71 @@ public final class KeepUnsentMessages {
         if (db == null) return;
         migrateOldNotices(db);
         try {
-            db.execSQL(MARK, new Object[] {
-                    PAIR, PAIR, String.valueOf(messageId), Long.valueOf(messageId), KEY,
-            });
+            String id = String.valueOf(messageId);
+            long rowId;
+            String readers;
+            try (Cursor row = db.rawQuery(FIND, new String[] {id, id})) {
+                if (!row.moveToFirst()) return;
+                rowId = row.getLong(0);
+                readers = readersAt(db, row.getString(1), row.getString(2), row.getString(3));
+            }
+            String pairs = readers == null ? PAIR : PAIR + "\t" + READERS_KEY + "\t" + readers;
+            db.execSQL(MARK, new Object[] {pairs, pairs, Long.valueOf(rowId), KEY});
         } catch (Throwable t) {
             Log.w(TAG, "Could not mark the unsent message; it shows no label.", t);
         }
+    }
+
+    /**
+     * The members who have read the message now, without the sender, separated by commas. Null when
+     * the read state cannot be read: the row then keeps LINE's live read state.
+     *
+     * <p>LINE writes the read receipts of each sync operation before it runs the next one, so every
+     * read that came before this unsend is already in the table.
+     */
+    private static String readersAt(SQLiteDatabase chatDb, String chatId, String serverId, String sender) {
+        if (chatId == null || serverId == null) return null;
+        SQLiteDatabase db = null;
+        try {
+            File file = new File(new File(chatDb.getPath()).getParentFile(), READ_DATABASE);
+            if (!file.exists()) return null;
+            db = SQLiteDatabase.openDatabase(file.getPath(), null,
+                    SQLiteDatabase.OPEN_READONLY | SQLiteDatabase.NO_LOCALIZED_COLLATORS);
+            StringBuilder out = new StringBuilder();
+            try (Cursor cursor = db.rawQuery(READERS, new String[] {chatId, serverId, serverId})) {
+                while (cursor.moveToNext()) {
+                    String mid = cursor.getString(0);
+                    if (mid == null || mid.isEmpty() || mid.equals(sender)) continue;
+                    if (out.length() > 0) out.append(',');
+                    out.append(mid);
+                }
+            }
+            return out.toString();
+        } catch (Throwable t) {
+            Log.w(TAG, "Could not save who read the unsent message.", t);
+            return null;
+        } finally {
+            if (db != null) db.close();
+        }
+    }
+
+    /**
+     * The members saved by {@link #markUnsent}, from a row's {@code parameter} column. Null when the
+     * row has no saved readers.
+     */
+    static Set<String> savedReaders(String parameter) {
+        if (parameter == null) return null;
+        String[] parts = parameter.split("\t", -1);
+        for (int i = 0; i + 1 < parts.length; i += 2) {
+            if (READERS_KEY.equals(parts[i])) return readersOf(parts[i + 1]);
+        }
+        return null;
+    }
+
+    private static Set<String> readersOf(String value) {
+        if (value == null) return null;
+        if (value.isEmpty()) return Collections.emptySet();
+        return new LinkedHashSet<>(Arrays.asList(value.split(",")));
     }
 
     /**
@@ -142,8 +239,11 @@ public final class KeepUnsentMessages {
 
     // ---- From the database to the view data ----
 
-    /** The mark that {@link #noteMetadata} read, until {@link #attach} takes it. */
-    private static final ThreadLocal<Boolean> PENDING = new ThreadLocal<>();
+    /**
+     * The number of saved readers of the marked message that {@link #noteMetadata} read, or
+     * {@link #READERS_UNKNOWN}, until {@link #attach} takes it. No value: the message has no mark.
+     */
+    private static final ThreadLocal<Integer> PENDING = new ThreadLocal<>();
 
     /**
      * Called at the start of LINE's view data builder. It clears a mark that a failed build left,
@@ -161,7 +261,13 @@ public final class KeepUnsentMessages {
     public static void noteMetadata(Object metadata) {
         try {
             Map<?, ?> map = mapOf(metadata);
-            PENDING.set(map != null && "true".equals(map.get(KEY)));
+            if (map == null || !"true".equals(map.get(KEY))) {
+                PENDING.remove();
+                return;
+            }
+            Object value = map.get(READERS_KEY);
+            Set<String> readers = value instanceof String ? readersOf((String) value) : null;
+            PENDING.set(readers == null ? READERS_UNKNOWN : readers.size());
         } catch (Throwable t) {
             PENDING.remove();
         }
@@ -169,11 +275,12 @@ public final class KeepUnsentMessages {
 
     /** Called with the view data object that the builder just made. */
     public static void attach(Object viewData) {
-        Boolean unsent = PENDING.get();
+        Integer readers = PENDING.get();
         PENDING.remove();
-        if (viewData == null || unsent == null || !unsent) return;
+        if (viewData == null || readers == null) return;
         try {
             markField(viewData.getClass()).setBoolean(viewData, true);
+            readersField(viewData.getClass()).setInt(viewData, readers);
         } catch (Throwable t) {
             Log.w(TAG, "Could not mark the view data.", t);
         }
@@ -196,15 +303,29 @@ public final class KeepUnsentMessages {
         }
     }
 
+    private static int readers(Object viewData) {
+        try {
+            return readersField(viewData.getClass()).getInt(viewData);
+        } catch (Throwable t) {
+            return READERS_UNKNOWN;
+        }
+    }
+
     private static volatile Field markField;
+    private static volatile Field readersField;
 
     private static Field markField(Class<?> type) throws NoSuchFieldException {
-        Field field = markField;
-        if (field == null || field.getDeclaringClass() != type) {
-            field = type.getDeclaredField(FIELD);
-            field.setAccessible(true);
-            markField = field;
-        }
+        return markField = field(markField, type, FIELD);
+    }
+
+    private static Field readersField(Class<?> type) throws NoSuchFieldException {
+        return readersField = field(readersField, type, READERS_FIELD);
+    }
+
+    private static Field field(Field cached, Class<?> type, String name) throws NoSuchFieldException {
+        if (cached != null && cached.getDeclaringClass() == type) return cached;
+        Field field = type.getDeclaredField(name);
+        field.setAccessible(true);
         return field;
     }
 
@@ -274,6 +395,7 @@ public final class KeepUnsentMessages {
                 ColorStateList red = red(label.getResources(), label.getContext().getPackageName());
                 if (red != null) label.setTextColor(red);
                 label.setVisibility(View.VISIBLE);
+                limitRead(label, readers(viewData));
             } else {
                 Saved saved = SAVED.remove(label);
                 if (saved != null) {
@@ -284,6 +406,45 @@ public final class KeepUnsentMessages {
         } catch (Throwable t) {
             Log.w(TAG, "Could not set the unsent label.", t);
         }
+    }
+
+    /** The first number in a "Read N" label. */
+    private static final Pattern NUMBER = Pattern.compile("[0-9]+");
+
+    private static int readCountId;
+
+    /**
+     * Limits LINE's "Read" label of a kept message to the members who had read it when it was
+     * unsent. LINE sets the label again each time it binds the row, before this runs, so a reused
+     * row needs no restore.
+     *
+     * <p>The "Read" label is next to the "Edited" label, in the same container, on sent rows only.
+     * No saved reader: the label goes, and the dot before it with it. In a group, the number becomes
+     * the number of saved readers. A 1:1 chat label ("Read") has no number and stays.
+     */
+    private static void limitRead(TextView label, int readers) {
+        if (readers == READERS_UNKNOWN || !(label.getParent() instanceof ViewGroup)) return;
+        if (readCountId == 0) {
+            readCountId = label.getResources().getIdentifier(
+                    "chat_ui_row_read_count", "id", label.getContext().getPackageName());
+        }
+        View view = readCountId == 0 ? null : ((ViewGroup) label.getParent()).findViewById(readCountId);
+        if (!(view instanceof TextView) || view.getVisibility() != View.VISIBLE) return;
+        TextView read = (TextView) view;
+        if (readers == 0) {
+            read.setVisibility(View.GONE);
+            return;
+        }
+        CharSequence text = read.getText();
+        Matcher number = NUMBER.matcher(text);
+        if (!number.find() || number.group().length() > 4
+                || Integer.parseInt(number.group()) <= readers) {
+            return;
+        }
+        // Replace only the number, so that LINE's spans on the text stay.
+        SpannableStringBuilder limited = new SpannableStringBuilder(text);
+        limited.replace(number.start(), number.end(), String.valueOf(readers));
+        read.setText(limited);
     }
 
     private static volatile Field labelField;
