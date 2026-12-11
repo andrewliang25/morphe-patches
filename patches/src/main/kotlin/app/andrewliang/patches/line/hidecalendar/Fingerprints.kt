@@ -6,6 +6,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
@@ -34,6 +35,22 @@ internal object CalendarButtonFingerprint : Fingerprint(
             location = MatchAfterImmediately(),
         ),
     ),
+)
+
+/**
+ * The older Chats-tab header (ChatListFragment, used on a sub-device) builds every button status
+ * in this method. It creates the calendar status ([LegacyHeaderCalendarStatusFingerprint]) and
+ * then reads the calendar availability flag as `invoke-interface …()Z` + `move-result`.
+ */
+internal object LegacyHeaderButtonsFingerprint : Fingerprint(
+    filters = listOf(string("onCreateChatHeaderButtonClicked()V")),
+)
+
+/** The calendar button status of the older Chats-tab header. Its constructor loads the icon. */
+internal object LegacyHeaderCalendarStatusFingerprint : Fingerprint(
+    name = "<init>",
+    returnType = "V",
+    filters = listOf(literal({ resourceId("drawable", "chat_tab_ui_header_calendar") })),
 )
 
 /**

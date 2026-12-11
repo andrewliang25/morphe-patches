@@ -111,6 +111,19 @@ PLUS_MENU` — names survive obfuscation). Buttons are `sget-object <q11.q const
 `CALENDAR`. To hide a header button, remove its `sget`+`add` pair (see "[Chat] Hide calendar buttons" header
 row, and the sibling "[Chat] Hide community button" which targets `OPEN_CHAT`).
 
+**Older header (sub-device).** On a sub-device, the Chats tab uses an older header built by
+`ChatListFragment`'s ViewModel (26.19.0 `t72.g0`, 26.19.2 `t72.j0`). It does not use the enum list
+above. It builds one status object for each button (`z62.c$a` to `c$f` in 26.19.x): AI Friends,
+All albums, Calendar, New chat, See more and OpenChat. Device-confirmed on 26.19.0: the header showed
+All albums, OpenChat, New chat and See more. The patches clear each gate after it is read:
+
+| Button | Gate | Patch |
+|---|---|---|
+| OpenChat | ViewModel field `y`, read just before the string `"onOpenChatHeaderButtonClicked()V"` | "[Chat] Hide community button" clears it (device-confirmed) |
+| Calendar | `uw0.c.b()` (calendar availability) plus a profile check, read just after `new-instance z62.c$c` (the class that loads `chat_tab_ui_header_calendar`) in the method with `"onCreateChatHeaderButtonClicked()V"` | "[Chat] Hide calendar buttons" clears it (static only: the test account shows no calendar there) |
+| AI Friends | server flag accessor `nh5.c.C()` | already cleared by "[Chat] Hide AI Friends button" |
+| All albums, New chat, See more | None | Not patched |
+
 ---
 
 ## Main bottom-navigation tabs

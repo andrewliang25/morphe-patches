@@ -215,6 +215,10 @@ public final class LineSettings {
         return shown && !hideCalendar();
     }
 
+    public static boolean hideCommunityButton(boolean shown) {
+        return shown && !hideCommunityButton();
+    }
+
     public static boolean hideEvents(boolean shown) {
         return shown && !hideEvents();
     }
