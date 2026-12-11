@@ -1,3 +1,9 @@
+## [4.4.0-dev.2](https://github.com/andrewliang25/morphe-patches/compare/v4.4.0-dev.1...v4.4.0-dev.2) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **LINE:** hide the Transfer, LINE GIFT and Calendar tiles in the + menu again ([40702c1](https://github.com/andrewliang25/morphe-patches/commit/40702c1f8dfcca0ae3f2bca863b952cd009c09c9))
+
 ## [4.4.0-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v4.3.1-dev.1...v4.4.0-dev.1) (2026-12-10)
 
 ### ✨ New Features
