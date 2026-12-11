@@ -44,6 +44,17 @@ in that one ctor only, and pinning the ctor's parameter list excludes the enum's
 then `mutableClassDefBy(fp.method.definingClass)`, select `j(Lxk1/b;)Z` by descriptor, and prepend
 `const/4 p0, 0x0` / `return p0`.
 
+**LINE 26.17.1 and later do not call the tile predicate.** The builder (`aq1.f.r(ZLfq1/b;LinkedHashSet)`
+in 26.19.2) keeps a built-in tile only if the tile's type (`cq1.r.d`, enum `zp1.d$b`) is in the
+`LinkedHashSet` argument, and only the server tools still go through `cq1.a.d(...)`. The set comes
+from `zp1.i.a()` (26.17.1 `no1.j`, 26.18.2 `kp1.i`, 26.19.0 `zp1.j`): it walks
+`zp1.d$b.getEntries()` and calls LINE's availability checks (`es1.b.d()` and others) itself. The menu,
+the badge view model (`zp1.j.a`) and `ro1.k2` all read it. So the predicate patch above works on
+26.16.0 only. The three hide patches also remove `GIFT`, `PAY` and `CALENDAR` from that set before
+its one real `return-object` (`attachTileTypesPatch`, `LineSettings.hideAttachTiles`). The
+other `return-object` sites follow a throw stub. The real return is a branch target, so the patch
+replaces it in place, which keeps the label on the new call.
+
 ### Server-driven services — Poll, Reservation, Schedule, Ladder shuffle, …
 
 These come from the server (category `e38.a.EnumC2123a.MORE`, mapped `e38.a`→`k81.a` in `h41.e.c()`).
