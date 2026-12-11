@@ -21,7 +21,7 @@ Morphe Manager 套用，產生修改過的 APK。
 修補程式的說明由程式自動產生並翻譯。修補程式的名稱維持英文。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.3.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;共 63 個修補
+> **[v4.4.0-dev.3](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.4.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 63 個修補
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 個修補</summary>
 <br>
@@ -153,6 +153,15 @@ Morphe Manager 套用，產生修改過的 APK。
 
 **替代方法：**改用 **Root Mount** 安裝，或用電話號碼和密碼、QR 碼登入。
 
+### LINE：Google 登入、聊天備份和地圖需要官方的 MicroG-RE
+
+**狀況：**如果其他應用程式使用 MicroG-RE 的套件名稱（`app.revanced.android.gms`），例如舊的 ReVanced GmsCore，
+「Restore Google login」、「Restore chat backup sign-in」和「Restore location maps」不會有作用。
+
+**原因：**這些修補程式會把 Google 權杖送給 MicroG-RE，地圖也會在 LINE 裡執行它的程式碼。所以只有簽署憑證和官方版本相同時才會使用它。
+
+**替代方法：**從 MicroG-RE 的[官方版本](https://github.com/MorpheApp/MicroG-RE/releases)安裝。
+
 ### Facebook：無法安裝其他 Meta 應用程式（重新簽署的版本）
 
 **狀況：**安裝已修補的 **Facebook** 後，**Facebook Lite** 和 **Messenger** 會因
@@ -166,7 +175,7 @@ Morphe Manager 套用，產生修改過的 APK。
 ## 🙏 特別感謝
 
 - [@f870103](https://github.com/f870103) — 借出 LINE 帳號供測試，並找到 LINE Pay 應用程式的轉址網址。
-- [@uta-a](https://github.com/uta-a) — Google 登入修正、「Hide Agent i buttons」中部分 Agent i 項目，以及「Show who read messages」的構想來自 [linimal](https://github.com/uta-a/linimal)。
+- [@uta-a](https://github.com/uta-a) — Google 登入修正、官方 MicroG-RE 憑證檢查、「Hide Agent i buttons」中部分 Agent i 項目，以及「Show who read messages」的構想來自 [linimal](https://github.com/uta-a/linimal)。
 - [@SapitoSucio](https://github.com/SapitoSucio) — 這裡的部分功能與實作構想來自 [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches)。
 - [@SysAdminDoc](https://github.com/SysAdminDoc) — 在 [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) 中發現部分限時動態和 Reels 下載後沒有聲音。
 

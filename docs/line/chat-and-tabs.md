@@ -44,6 +44,17 @@ in that one ctor only, and pinning the ctor's parameter list excludes the enum's
 then `mutableClassDefBy(fp.method.definingClass)`, select `j(Lxk1/b;)Z` by descriptor, and prepend
 `const/4 p0, 0x0` / `return p0`.
 
+**LINE 26.17.1 and later do not call the tile predicate.** The builder (`aq1.f.r(ZLfq1/b;LinkedHashSet)`
+in 26.19.2) keeps a built-in tile only if the tile's type (`cq1.r.d`, enum `zp1.d$b`) is in the
+`LinkedHashSet` argument, and only the server tools still go through `cq1.a.d(...)`. The set comes
+from `zp1.i.a()` (26.17.1 `no1.j`, 26.18.2 `kp1.i`, 26.19.0 `zp1.j`): it walks
+`zp1.d$b.getEntries()` and calls LINE's availability checks (`es1.b.d()` and others) itself. The menu,
+the badge view model (`zp1.j.a`) and `ro1.k2` all read it. So the predicate patch above works on
+26.16.0 only. The three hide patches also remove `GIFT`, `PAY` and `CALENDAR` from that set before
+its one real `return-object` (`attachTileTypesPatch`, `LineSettings.hideAttachTiles`). The
+other `return-object` sites follow a throw stub. The real return is a branch target, so the patch
+replaces it in place, which keeps the label on the new call.
+
 ### Server-driven services — Poll, Reservation, Schedule, Ladder shuffle, …
 
 These come from the server (category `e38.a.EnumC2123a.MORE`, mapped `e38.a`→`k81.a` in `h41.e.c()`).
@@ -99,6 +110,19 @@ PLUS_MENU` — names survive obfuscation). Buttons are `sget-object <q11.q const
 `ListBuilder` `ki8.b`. A separate green-dot icon `Set` uses `ki8.j` and does **not** include
 `CALENDAR`. To hide a header button, remove its `sget`+`add` pair (see "[Chat] Hide calendar buttons" header
 row, and the sibling "[Chat] Hide community button" which targets `OPEN_CHAT`).
+
+**Older header (sub-device).** On a sub-device, the Chats tab uses an older header built by
+`ChatListFragment`'s ViewModel (26.19.0 `t72.g0`, 26.19.2 `t72.j0`). It does not use the enum list
+above. It builds one status object for each button (`z62.c$a` to `c$f` in 26.19.x): AI Friends,
+All albums, Calendar, New chat, See more and OpenChat. Device-confirmed on 26.19.0: the header showed
+All albums, OpenChat, New chat and See more. The patches clear each gate after it is read:
+
+| Button | Gate | Patch |
+|---|---|---|
+| OpenChat | ViewModel field `y`, read just before the string `"onOpenChatHeaderButtonClicked()V"` | "[Chat] Hide community button" clears it (device-confirmed) |
+| Calendar | `uw0.c.b()` (calendar availability) plus a profile check, read just after `new-instance z62.c$c` (the class that loads `chat_tab_ui_header_calendar`) in the method with `"onCreateChatHeaderButtonClicked()V"` | "[Chat] Hide calendar buttons" clears it (static only: the test account shows no calendar there) |
+| AI Friends | server flag accessor `nh5.c.C()` | already cleared by "[Chat] Hide AI Friends button" |
+| All albums, New chat, See more | None | Not patched |
 
 ---
 
@@ -537,6 +561,26 @@ lost its notice row.
 not sent. The one exception found is a LINE MUSIC share (`na8.g.m`), whose whole map is copied in
 `ig8.l`. A recipient with this patch would then see "Unsent" on that forward.
 
+**Read state.** The patch keeps your own unsent messages too (op 64). LINE's "Read" comes from each
+member's read range (`read_notification` / `read_message_range`, see "Group readers" below), and a
+new read moves the range forward in place. So without a fix, a member who opens the chat after the
+unsend counts as a reader of a message that they never saw ("Unsent · Read"). LINE keeps no history
+of the ranges, so the patch saves the readers at the unsend:
+
+- `markUnsent` reads the members whose range covers the message, without the sender, and writes
+  them with the mark: `ANDREW_UNSENT_READERS\t<mid>,<mid>,…` (an empty value when nobody had read
+  it). LINE writes the read receipts of each sync operation before the next one (`jk8.t1.c` calls
+  `ij8.b.a()`), so every read that came before the unsend is in the table. A read that has not
+  reached the phone yet is not.
+- The builder hook puts the number of saved readers into a second field, `andrewUnsentReaders:I`.
+  The binder hook runs after LINE sets `chat_ui_row_read_count` (`vs1.g` on 26.19.2), in the same
+  container as the label. No saved reader: the extension hides "Read". In a group, it puts the saved
+  number in place of the number in "Read N". A 1:1 "Read" stays.
+- "Read by" lists the saved readers and skips the read-range sync for a kept message.
+- A message kept before this key existed has no saved readers and keeps LINE's live read state.
+- Deleting the message or the chat deletes the row (`me8.a.b` / `me8.a.a`), and the saved readers
+  with it.
+
 ### Values that drift on a version bump
 
 | Thing | 26.14.0 |
@@ -635,6 +679,9 @@ iterator before this point. A first build that passed `p4` crashed with
 `ClassCastException: ArrayList$Itr`. The dialog keeps the params in its only field of that type.
 The new cell is in the grid before LINE colors the grid, so it gets the same colors as LINE's cells. `kk1.n.s` (26.16.0) and `bl1.p.s` (26.17.1) have the
 same shape.
+
+A message that "[Chat] Keep unsent messages" kept lists the members who had read it when it was
+unsent (see "Read state" above), not the live ranges.
 
 The patch generates two methods in `GroupReaders`. `menuBuilt` reads the message fields and calls
 `addCell`. `syncReadRange` replaces a Java stub. The extension puts "Read by" in the

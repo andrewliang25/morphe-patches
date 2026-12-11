@@ -21,7 +21,7 @@ Morphe Manager untuk membuat APK yang dimodifikasi.
 Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam bahasa Inggris.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.3.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;Total 63 patch
+> **[v4.4.0-dev.3](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.4.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 63 patch
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 patch</summary>
 <br>
@@ -160,6 +160,17 @@ bisa mengubah ini, dan MicroG-RE tidak membantu.
 **Solusi sementara:** pasang dengan **Root Mount**, atau masuk dengan nomor telepon dan kata sandi,
 atau dengan kode QR.
 
+### LINE: masuk dengan Google, cadangan chat, dan peta memerlukan MicroG-RE resmi
+
+**Masalah:** *Restore Google login*, *Restore chat backup sign-in*, dan *Restore location maps*
+tidak berfungsi jika aplikasi lain memakai nama paket MicroG-RE (`app.revanced.android.gms`),
+misalnya ReVanced GmsCore lama.
+
+**Penyebab:** Patch ini mengirim token Google ke MicroG-RE, dan peta menjalankan kodenya di dalam
+LINE. Jadi patch hanya memakainya jika sertifikat tanda tangannya sama dengan rilis resmi.
+
+**Solusi sementara:** pasang MicroG-RE dari [rilis resminya](https://github.com/MorpheApp/MicroG-RE/releases).
+
 ### Facebook: aplikasi Meta lain tidak bisa dipasang (build yang ditandatangani ulang)
 
 **Masalah:** Jika **Facebook** yang di-patch terpasang, **Facebook Lite** dan **Messenger** gagal
@@ -174,7 +185,7 @@ terjadi di [patched-apps](https://github.com/andrewliang25/patched-apps#meta-app
 ## 🙏 Terima kasih
 
 - [@f870103](https://github.com/f870103) — meminjamkan akun LINE untuk pengujian, dan menemukan URL pengalihan aplikasi LINE Pay.
-- [@uta-a](https://github.com/uta-a) — perbaikan login Google, beberapa entri Agent i di "Hide Agent i buttons", dan "Show who read messages" mengambil ide dari [linimal](https://github.com/uta-a/linimal).
+- [@uta-a](https://github.com/uta-a) — perbaikan login Google, pemeriksaan sertifikat MicroG-RE resmi, beberapa entri Agent i di "Hide Agent i buttons", dan "Show who read messages" mengambil ide dari [linimal](https://github.com/uta-a/linimal).
 - [@SapitoSucio](https://github.com/SapitoSucio) — beberapa fitur dan implementasi di sini mengambil ide dari [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches).
 - [@SysAdminDoc](https://github.com/SysAdminDoc) — menemukan di [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) bahwa beberapa unduhan story dan reel tersimpan tanpa suara.
 

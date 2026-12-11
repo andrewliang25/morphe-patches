@@ -5,6 +5,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
@@ -32,6 +33,15 @@ internal object CommunityButtonFingerprint : Fingerprint(
             location = MatchAfterImmediately(),
         ),
     ),
+)
+
+/**
+ * The older Chats-tab header (ChatListFragment, used on a sub-device) builds the OpenChat button
+ * status here. Its visibility is a boolean field of the header ViewModel, read just before the
+ * name string of the click handler.
+ */
+internal object LegacyHeaderCommunityButtonFingerprint : Fingerprint(
+    filters = listOf(string("onOpenChatHeaderButtonClicked()V")),
 )
 
 /**

@@ -8,8 +8,10 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -133,6 +135,22 @@ public final class LineSettings {
         return isOn(HIDE_TRANSFER);
     }
 
+    /**
+     * Removes the hidden tiles from the set of "+" attach-menu tile types. LINE 26.17.1 and later
+     * show a built-in tile only if its type is in this set. The types are enum constants, and
+     * their names are not obfuscated. Called by the patch.
+     */
+    public static void hideAttachTiles(Set<?> types) {
+        for (Iterator<?> it = types.iterator(); it.hasNext(); ) {
+            String name = ((Enum<?>) it.next()).name();
+            if (("GIFT".equals(name) && hideGiftIncluded() && hideGift())
+                    || ("PAY".equals(name) && hideTransferIncluded() && hideTransfer())
+                    || ("CALENDAR".equals(name) && hideCalendarIncluded() && hideCalendar())) {
+                it.remove();
+            }
+        }
+    }
+
     public static boolean hideAttachTools() {
         return isOn(HIDE_ATTACH_TOOLS);
     }
@@ -195,6 +213,10 @@ public final class LineSettings {
 
     public static boolean hideCalendar(boolean shown) {
         return shown && !hideCalendar();
+    }
+
+    public static boolean hideCommunityButton(boolean shown) {
+        return shown && !hideCommunityButton();
     }
 
     public static boolean hideEvents(boolean shown) {

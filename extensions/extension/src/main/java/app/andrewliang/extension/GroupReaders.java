@@ -40,6 +40,10 @@ import java.util.Set;
  *
  * <p>Before the list shows, LINE's own read-range sync runs for the chat, so that the list has the
  * reads that LINE has not fetched yet.
+ *
+ * <p>A message that "[Chat] Keep unsent messages" kept lists the members who had read it when it was
+ * unsent ({@link KeepUnsentMessages#savedReaders}). The members who read the chat after the unsend
+ * never saw it.
  */
 public final class GroupReaders {
 
@@ -255,22 +259,35 @@ public final class GroupReaders {
 
     /** The members who read the message, but not the sender. Runs on a worker thread. */
     private static List<Reader> readers(Context app, String chatId, long messageId, String sender) {
-        try {
-            Object error = syncReadRange(app, chatId);
-            if (error != null) Log.w(TAG, "sync: " + error);
-        } catch (Throwable t) {
-            Log.w(TAG, "sync", t);
-        }
         String id = Long.toString(messageId);
-        Set<String> read = new LinkedHashSet<>();
-        for (String[] row : rows(app, "read_notification",
-                "SELECT DISTINCT member_id FROM read_message_range WHERE chat_id=? AND from_msg_id<? AND to_msg_id>=?",
-                chatId, id, id)) {
-            read.add(row[0]);
+        Set<String> read = savedReaders(app, chatId, id);
+        if (read == null) {
+            read = new LinkedHashSet<>();
+            try {
+                Object error = syncReadRange(app, chatId);
+                if (error != null) Log.w(TAG, "sync: " + error);
+            } catch (Throwable t) {
+                Log.w(TAG, "sync", t);
+            }
+            for (String[] row : rows(app, "read_notification",
+                    "SELECT DISTINCT member_id FROM read_message_range WHERE chat_id=? AND from_msg_id<? AND to_msg_id>=?",
+                    chatId, id, id)) {
+                read.add(row[0]);
+            }
         }
         // The table has no row for this account.
         read.remove(sender);
         return named(app, read);
+    }
+
+    /** The readers saved when the message was unsent, or null for a message that was not. */
+    private static Set<String> savedReaders(Context app, String chatId, String id) {
+        for (String[] row : rows(app, "naver_line",
+                "SELECT parameter FROM chat_history WHERE chat_id=? AND server_id=?", chatId, id)) {
+            Set<String> saved = KeepUnsentMessages.savedReaders(row[0]);
+            if (saved != null) return new LinkedHashSet<>(saved);
+        }
+        return null;
     }
 
     /**

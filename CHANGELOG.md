@@ -1,3 +1,27 @@
+## [4.4.0-dev.3](https://github.com/andrewliang25/morphe-patches/compare/v4.4.0-dev.2...v4.4.0-dev.3) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **LINE:** hide the community and calendar header buttons on a sub-device ([f63a3c2](https://github.com/andrewliang25/morphe-patches/commit/f63a3c286ebff630911a730b8d288855367bed8f))
+
+## [4.4.0-dev.2](https://github.com/andrewliang25/morphe-patches/compare/v4.4.0-dev.1...v4.4.0-dev.2) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **LINE:** hide the Transfer, LINE GIFT and Calendar tiles in the + menu again ([40702c1](https://github.com/andrewliang25/morphe-patches/commit/40702c1f8dfcca0ae3f2bca863b952cd009c09c9))
+
+## [4.4.0-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v4.3.1-dev.1...v4.4.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* **LINE:** use MicroG-RE only when it is the official release ([8862611](https://github.com/andrewliang25/morphe-patches/commit/8862611d1f73de0ca64d5a3b627ebd6b9fd796bd))
+
+## [4.3.1-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v4.3.0...v4.3.1-dev.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **LINE - Keep unsent messages:** show "Read" only for members who read before the unsend ([510359b](https://github.com/andrewliang25/morphe-patches/commit/510359bb79bd61acf6ab1875d9d7e53a92d87bb6))
+
 ## [4.3.0](https://github.com/andrewliang25/morphe-patches/compare/v4.2.0...v4.3.0) (2026-12-05)
 
 ### ✨ New Features

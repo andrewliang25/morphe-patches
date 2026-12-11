@@ -21,7 +21,7 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 パッチの説明は自動で生成され、翻訳されます。パッチの名前は英語のままです。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.3.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;合計 63 件のパッチ
+> **[v4.4.0-dev.3](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.4.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;合計 63 件のパッチ
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 件のパッチ</summary>
 <br>
@@ -158,6 +158,16 @@ MicroG-RE でも解決しません。
 
 **回避策：**Root Mount でインストールするか、電話番号とパスワード、または QR コードでログインしてください。
 
+### LINE：Google ログイン、トークのバックアップ、地図には公式の MicroG-RE が必要
+
+**内容：**別のアプリが MicroG-RE のパッケージ名（`app.revanced.android.gms`）を使っている場合（例：古い ReVanced GmsCore）、
+「Restore Google login」「Restore chat backup sign-in」「Restore location maps」は動作しません。
+
+**原因：**これらのパッチは Google のトークンを MicroG-RE に送り、地図では MicroG-RE のコードを LINE の中で実行します。
+そのため、署名証明書が公式リリースと同じ場合にだけ使います。
+
+**回避策：**MicroG-RE を[公式リリース](https://github.com/MorpheApp/MicroG-RE/releases)からインストールしてください。
+
 ### Facebook：他の Meta アプリがインストールできない（再署名したビルド）
 
 **内容：**パッチ適用済みの **Facebook** があると、**Facebook Lite** と **Messenger** が
@@ -171,7 +181,7 @@ MicroG-RE でも解決しません。
 ## 🙏 謝辞
 
 - [@f870103](https://github.com/f870103) — テスト用の LINE アカウントを貸してくれ、LINE Pay アプリのリダイレクト URL を見つけてくれました。
-- [@uta-a](https://github.com/uta-a) — Google ログインの修正、「Hide Agent i buttons」の一部の Agent i 項目、および「Show who read messages」は [linimal](https://github.com/uta-a/linimal) のアイデアに基づいています。
+- [@uta-a](https://github.com/uta-a) — Google ログインの修正、公式 MicroG-RE の証明書チェック、「Hide Agent i buttons」の一部の Agent i 項目、および「Show who read messages」は [linimal](https://github.com/uta-a/linimal) のアイデアに基づいています。
 - [@SapitoSucio](https://github.com/SapitoSucio) — ここにある一部の機能と実装は [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches) のアイデアに基づいています。
 - [@SysAdminDoc](https://github.com/SysAdminDoc) — [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) で、一部のストーリーとリールのダウンロードに音声がないことを見つけてくれました。
 

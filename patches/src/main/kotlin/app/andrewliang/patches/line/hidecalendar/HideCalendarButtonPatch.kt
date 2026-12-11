@@ -1,5 +1,6 @@
 package app.andrewliang.patches.line.hidecalendar
 
+import app.andrewliang.patches.line.shared.attachTileTypesPatch
 import app.andrewliang.patches.line.shared.hideAttachTile
 import app.andrewliang.patches.line.shared.hideIfLineSetting
 import app.andrewliang.patches.line.shared.lineSettingsExtensionPatch
@@ -12,10 +13,14 @@ import app.andrewliang.patches.shared.resourceIdsPatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private const val CALENDAR_MODULE_TYPE = "FriendsSubTabCalendar"
 private const val FEATURE = "hideCalendar"
@@ -30,7 +35,7 @@ val hideCalendarButtonPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_LINE)
     dependsOn(resourceIdsPatch)
 
-    dependsOn(lineSettingsExtensionPatch)
+    dependsOn(lineSettingsExtensionPatch, attachTileTypesPatch)
 
     // With the switch off, every lever runs the original code.
     execute {
@@ -50,6 +55,22 @@ val hideCalendarButtonPatch = bytecodePatch(
             FEATURE,
             calendarSget.instruction.register(),
         )
+
+        //    The older header (sub-device) builds a calendar status object instead. Clear the
+        //    calendar flag that it reads just after it creates that object.
+        LegacyHeaderButtonsFingerprint.method.apply {
+            val status = LegacyHeaderCalendarStatusFingerprint.method.definingClass
+            val code = implementation!!.instructions.toList()
+            val created = code.indexOfFirst {
+                it.opcode == Opcode.NEW_INSTANCE &&
+                    ((it as ReferenceInstruction).reference as TypeReference).type == status
+            }
+            if (created < 0) throw PatchException("Older header creates no calendar status")
+            val result = (created until code.size).first { code[it].opcode == Opcode.MOVE_RESULT }
+            val shown = (code[result] as OneRegisterInstruction).registerA
+            if (shown > 15) throw PatchException("Older header calendar flag is in v$shown")
+            addInstructions(result + 1, hideIfLineSetting(FEATURE, "v$shown"))
+        }
 
         // 2. Chat-room "+" attach menu: hide the calendar tile.
         hideAttachTile(AttachMenuCalendarButtonFingerprint.method.definingClass, FEATURE)

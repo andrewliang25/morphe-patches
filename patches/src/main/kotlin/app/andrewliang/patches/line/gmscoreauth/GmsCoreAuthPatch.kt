@@ -2,6 +2,7 @@ package app.andrewliang.patches.line.gmscoreauth
 
 import app.andrewliang.patches.shared.Constants.COMPATIBILITY_LINE
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -27,21 +28,18 @@ internal const val GMS_PACKAGE = "com.google.android.gms"
 /** GmsCore's package: upstream GmsCore's `basePackageName` is `app.revanced`. */
 private const val MICROG_PACKAGE = "app.revanced.android.gms"
 
-internal const val GOOGLE_ACCOUNT_TYPE = "com.google"
+private const val MICROG_RE_CLASS = "Lapp/andrewliang/extension/MicrogRe;"
 
-/** GmsCore's account type — `var_authenticator_account_type` resolves to `basePackageName`. */
-private const val MICROG_ACCOUNT_TYPE = "app.revanced"
+internal const val GOOGLE_ACCOUNT_TYPE = "com.google"
 
 internal const val DRIVE_APPDATA_SCOPE = "https://www.googleapis.com/auth/drive.appdata"
 
 internal const val GMS_CHOOSE_ACCOUNT_ACTION = "com.google.android.gms.common.account.CHOOSE_ACCOUNT"
-private const val MICROG_CHOOSE_ACCOUNT_ACTION = "app.revanced.android.gms.common.account.CHOOSE_ACCOUNT"
 
 /** Also the class name GmsCore uses: its namespace stays `com.google.android.gms`. */
 internal const val GMS_GET_TOKEN_CLASS = "com.google.android.gms.auth.GetToken"
 
 internal const val GMS_AUTH_SERVICE_ACTION = "com.google.android.gms.auth.service.START"
-private const val MICROG_AUTH_SERVICE_ACTION = "app.revanced.android.gms.auth.service.START"
 
 /**
  * Meta-data GmsCore reads to override the certificate it reports for a package. Generic — no
@@ -129,9 +127,9 @@ internal val gmsCoreAuthManifestPatch = resourcePatch {
  * **Does NOT fix Google account login/linking**, which goes through
  * `androidx.credentials.CredentialManager`. The separate `fixgooglelogin` patch handles that path.
  *
- * Requires MicroG-RE installed, signed in, with device registration enabled. Safe on by default:
- * device-checked with GmsCore disabled, the redirected picker resolves to nothing and the account row
- * does nothing rather than crashing.
+ * Requires the official MicroG-RE installed, signed in, with device registration enabled. Every
+ * MicroG-RE value comes from `MicrogRe`. Without the official MicroG-RE, each value is LINE's stock
+ * value, so backup behaves as on an unpatched re-signed build.
  *
  * Device-confirmed end to end (LINE 26.11.0 + MicroG-RE 6.1.4, Android 16): picker, token grant and
  * a completed chat-history restore. Full investigation in `docs/line/resigning.md`.
@@ -147,12 +145,25 @@ val gmsCoreAuthPatch = bytecodePatch(
 
     dependsOn(gmsCoreAuthManifestPatch)
 
+    extendWith("extensions/extension.mpe")
+
     execute {
-        /** Rewrite the string literal a fingerprint match loads, keeping its own register. */
-        fun Fingerprint.rewriteString(matchIndex: Int, value: String) {
+        /**
+         * Replace the string literal a fingerprint match loads with the value of a `MicrogRe`
+         * getter, in the same register. The getter gives the MicroG-RE value when the official
+         * MicroG-RE is installed, and LINE's stock value otherwise.
+         *
+         * Each call adds one instruction, so later matches in the same method move down. Call the
+         * highest match index first.
+         */
+        fun Fingerprint.fromExtension(matchIndex: Int, getter: String) {
             val match = instructionMatches[matchIndex]
             val register = (match.instruction as OneRegisterInstruction).registerA
-            method.replaceInstruction(match.index, "const-string v$register, \"$value\"")
+            method.replaceInstruction(
+                match.index,
+                "invoke-static { }, $MICROG_RE_CLASS->$getter()Ljava/lang/String;",
+            )
+            method.addInstruction(match.index + 1, "move-result-object v$register")
         }
 
         // region account selection
@@ -160,14 +171,14 @@ val gmsCoreAuthPatch = bytecodePatch(
         // Matches are, in program order: drive.appdata scope, allowable account type, picker
         // action, target package. The scope is only an anchor. The other three all move.
         AccountPickerIntentFingerprint.apply {
-            rewriteString(1, MICROG_ACCOUNT_TYPE)
-            rewriteString(2, MICROG_CHOOSE_ACCOUNT_ACTION)
-            rewriteString(3, MICROG_PACKAGE)
+            fromExtension(3, "authPackage")
+            fromExtension(2, "chooseAccountAction")
+            fromExtension(1, "accountType")
         }
 
         // The name the picker returns is matched against AccountManager accounts of this type, and
         // GmsCore registers its accounts under its own type, so this moves with the picker.
-        SelectedAccountNameFingerprint.rewriteString(0, MICROG_ACCOUNT_TYPE)
+        SelectedAccountNameFingerprint.fromExtension(0, "accountType")
 
         // ...but the type alone is not enough — this is what sent the first device test back to the
         // picker with no token ever requested. Since Android 8 an authenticator controls account
@@ -200,7 +211,8 @@ val gmsCoreAuthPatch = bytecodePatch(
                     move-result v0
                     if-eqz v0, :clear
                     new-instance v0, Landroid/accounts/Account;
-                    const-string v1, "$MICROG_ACCOUNT_TYPE"
+                    invoke-static { }, $MICROG_RE_CLASS->accountType()Ljava/lang/String;
+                    move-result-object v1
                     invoke-direct { v0, p1, v1 }, Landroid/accounts/Account;-><init>(Ljava/lang/String;Ljava/lang/String;)V
                     iput-object v0, p0, ${accountField.definingClass}->${accountField.name}:${accountField.type}
                     iput-object p1, p0, ${nameField.definingClass}->${nameField.name}:${nameField.type}
@@ -216,8 +228,7 @@ val gmsCoreAuthPatch = bytecodePatch(
 
         // GoogleAuthUtil re-wraps the name as `new Account(name, "com.google")` before the token
         // request, validating it against its own account-type allow-list first.
-        AuthUtilAccountTypeFingerprint.rewriteString(1, MICROG_ACCOUNT_TYPE)
-        AuthUtilConstantsFingerprint.rewriteString(2, MICROG_ACCOUNT_TYPE)
+        AuthUtilAccountTypeFingerprint.fromExtension(1, "accountType")
 
         // ...and it binds the token service by explicit ComponentName, not by action — which is how
         // the request still reached real Play Services with every action redirected.
@@ -227,7 +238,10 @@ val gmsCoreAuthPatch = bytecodePatch(
         // really is the class `com.google.android.gms.auth.GetToken` inside the app.revanced
         // package. Rewriting the class name too binds a component that does not exist, and LINE
         // reports a generic access failure with nothing in the log.
-        AuthUtilConstantsFingerprint.rewriteString(3, MICROG_PACKAGE)
+        AuthUtilConstantsFingerprint.fromExtension(3, "authPackage")
+        // The account-type allow-list in the same `<clinit>`. Match 2 comes after match 3, see
+        // [fromExtension].
+        AuthUtilConstantsFingerprint.fromExtension(2, "accountType")
 
         // endregion
 
@@ -267,7 +281,7 @@ val gmsCoreAuthPatch = bytecodePatch(
         val authClass = AuthServiceActionFingerprint.method.definingClass
         val supplierName = findPackageSupplierName(authClass)
 
-        AuthServiceActionFingerprint.rewriteString(0, MICROG_AUTH_SERVICE_ACTION)
+        AuthServiceActionFingerprint.fromExtension(0, "authServiceAction")
 
         // Override the package supplier on the auth client alone. The base class declares it
         // `public` (not `final`), so rewriting its literal would redirect EVERY GMS client in the
@@ -294,7 +308,8 @@ val gmsCoreAuthPatch = bytecodePatch(
         servicePackage.addInstructions(
             0,
             """
-                const-string v0, "$MICROG_PACKAGE"
+                invoke-static { }, $MICROG_RE_CLASS->authPackage()Ljava/lang/String;
+                move-result-object v0
                 return-object v0
             """,
         )

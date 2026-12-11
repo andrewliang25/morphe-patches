@@ -1,7 +1,5 @@
 package app.andrewliang.extension;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
 import android.os.SystemClock;
 
 import java.lang.reflect.Field;
@@ -22,14 +20,13 @@ import java.util.WeakHashMap;
  * binds to MicroG-RE, which reports LINE's original certificate.
  *
  * <p>Every method returns LINE's original value when the request is not a Google ID token request,
- * when MicroG-RE is not installed, or on any error.
+ * when the official MicroG-RE is not installed, or on any error.
  */
 public final class GoogleLogin {
 
     private GoogleLogin() {}
 
     private static final String GMS_PACKAGE = "com.google.android.gms";
-    private static final String MICROG_PACKAGE = "app.revanced.android.gms";
     private static final String GMS_SIGN_IN_ACTION =
             "com.google.android.gms.auth.api.identity.service.signin.START";
     /** MicroG-RE serves the same service under its own package prefix. */
@@ -53,7 +50,7 @@ public final class GoogleLogin {
      */
     public static boolean usePlayServicesProvider(Object request) {
         try {
-            return isGoogleIdTokenRequest(request) && isMicrogInstalled();
+            return isGoogleIdTokenRequest(request) && MicrogRe.isTrusted();
         } catch (Throwable ignored) {
             return false;
         }
@@ -66,7 +63,7 @@ public final class GoogleLogin {
      */
     public static boolean useIdentityCredentialsApi(boolean original, Object request) {
         try {
-            if (!isGoogleIdTokenRequest(request) || !isMicrogInstalled()) return original;
+            if (!isGoogleIdTokenRequest(request) || !MicrogRe.isTrusted()) return original;
             synchronized (GoogleLogin.class) {
                 armedUntil = SystemClock.elapsedRealtime() + ARM_MILLIS;
             }
@@ -91,7 +88,7 @@ public final class GoogleLogin {
         } catch (Throwable ignored) {
             return GMS_PACKAGE;
         }
-        return routed ? MICROG_PACKAGE : GMS_PACKAGE;
+        return routed ? MicrogRe.PACKAGE : GMS_PACKAGE;
     }
 
     /** The service action the Sign-In client binds to. */
@@ -156,27 +153,5 @@ public final class GoogleLogin {
             }
         }
         return fields;
-    }
-
-    private static boolean isMicrogInstalled() {
-        Context context = currentApplication();
-        if (context == null) return false;
-        try {
-            context.getPackageManager().getPackageInfo(MICROG_PACKAGE, 0);
-            return true;
-        } catch (PackageManager.NameNotFoundException e) {
-            return false;
-        }
-    }
-
-    private static Context currentApplication() {
-        try {
-            Object application = Class.forName("android.app.ActivityThread")
-                    .getMethod("currentApplication")
-                    .invoke(null);
-            return application instanceof Context ? (Context) application : null;
-        } catch (Throwable ignored) {
-            return null;
-        }
     }
 }

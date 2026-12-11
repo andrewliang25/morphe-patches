@@ -21,7 +21,7 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 คำอธิบายแพตช์สร้างและแปลโดยอัตโนมัติ ชื่อแพตช์ยังเป็นภาษาอังกฤษ
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.3.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.3.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 63 แพตช์
+> **[v4.4.0-dev.3](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.4.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 63 แพตช์
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 แพตช์</summary>
 <br>
@@ -159,6 +159,16 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 **วิธีแก้ชั่วคราว:** ติดตั้งแบบ **Root Mount** หรือเข้าสู่ระบบด้วยหมายเลขโทรศัพท์และรหัสผ่าน หรือด้วย
 QR code
 
+### LINE: การเข้าสู่ระบบ Google, การสำรองแชท และแผนที่ ต้องใช้ MicroG-RE ทางการ
+
+**ปัญหา:** *Restore Google login*, *Restore chat backup sign-in* และ *Restore location maps* จะไม่ทำงาน
+เมื่อแอปอื่นใช้ชื่อแพ็กเกจของ MicroG-RE (`app.revanced.android.gms`) เช่น ReVanced GmsCore รุ่นเก่า
+
+**สาเหตุ:** แพตช์เหล่านี้ส่งโทเค็นของ Google ไปให้ MicroG-RE และแผนที่จะรันโค้ดของมันใน LINE
+จึงใช้งานเฉพาะเมื่อใบรับรองการเซ็นตรงกับรุ่นทางการเท่านั้น
+
+**วิธีแก้ชั่วคราว:** ติดตั้ง MicroG-RE จาก[รุ่นทางการ](https://github.com/MorpheApp/MicroG-RE/releases)
+
 ### Facebook: ติดตั้งแอปอื่นของ Meta ไม่ได้ (บิลด์ที่เซ็นใหม่)
 
 **ปัญหา:** เมื่อติดตั้ง **Facebook** ที่ใส่แพตช์แล้ว **Facebook Lite** และ **Messenger** จะติดตั้งไม่สำเร็จ
@@ -172,7 +182,7 @@ QR code
 ## 🙏 ขอขอบคุณ
 
 - [@f870103](https://github.com/f870103) — ให้ยืมบัญชี LINE สำหรับทดสอบ และค้นพบ URL สำหรับเปลี่ยนเส้นทางไปยังแอป LINE Pay
-- [@uta-a](https://github.com/uta-a) — การแก้ไขการเข้าสู่ระบบด้วย Google, รายการ Agent i บางส่วนของ "Hide Agent i buttons" และ "Show who read messages" ได้แนวคิดมาจาก [linimal](https://github.com/uta-a/linimal)
+- [@uta-a](https://github.com/uta-a) — การแก้ไขการเข้าสู่ระบบด้วย Google, การตรวจใบรับรองของ MicroG-RE ทางการ, รายการ Agent i บางส่วนของ "Hide Agent i buttons" และ "Show who read messages" ได้แนวคิดมาจาก [linimal](https://github.com/uta-a/linimal)
 - [@SapitoSucio](https://github.com/SapitoSucio) — ฟีเจอร์และวิธีทำบางส่วนในที่นี้ได้แนวคิดมาจาก [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches)
 - [@SysAdminDoc](https://github.com/SysAdminDoc) — พบใน [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) ว่าสตอรี่และรีลบางรายการที่ดาวน์โหลดไม่มีเสียง
 
