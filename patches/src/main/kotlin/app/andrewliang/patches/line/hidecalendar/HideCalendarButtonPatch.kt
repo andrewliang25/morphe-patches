@@ -1,5 +1,6 @@
 package app.andrewliang.patches.line.hidecalendar
 
+import app.andrewliang.patches.line.shared.attachTileTypesPatch
 import app.andrewliang.patches.line.shared.hideAttachTile
 import app.andrewliang.patches.line.shared.hideIfLineSetting
 import app.andrewliang.patches.line.shared.lineSettingsExtensionPatch
@@ -30,7 +31,7 @@ val hideCalendarButtonPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_LINE)
     dependsOn(resourceIdsPatch)
 
-    dependsOn(lineSettingsExtensionPatch)
+    dependsOn(lineSettingsExtensionPatch, attachTileTypesPatch)
 
     // With the switch off, every lever runs the original code.
     execute {

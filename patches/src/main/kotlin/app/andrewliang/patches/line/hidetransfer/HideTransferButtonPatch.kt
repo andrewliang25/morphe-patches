@@ -1,5 +1,6 @@
 package app.andrewliang.patches.line.hidetransfer
 
+import app.andrewliang.patches.line.shared.attachTileTypesPatch
 import app.andrewliang.patches.line.shared.hideAttachTile
 import app.andrewliang.patches.line.shared.lineSettingsExtensionPatch
 import app.andrewliang.patches.line.shared.markLineSettingIncluded
@@ -16,7 +17,7 @@ val hideTransferButtonPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_LINE)
     dependsOn(resourceIdsPatch)
 
-    dependsOn(lineSettingsExtensionPatch)
+    dependsOn(lineSettingsExtensionPatch, attachTileTypesPatch)
 
     execute {
         hideAttachTile(TransferAttachButtonFingerprint.method.definingClass, "hideTransfer")
