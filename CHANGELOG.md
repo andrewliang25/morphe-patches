@@ -1,3 +1,9 @@
+## [4.4.0-dev.3](https://github.com/andrewliang25/morphe-patches/compare/v4.4.0-dev.2...v4.4.0-dev.3) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **LINE:** hide the community and calendar header buttons on a sub-device ([f63a3c2](https://github.com/andrewliang25/morphe-patches/commit/f63a3c286ebff630911a730b8d288855367bed8f))
+
 ## [4.4.0-dev.2](https://github.com/andrewliang25/morphe-patches/compare/v4.4.0-dev.1...v4.4.0-dev.2) (2026-12-11)
 
 ### 🐛 Bug Fixes
