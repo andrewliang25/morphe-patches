@@ -47,6 +47,7 @@ public final class MicrogRe {
     /**
      * True when the official MicroG-RE is installed. False when the package is missing, is signed
      * with another key, or on any error. The first two cases log and show their own message.
+     * With the "Check MicroG-RE certificate" switch off, any app with the package name is trusted.
      */
     public static boolean isTrusted() {
         try {
@@ -60,6 +61,10 @@ public final class MicrogRe {
                 Log.i(TAG, "MicroG-RE is not installed.");
                 tell(context, NOT_INSTALLED);
                 return false;
+            }
+            if (!LineSettings.checkMicrogCert()) {
+                Log.i(TAG, "The certificate check is off. Using " + PACKAGE + " without it.");
+                return true;
             }
             byte[] official = hexToBytes(CERT_SHA256);
             if (!packageManager.hasSigningCertificate(PACKAGE, official, PackageManager.CERT_INPUT_SHA256)

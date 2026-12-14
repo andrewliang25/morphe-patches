@@ -170,6 +170,9 @@ misalnya ReVanced GmsCore lama.
 LINE. Jadi patch hanya memakainya jika sertifikat tanda tangannya sama dengan rilis resmi.
 
 **Solusi sementara:** pasang MicroG-RE dari [rilis resminya](https://github.com/MorpheApp/MicroG-RE/releases).
+Jika LINE mengatakan rilis resmi tidak tepercaya, misalnya di klon LINE yang dibuat dengan Dual Messenger
+Samsung, matikan **Periksa sertifikat MicroG-RE** di **Andrew's Patch Setting**. Lakukan ini hanya jika rilis
+resmi sudah terpasang.
 
 ### Facebook: aplikasi Meta lain tidak bisa dipasang (build yang ditandatangani ulang)
 

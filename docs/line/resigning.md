@@ -327,6 +327,10 @@ releases 6.1.4, 7.0.0 and 7.5.0 of `MorpheApp/MicroG-RE`. Get it again with
   - On a phone with signature spoofing (LSPosed, or a microG ROM), `getPackageInfo` gives the fake
     Google certificate that MicroG-RE declares (`fake-signature`, SHA-256 `f0fd6c5b…60db83`).
     `hasSigningCertificate` still gives the real one (device-observed on Xiaomi, Android 17).
+- The "Check MicroG-RE certificate" switch (`LineSettings.checkMicrogCert`, on by default) is the
+  fallback if a clone still fails the check. Off, `isTrusted()` still needs the package, but skips the
+  certificate. The three patches share it through the nameless `microgReCertSwitchPatch`. A change
+  applies after LINE closes, because the `<clinit>` sites and `LocationMaps` decide once per process.
 - ReVanced GmsCore (certificate `d732e405…ff3488`) never worked with `fixgooglelogin` or
   `gmscoreauth`: it answers only the `com.google.android.gms.*` actions, and these patches call the
   `app.revanced.android.gms.*` actions of MicroG-RE. Checked on the 0.3.13.2 APK, not on a device.

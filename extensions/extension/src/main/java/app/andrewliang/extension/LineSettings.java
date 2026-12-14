@@ -60,6 +60,7 @@ public final class LineSettings {
     static final String DISABLE_PREMIUM = "disable_premium";
     static final String UNLOCK_APP_ICONS = "unlock_app_icons";
     static final String BLOCK_ANALYTICS = "block_analytics";
+    static final String CHECK_MICROG_CERT = "check_microg_cert";
 
     /** The resource name of the row title. The settings patch adds it to strings.xml. */
     private static final String TITLE_RESOURCE = "andrew_patch_settings";
@@ -198,6 +199,10 @@ public final class LineSettings {
     /** The App icon gate: true while the switch is on, and the value LINE computed while it is off. */
     public static boolean unlockAppIcons(boolean available) {
         return available || unlockAppIcons();
+    }
+
+    public static boolean checkMicrogCert() {
+        return isOn(CHECK_MICROG_CERT);
     }
 
     public static boolean blockAnalytics() {
@@ -395,6 +400,10 @@ public final class LineSettings {
     }
 
     static boolean blockAnalyticsIncluded() {
+        return false;
+    }
+
+    static boolean checkMicrogCertIncluded() {
         return false;
     }
 

@@ -1,6 +1,7 @@
 package app.andrewliang.patches.line.fixgooglelogin
 
 import app.andrewliang.patches.line.gmscoreauth.gmsCoreAuthManifestPatch
+import app.andrewliang.patches.line.gmscoreauth.microgReCertSwitchPatch
 import app.andrewliang.patches.shared.Constants.COMPATIBILITY_LINE
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
@@ -50,7 +51,7 @@ val fixGoogleLoginPatch = bytecodePatch(
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LINE)
-    dependsOn(gmsCoreAuthManifestPatch)
+    dependsOn(gmsCoreAuthManifestPatch, microgReCertSwitchPatch)
     extendWith("extensions/extension.mpe")
 
     execute {
