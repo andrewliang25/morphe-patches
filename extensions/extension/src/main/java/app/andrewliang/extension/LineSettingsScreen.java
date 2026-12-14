@@ -123,7 +123,8 @@ final class LineSettingsScreen {
         boolean chats = LineSettings.keepChatsUnreadIncluded() || LineSettings.keepUnsentMessagesIncluded()
                 || LineSettings.showReadersIncluded();
         boolean general = LineSettings.externalBrowserIncluded() || LineSettings.disableVoomIncluded()
-                || LineSettings.customFontIncluded() || LineSettings.blockAnalyticsIncluded();
+                || LineSettings.customFontIncluded() || LineSettings.blockAnalyticsIncluded()
+                || LineSettings.checkMicrogCertIncluded();
         boolean tabs = LineSettings.hideTodayTabIncluded() || LineSettings.hideShoppingTabIncluded()
                 || LineSettings.hideOpenChatTabIncluded()
                 || LineSettings.hideVoomTabIncluded() || LineSettings.hideWalletTabIncluded();
@@ -237,6 +238,17 @@ final class LineSettingsScreen {
                 content.addView(toggle(activity, LineSettings.BLOCK_ANALYTICS, "Block analytics",
                         "Stops LINE from sending usage events, such as the screens you open and the buttons "
                                 + "you tap.",
+                        () -> close.setVisibility(View.VISIBLE)));
+                content.addView(close);
+            }
+            if (LineSettings.checkMicrogCertIncluded()) {
+                // Backup sign-in and maps decide once for each process.
+                View close = row(activity, "Close LINE", "Open LINE again to apply your MicroG-RE change.", true);
+                close.setVisibility(View.GONE);
+                close.setOnClickListener(v -> CustomFontPicker.exit(activity));
+                content.addView(toggle(activity, LineSettings.CHECK_MICROG_CERT, "Check MicroG-RE certificate",
+                        "Uses MicroG-RE only when it is the official release. Turn this off only if LINE says "
+                                + "that the official release is not trusted.",
                         () -> close.setVisibility(View.VISIBLE)));
                 content.addView(close);
             }

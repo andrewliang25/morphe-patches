@@ -161,6 +161,8 @@ Morphe Manager 套用，產生修改過的 APK。
 **原因：**這些修補程式會把 Google 權杖送給 MicroG-RE，地圖也會在 LINE 裡執行它的程式碼。所以只有簽署憑證和官方版本相同時才會使用它。
 
 **替代方法：**從 MicroG-RE 的[官方版本](https://github.com/MorpheApp/MicroG-RE/releases)安裝。
+如果 LINE 顯示官方版本無法信任（例如用 Samsung 雙開通訊 App 建立的 LINE 分身），請在 **Andrew's Patch Setting**
+中關閉 **檢查 MicroG-RE 憑證**。請只在已安裝官方版本時這樣做。
 
 ### Facebook：無法安裝其他 Meta 應用程式（重新簽署的版本）
 

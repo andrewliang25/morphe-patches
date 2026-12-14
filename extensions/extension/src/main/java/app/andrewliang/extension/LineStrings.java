@@ -232,6 +232,20 @@ final class LineStrings {
                 "หยุดไม่ให้ LINE ส่งข้อมูลการใช้งาน เช่น หน้าจอที่คุณเปิดและปุ่มที่คุณแตะ",
                 "Mencegah LINE mengirim data penggunaan, seperti layar yang Anda buka dan tombol yang Anda ketuk.");
 
+        put("Open LINE again to apply your MicroG-RE change.",
+                "LINE をもう一度開くと、MicroG-RE の変更が反映されます。",
+                "重新開啟 LINE 後，MicroG-RE 的變更才會生效。",
+                "เปิด LINE อีกครั้งเพื่อใช้การเปลี่ยนแปลง MicroG-RE",
+                "Buka LINE lagi untuk menerapkan perubahan MicroG-RE.");
+        put("Check MicroG-RE certificate", "MicroG-RE の証明書を確認", "檢查 MicroG-RE 憑證",
+                "ตรวจสอบใบรับรองของ MicroG-RE",
+                "Periksa sertifikat MicroG-RE");
+        put("Uses MicroG-RE only when it is the official release. Turn this off only if LINE says that the official release is not trusted.",
+                "公式リリースの MicroG-RE だけを使います。公式リリースが信頼できないと表示されるときだけ、オフにしてください。",
+                "只在 MicroG-RE 是官方版本時使用。只有在 LINE 顯示官方版本無法信任時，才關閉這個選項。",
+                "ใช้ MicroG-RE เฉพาะเมื่อเป็นรุ่นทางการ ปิดตัวเลือกนี้เฉพาะเมื่อ LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ",
+                "Hanya memakai MicroG-RE jika itu rilis resmi. Matikan ini hanya jika LINE mengatakan rilis resmi tidak tepercaya.");
+
         put("Calls", "通話", "通話",
                 "โทร",
                 "Panggilan");

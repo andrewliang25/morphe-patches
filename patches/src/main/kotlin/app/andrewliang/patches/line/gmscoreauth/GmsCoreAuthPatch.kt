@@ -1,5 +1,7 @@
 package app.andrewliang.patches.line.gmscoreauth
 
+import app.andrewliang.patches.line.shared.lineSettingsExtensionPatch
+import app.andrewliang.patches.line.shared.markLineSettingIncluded
 import app.andrewliang.patches.shared.Constants.COMPATIBILITY_LINE
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
@@ -61,6 +63,18 @@ private const val META_SPOOFED_SIGNATURE = "app.revanced.android.gms.SPOOFED_PAC
  * Re-derive both with `apksigner verify --print-certs base.apk` on a version bump.
  */
 private const val LINE_ORIGINAL_CERT_SHA1 = "89396dc419292473972813922867e6973d6f5c50"
+
+/**
+ * Shows the "Check MicroG-RE certificate" switch. The three MicroG-RE patches share the switch, so
+ * they depend on this nameless patch, which marks it only once.
+ */
+internal val microgReCertSwitchPatch = bytecodePatch {
+    dependsOn(lineSettingsExtensionPatch)
+
+    execute {
+        markLineSettingIncluded("checkMicrogCert")
+    }
+}
 
 /**
  * Manifest half: package visibility for GmsCore, and the certificate override it reads back.
@@ -143,7 +157,7 @@ val gmsCoreAuthPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LINE)
 
-    dependsOn(gmsCoreAuthManifestPatch)
+    dependsOn(gmsCoreAuthManifestPatch, microgReCertSwitchPatch)
 
     extendWith("extensions/extension.mpe")
 

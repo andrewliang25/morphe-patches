@@ -1,5 +1,6 @@
 package app.andrewliang.patches.line.fixlocationmaps
 
+import app.andrewliang.patches.line.gmscoreauth.microgReCertSwitchPatch
 import app.andrewliang.patches.shared.Constants.COMPATIBILITY_LINE
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -59,7 +60,7 @@ val fixLocationMapsPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LINE)
 
-    dependsOn(fixLocationMapsManifestPatch)
+    dependsOn(fixLocationMapsManifestPatch, microgReCertSwitchPatch)
 
     extendWith("extensions/extension.mpe")
 

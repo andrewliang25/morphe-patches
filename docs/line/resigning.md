@@ -302,7 +302,8 @@ Any app can use the package name `app.revanced.android.gms`. The three MicroG-RE
 app Google tokens (`fixgooglelogin`, `gmscoreauth`), and `fixlocationmaps` runs its code inside
 LINE's process. So all three use it only when `MicrogRe.isTrusted()` finds the certificate of the
 official release. That check uses `PackageManager.hasSigningCertificate` with SHA-256
-`0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7`. The value is the same in
+`0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7`, and falls back to the
+certificates from `getPackageInfo(…, GET_SIGNING_CERTIFICATES)`. The value is the same in
 releases 6.1.4, 7.0.0 and 7.5.0 of `MorpheApp/MicroG-RE`. Get it again with
 `apksigner verify --print-certs microg-<version>.apk`.
 
@@ -317,6 +318,19 @@ releases 6.1.4, 7.0.0 and 7.5.0 of `MorpheApp/MicroG-RE`. Get it again with
 - A toast tells the user why: "MicroG-RE is not installed." or "MicroG-RE is not trusted. Install
   the official release from GitHub." The same text shows at most once in 5 seconds. The log (tag
   `AndrewMicrogRe`) has the same two cases.
+- Check `hasSigningCertificate` first, and `getPackageInfo` only as the fallback. Each one fails in
+  one case:
+  - In an app clone (Samsung Dual Messenger, issue #295), the clone runs as another Android user.
+    `getPackageInfo` still finds the MicroG-RE of the main user, but `hasSigningCertificate` returns
+    false, because MicroG-RE is not installed for the clone's user. Not tested on a device: no
+    Samsung phone.
+  - On a phone with signature spoofing (LSPosed, or a microG ROM), `getPackageInfo` gives the fake
+    Google certificate that MicroG-RE declares (`fake-signature`, SHA-256 `f0fd6c5b…60db83`).
+    `hasSigningCertificate` still gives the real one (device-observed on Xiaomi, Android 17).
+- The "Check MicroG-RE certificate" switch (`LineSettings.checkMicrogCert`, on by default) is the
+  fallback if a clone still fails the check. Off, `isTrusted()` still needs the package, but skips the
+  certificate. The three patches share it through the nameless `microgReCertSwitchPatch`. A change
+  applies after LINE closes, because the `<clinit>` sites and `LocationMaps` decide once per process.
 - ReVanced GmsCore (certificate `d732e405…ff3488`) never worked with `fixgooglelogin` or
   `gmscoreauth`: it answers only the `com.google.android.gms.*` actions, and these patches call the
   `app.revanced.android.gms.*` actions of MicroG-RE. Checked on the 0.3.13.2 APK, not on a device.

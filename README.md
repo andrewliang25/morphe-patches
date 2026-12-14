@@ -167,6 +167,9 @@ the old ReVanced GmsCore.
 use it only when its signing certificate is the one of the official release.
 
 **Workaround:** install MicroG-RE from its [official releases](https://github.com/MorpheApp/MicroG-RE/releases).
+If LINE says that the official release is not trusted, for example in a LINE clone made with
+Samsung Dual Messenger, turn off **Check MicroG-RE certificate** in **Andrew's Patch Setting**. Do
+this only with the official release installed.
 
 ### Facebook: other Meta apps do not install (re-signed builds)
 
