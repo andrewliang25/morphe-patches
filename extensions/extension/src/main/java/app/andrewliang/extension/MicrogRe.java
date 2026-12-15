@@ -1,9 +1,14 @@
 package app.andrewliang.extension;
 
 import android.content.Context;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.content.pm.SigningInfo;
 import android.os.SystemClock;
 import android.util.Log;
+
+import java.security.MessageDigest;
 
 /**
  * Decides whether LINE can hand work to MicroG-RE.
@@ -42,21 +47,28 @@ public final class MicrogRe {
     /**
      * True when the official MicroG-RE is installed. False when the package is missing, is signed
      * with another key, or on any error. The first two cases log and show their own message.
+     * With the "Check MicroG-RE certificate" switch off, any app with the package name is trusted.
      */
     public static boolean isTrusted() {
         try {
             Context context = currentApplication();
             if (context == null) return false;
             PackageManager packageManager = context.getPackageManager();
+            PackageInfo info;
             try {
-                packageManager.getPackageInfo(PACKAGE, 0);
+                info = packageManager.getPackageInfo(PACKAGE, PackageManager.GET_SIGNING_CERTIFICATES);
             } catch (PackageManager.NameNotFoundException e) {
                 Log.i(TAG, "MicroG-RE is not installed.");
                 tell(context, NOT_INSTALLED);
                 return false;
             }
-            if (!packageManager.hasSigningCertificate(
-                    PACKAGE, hexToBytes(CERT_SHA256), PackageManager.CERT_INPUT_SHA256)) {
+            if (!LineSettings.checkMicrogCert()) {
+                Log.i(TAG, "The certificate check is off. Using " + PACKAGE + " without it.");
+                return true;
+            }
+            byte[] official = hexToBytes(CERT_SHA256);
+            if (!packageManager.hasSigningCertificate(PACKAGE, official, PackageManager.CERT_INPUT_SHA256)
+                    && !hasOfficialCert(info.signingInfo, official)) {
                 Log.w(TAG, PACKAGE + " is installed, but its certificate is not the one of the"
                         + " official MicroG-RE release. Install MicroG-RE from"
                         + " github.com/MorpheApp/MicroG-RE.");
@@ -68,6 +80,30 @@ public final class MicrogRe {
             Log.w(TAG, "Could not check MicroG-RE.", t);
             return false;
         }
+    }
+
+    /**
+     * True when one of the certificates from {@code getPackageInfo} is the official one. A rotated
+     * key counts, as with {@code hasSigningCertificate}.
+     *
+     * <p>Only a fallback for an app clone (Samsung Dual Messenger). There {@code hasSigningCertificate}
+     * returns false, because MicroG-RE is not installed for the clone's user, but the clone still
+     * finds MicroG-RE through {@code getPackageInfo}. Do not check this first: on a phone with
+     * signature spoofing, {@code getPackageInfo} gives the fake Google certificate of MicroG-RE.
+     */
+    private static boolean hasOfficialCert(SigningInfo signingInfo, byte[] official) throws Exception {
+        Signature[] signers = signingInfo == null ? null
+                : signingInfo.hasMultipleSigners() ? signingInfo.getApkContentsSigners()
+                : signingInfo.getSigningCertificateHistory();
+        if (signers == null || signers.length == 0) {
+            Log.w(TAG, "Android gave no certificate for " + PACKAGE + ".");
+            return false;
+        }
+        for (Signature signer : signers) {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(signer.toByteArray());
+            if (MessageDigest.isEqual(official, digest)) return true;
+        }
+        return false;
     }
 
     /** The package of the backup account picker and the token service. */

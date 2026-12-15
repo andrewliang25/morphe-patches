@@ -21,7 +21,7 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 คำอธิบายแพตช์สร้างและแปลโดยอัตโนมัติ ชื่อแพตช์ยังเป็นภาษาอังกฤษ
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.4.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.4.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 63 แพตช์
+> **[v4.5.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 63 แพตช์
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 แพตช์</summary>
 <br>
@@ -168,6 +168,7 @@ QR code
 จึงใช้งานเฉพาะเมื่อใบรับรองการเซ็นตรงกับรุ่นทางการเท่านั้น
 
 **วิธีแก้ชั่วคราว:** ติดตั้ง MicroG-RE จาก[รุ่นทางการ](https://github.com/MorpheApp/MicroG-RE/releases)
+ถ้า LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ ให้ปิด **ตรวจสอบใบรับรองของ MicroG-RE** ใน **Andrew's Patch Setting** ทำเช่นนี้เฉพาะเมื่อติดตั้งรุ่นทางการแล้วเท่านั้น
 
 ### Facebook: ติดตั้งแอปอื่นของ Meta ไม่ได้ (บิลด์ที่เซ็นใหม่)
 

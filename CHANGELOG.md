@@ -1,3 +1,13 @@
+## [4.5.0-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v4.4.0...v4.5.0-dev.1) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **LINE:** trust the official MicroG-RE in a Samsung Dual Messenger clone ([e95c20c](https://github.com/andrewliang25/morphe-patches/commit/e95c20ce03c914a68cf5cbb2ff4b182e4335ebe5)), closes [#295](https://github.com/andrewliang25/morphe-patches/issues/295)
+
+### ✨ New Features
+
+* **LINE:** add a switch to turn off the MicroG-RE certificate check ([759bc97](https://github.com/andrewliang25/morphe-patches/commit/759bc97806cd1e54c51a35859d66d2d37dccd35b)), closes [#295](https://github.com/andrewliang25/morphe-patches/issues/295)
+
 ## [4.4.0](https://github.com/andrewliang25/morphe-patches/compare/v4.3.0...v4.4.0) (2026-12-11)
 
 ### 🐛 Bug Fixes

@@ -21,7 +21,7 @@ Morphe Manager 套用，產生修改過的 APK。
 修補程式的說明由程式自動產生並翻譯。修補程式的名稱維持英文。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.4.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.4.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;共 63 個修補
+> **[v4.5.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 63 個修補
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 個修補</summary>
 <br>
@@ -161,6 +161,7 @@ Morphe Manager 套用，產生修改過的 APK。
 **原因：**這些修補程式會把 Google 權杖送給 MicroG-RE，地圖也會在 LINE 裡執行它的程式碼。所以只有簽署憑證和官方版本相同時才會使用它。
 
 **替代方法：**從 MicroG-RE 的[官方版本](https://github.com/MorpheApp/MicroG-RE/releases)安裝。
+如果 LINE 顯示官方版本無法信任，請在 **Andrew's Patch Setting** 中關閉 **檢查 MicroG-RE 憑證**。請只在已安裝官方版本時這樣做。
 
 ### Facebook：無法安裝其他 Meta 應用程式（重新簽署的版本）
 

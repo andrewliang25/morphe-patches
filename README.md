@@ -19,7 +19,7 @@ Morphe Manager to build a modified APK.
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.4.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.4.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;63 patches total
+> **[v4.5.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;63 patches total
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 patches</summary>
 <br>
@@ -167,6 +167,8 @@ the old ReVanced GmsCore.
 use it only when its signing certificate is the one of the official release.
 
 **Workaround:** install MicroG-RE from its [official releases](https://github.com/MorpheApp/MicroG-RE/releases).
+If LINE says that the official release is not trusted, turn off **Check MicroG-RE certificate** in
+**Andrew's Patch Setting**. Do this only with the official release installed.
 
 ### Facebook: other Meta apps do not install (re-signed builds)
 

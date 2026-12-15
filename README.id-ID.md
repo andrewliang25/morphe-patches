@@ -21,7 +21,7 @@ Morphe Manager untuk membuat APK yang dimodifikasi.
 Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam bahasa Inggris.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.4.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.4.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;Total 63 patch
+> **[v4.5.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 63 patch
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 patch</summary>
 <br>
@@ -170,6 +170,8 @@ misalnya ReVanced GmsCore lama.
 LINE. Jadi patch hanya memakainya jika sertifikat tanda tangannya sama dengan rilis resmi.
 
 **Solusi sementara:** pasang MicroG-RE dari [rilis resminya](https://github.com/MorpheApp/MicroG-RE/releases).
+Jika LINE mengatakan rilis resmi tidak tepercaya, matikan **Periksa sertifikat MicroG-RE** di
+**Andrew's Patch Setting**. Lakukan ini hanya jika rilis resmi sudah terpasang.
 
 ### Facebook: aplikasi Meta lain tidak bisa dipasang (build yang ditandatangani ulang)
 

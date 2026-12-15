@@ -21,7 +21,7 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 パッチの説明は自動で生成され、翻訳されます。パッチの名前は英語のままです。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.4.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.4.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;合計 63 件のパッチ
+> **[v4.5.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;合計 63 件のパッチ
 <details open>
 <summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 件のパッチ</summary>
 <br>
@@ -167,6 +167,8 @@ MicroG-RE でも解決しません。
 そのため、署名証明書が公式リリースと同じ場合にだけ使います。
 
 **回避策：**MicroG-RE を[公式リリース](https://github.com/MorpheApp/MicroG-RE/releases)からインストールしてください。
+公式リリースが信頼できないと LINE に表示される場合は、**Andrew's Patch Setting** の **MicroG-RE の証明書を確認** をオフにしてください。公式リリースをインストールしているときだけ、
+オフにしてください。
 
 ### Facebook：他の Meta アプリがインストールできない（再署名したビルド）
 
