@@ -167,8 +167,7 @@ MicroG-RE でも解決しません。
 そのため、署名証明書が公式リリースと同じ場合にだけ使います。
 
 **回避策：**MicroG-RE を[公式リリース](https://github.com/MorpheApp/MicroG-RE/releases)からインストールしてください。
-公式リリースが信頼できないと LINE に表示される場合（Samsung のデュアルメッセンジャーで作った LINE のクローンなど）は、
-**Andrew's Patch Setting** の **MicroG-RE の証明書を確認** をオフにしてください。公式リリースをインストールしているときだけ、
+公式リリースが信頼できないと LINE に表示される場合は、**Andrew's Patch Setting** の **MicroG-RE の証明書を確認** をオフにしてください。公式リリースをインストールしているときだけ、
 オフにしてください。
 
 ### Facebook：他の Meta アプリがインストールできない（再署名したビルド）
