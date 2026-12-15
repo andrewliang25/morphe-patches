@@ -322,8 +322,10 @@ releases 6.1.4, 7.0.0 and 7.5.0 of `MorpheApp/MicroG-RE`. Get it again with
   one case:
   - In an app clone (Samsung Dual Messenger, issue #295), the clone runs as another Android user.
     `getPackageInfo` still finds the MicroG-RE of the main user, but `hasSigningCertificate` returns
-    false, because MicroG-RE is not installed for the clone's user. Not tested on a device: no
-    Samsung phone.
+    false, because MicroG-RE is not installed for the clone's user. With the fallback, the clone
+    trusts the official release, and maps and Google sign-in work (confirmed by the reporter on a
+    Galaxy S24 Ultra, v4.5.0-dev.1). `isTrusted()` logs nothing when a check passes, so the log does
+    not show which check passed.
   - On a phone with signature spoofing (LSPosed, or a microG ROM), `getPackageInfo` gives the fake
     Google certificate that MicroG-RE declares (`fake-signature`, SHA-256 `f0fd6c5b…60db83`).
     `hasSigningCertificate` still gives the real one (device-observed on Xiaomi, Android 17).
