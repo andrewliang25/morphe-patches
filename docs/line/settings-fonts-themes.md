@@ -160,7 +160,7 @@ Device findings (Xiaomi, Android 16):
 |---|---|---|
 | Keep chats unread | `keepunread` | entry of `na3/e.b(String,String)`, `v0` |
 | Keep unsent messages | `keepunsent` | before the guard's `if-eqz` in `la8/x.invoke`: `if-nez vG` (already a tombstone) and the switch both branch to it |
-| Open links in external browser | `externalbrowser` | entry of `OpenUriActivity$b.a`, `v0` |
+| Open links in external browser | `externalbrowser` | entry of the Intent builder of `OpenUriActivity$b` (`a` in 26.19.x, `b` in 26.20.0), `v0` |
 | Hide LINE TODAY / Shopping / Wallet tab | the three tab patches | each `sget`+`add` pair in `b68/g.a()`, `v2` |
 | Hide AI Friends button | `chatheaderbuttons` | `hideAiFriends(Z)Z` before the `return` of the flag accessor `g45/c.t()` (`.locals 0`, so no free register) |
 | Hide community button | `chatheaderbuttons` | the `OPEN_CHAT` `sget`+`add` pair in `qz1/f.<init>`, the register of the `sget` (`v1`) |
