@@ -3,7 +3,6 @@ package app.andrewliang.patches.shared
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import app.morphe.patcher.patch.SupportedAbi
 
 object Constants {
     /**
@@ -63,32 +62,5 @@ object Constants {
         apkFileType = COMPATIBILITY_LINE.apkFileType,
         appIconColor = COMPATIBILITY_LINE.appIconColor,
         targets = COMPATIBILITY_LINE.targets.filter { it.version!! < "26.19.0" },
-    )
-
-    /**
-     * Facebook (com.facebook.katana).
-     *
-     * Facebook ships as a split app bundle, so it uses [ApkFileType.APKM]; all app code is in
-     * `base.apk`. Pin the exact version the patches were confirmed against.
-     *
-     * Facebook releases roughly every two weeks and Redex reassigns every `LX/…` class name on
-     * each build, so these patches anchor only on names Redex cannot touch. Re-confirm on a bump —
-     * see `docs/facebook-ads-map.md`.
-     *
-     * Each APKMirror variant is a separate build with different DEX. Thus pin the versionCode of
-     * the tested variant for each ABI. The single-`Int` form gives that code to every ABI.
-     */
-    val COMPATIBILITY_FACEBOOK = Compatibility(
-        name = "Facebook",
-        packageName = "com.facebook.katana",
-        apkFileType = ApkFileType.APKM,
-        appIconColor = 0x0864FF, // Facebook brand blue.
-        targets = listOf(
-            AppTarget(
-                version = "577.0.0.50.72",
-                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 474426275),
-                minSdk = 30,
-            ),
-        ),
     )
 }

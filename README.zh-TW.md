@@ -2,13 +2,16 @@
 
 [English](README.md) | 繁體中文 | [日本語](README.ja-JP.md) | [ไทย](README.th-TH.md) | [Bahasa Indonesia](README.id-ID.md)
 
-適用於 LINE 和 Facebook 的 Morphe 修補程式。
+適用於 LINE 的 Morphe 修補程式。
 
 ## ❓ 關於
 
-這是一套適用於 [LINE](https://line.me)（`jp.naver.line.android`）和 Facebook（`com.facebook.katana`）的
+這是一套適用於 [LINE](https://line.me)（`jp.naver.line.android`）的
 [Morphe](https://github.com/MorpheApp) 修補程式。請使用 Morphe CLI 或
 Morphe Manager 套用，產生修改過的 APK。
+
+> **Facebook：**我的 Facebook 修補程式由 [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook) 接續開發。
+> 如需更新、新版 Facebook 的支援和新功能，請前往該專案。
 
 > 💡 **不想自己建置？** 可以到
 > [andrewliang25/patched-apps](https://github.com/andrewliang25/patched-apps/releases) 下載已修補的應用程式。
@@ -124,7 +127,7 @@ Morphe Manager 套用，產生修改過的 APK。
 #### 在應用程式內調整修補程式
 
 套用「[General] Andrew's Patch Setting」修補程式後，大部分修補程式都可以直接開啟或關閉，不必重新修補。在 LINE 中，開啟**設定**，再點**個人檔案**下方的
-**Andrew's Patch Setting**。在 Facebook 中，開啟**選單**（☰），再點最上方的 **Andrew's Patch Setting**。
+**Andrew's Patch Setting**。
 
 部分變更會在應用程式重新啟動後才生效，畫面上會出現重新啟動的按鈕。建置時沒有加入的修補程式不會出現開關。
 
@@ -163,22 +166,10 @@ Morphe Manager 套用，產生修改過的 APK。
 **替代方法：**從 MicroG-RE 的[官方版本](https://github.com/MorpheApp/MicroG-RE/releases)安裝。
 如果 LINE 顯示官方版本無法信任，請在 **Andrew's Patch Setting** 中關閉 **檢查 MicroG-RE 憑證**。請只在已安裝官方版本時這樣做。
 
-### Facebook：無法安裝其他 Meta 應用程式（重新簽署的版本）
-
-**狀況：**安裝已修補的 **Facebook** 後，**Facebook Lite** 和 **Messenger** 會因
-`INSTALL_FAILED_DUPLICATE_PERMISSION` 無法安裝。
-
-**原因：**Meta 的應用程式使用相同的權限名稱，Android 只允許簽署相同的應用程式共用。已修補的版本經過重新簽署。
-[patched-apps](https://github.com/andrewliang25/patched-apps#meta-app-clones-duplicate-permission-conflict) 也有相同的衝突。
-
-**替代方法：**用 Root 掛載安裝，或兩個應用程式只保留其中一個。
-
 ## 🙏 特別感謝
 
 - [@f870103](https://github.com/f870103) — 借出 LINE 帳號供測試，並找到 LINE Pay 應用程式的轉址網址。
 - [@uta-a](https://github.com/uta-a) — Google 登入修正、官方 MicroG-RE 憑證檢查、「Hide Agent i buttons」中部分 Agent i 項目，以及「Show who read messages」的構想來自 [linimal](https://github.com/uta-a/linimal)。
-- [@SapitoSucio](https://github.com/SapitoSucio) — 這裡的部分功能與實作構想來自 [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches)。
-- [@SysAdminDoc](https://github.com/SysAdminDoc) — 在 [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) 中發現部分限時動態和 Reels 下載後沒有聲音。
 
 ## ⭐ Star 歷史
 

@@ -2,13 +2,16 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja-JP.md) | [ไทย](README.th-TH.md) | Bahasa Indonesia
 
-Patch Morphe untuk LINE dan Facebook.
+Patch Morphe untuk LINE.
 
 ## ❓ Tentang
 
 Ini adalah patch [Morphe](https://github.com/MorpheApp) untuk [LINE](https://line.me)
-(`jp.naver.line.android`) dan Facebook (`com.facebook.katana`). Terapkan dengan Morphe CLI atau
+(`jp.naver.line.android`). Terapkan dengan Morphe CLI atau
 Morphe Manager untuk membuat APK yang dimodifikasi.
+
+> **Facebook:** Pengembangan patch Facebook saya berlanjut di [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook).
+> Buka di sana untuk pembaruan, dukungan versi Facebook yang lebih baru, dan fitur baru.
 
 > 💡 **Tidak mau membuatnya sendiri?** Unduh aplikasi yang sudah di-patch dari
 > [andrewliang25/patched-apps](https://github.com/andrewliang25/patched-apps/releases).
@@ -125,7 +128,7 @@ Atau tambahkan URL repositori ini sebagai sumber patch di Morphe: https://github
 
 Dengan patch "[General] Andrew's Patch Setting", Anda bisa menyalakan atau mematikan sebagian besar
 patch tanpa menerapkan patch lagi. Di LINE, buka **Pengaturan**, lalu **Andrew's Patch Setting** di
-bawah **Profil**. Di Facebook, buka **Menu** (☰), lalu **Andrew's Patch Setting** di bagian atas.
+bawah **Profil**.
 
 Beberapa perubahan baru muncul setelah aplikasi dimulai ulang. Layar lalu menampilkan tombol untuk
 memulai ulang aplikasi. Patch yang tidak Anda masukkan ke build tidak punya sakelar.
@@ -173,23 +176,10 @@ LINE. Jadi patch hanya memakainya jika sertifikat tanda tangannya sama dengan ri
 Jika LINE mengatakan rilis resmi tidak tepercaya, matikan **Periksa sertifikat MicroG-RE** di
 **Andrew's Patch Setting**. Lakukan ini hanya jika rilis resmi sudah terpasang.
 
-### Facebook: aplikasi Meta lain tidak bisa dipasang (build yang ditandatangani ulang)
-
-**Masalah:** Jika **Facebook** yang di-patch terpasang, **Facebook Lite** dan **Messenger** gagal
-dipasang dengan `INSTALL_FAILED_DUPLICATE_PERMISSION`.
-
-**Penyebab:** Aplikasi Meta memakai nama izin yang sama, dan Android hanya mengizinkannya jika
-aplikasi punya tanda tangan yang sama. Build yang di-patch ditandatangani ulang. Konflik yang sama
-terjadi di [patched-apps](https://github.com/andrewliang25/patched-apps#meta-app-clones-duplicate-permission-conflict).
-
-**Solusi sementara:** pasang dengan **Root Mount**, atau simpan hanya salah satu dari dua aplikasi itu.
-
 ## 🙏 Terima kasih
 
 - [@f870103](https://github.com/f870103) — meminjamkan akun LINE untuk pengujian, dan menemukan URL pengalihan aplikasi LINE Pay.
 - [@uta-a](https://github.com/uta-a) — perbaikan login Google, pemeriksaan sertifikat MicroG-RE resmi, beberapa entri Agent i di "Hide Agent i buttons", dan "Show who read messages" mengambil ide dari [linimal](https://github.com/uta-a/linimal).
-- [@SapitoSucio](https://github.com/SapitoSucio) — beberapa fitur dan implementasi di sini mengambil ide dari [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches).
-- [@SysAdminDoc](https://github.com/SysAdminDoc) — menemukan di [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) bahwa beberapa unduhan story dan reel tersimpan tanpa suara.
 
 ## ⭐ Riwayat bintang
 

@@ -1,6 +1,6 @@
 ---
 name: app-bump
-description: Add support for a new version of a patched app (LINE, Facebook, or any app in Constants.kt) - decompile it, apply every patch of the app, re-anchor the ones that drift, prove each site changed on every supported version, and pin the version. Use when a new app release must be supported or audited.
+description: Add support for a new version of a patched app (LINE or any app in Constants.kt) - decompile it, apply every patch of the app, re-anchor the ones that drift, prove each site changed on every supported version, and pin the version. Use when a new app release must be supported or audited.
 ---
 
 # App version bump
@@ -131,19 +131,6 @@ notes for your app at the end of this file before step 1.
   uses.
 - Docs: `docs/line/` (`README.md` lists the files and the open items). Past bumps: 26.14.0 (16 patches
   broke), 26.15.1 (18 of 30), 26.17.1 (6 of 39 failed, and 1 applied with no change).
-
-### Facebook (`--app FACEBOOK`)
-
-- The Facebook patches are in keep-alive mode on the pinned version. Bump only when the user asks
-  or the pinned version stops working. Do not bump early.
-- Use the APKMirror "(Android 11+)" bundle. The "(Android 9+)" bundles keep most code in a
-  Superpack `.spo` file that the patcher cannot read, so most patches fail with "Could not find
-  class". That is the wrong file, not drift. One `classes.dex` in `base.apk` means this case.
-- Facebook strips resource names and renames every class and method about every two weeks.
-  Anchor on string literals, GraphQL names and method shape.
-- SysAdminDoc/HushFacebook (a fork of these patches) publishes the drift fixes of newer versions
-  in its changelog.
-- Docs: `docs/facebook-ads-map.md` and `docs/facebook-theme-map.md`.
 
 ### Another app
 

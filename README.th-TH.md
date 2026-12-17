@@ -2,13 +2,16 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja-JP.md) | ไทย | [Bahasa Indonesia](README.id-ID.md)
 
-แพตช์ Morphe สำหรับ LINE และ Facebook
+แพตช์ Morphe สำหรับ LINE
 
 ## ❓ เกี่ยวกับโปรเจกต์
 
 นี่คือแพตช์ [Morphe](https://github.com/MorpheApp) สำหรับ [LINE](https://line.me)
-(`jp.naver.line.android`) และ Facebook (`com.facebook.katana`) ใช้ Morphe CLI หรือ
+(`jp.naver.line.android`) ใช้ Morphe CLI หรือ
 Morphe Manager เพื่อใส่แพตช์และสร้าง APK ที่แก้ไขแล้ว
+
+> **Facebook:** การพัฒนาแพตช์ Facebook ของฉันดำเนินต่อที่ [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook)
+> ไปที่นั่นเพื่อรับอัปเดต การรองรับ Facebook เวอร์ชันใหม่ และฟีเจอร์ใหม่
 
 > 💡 **ไม่อยากสร้างเอง?** ดาวน์โหลดแอปที่ใส่แพตช์แล้วได้จาก
 > [andrewliang25/patched-apps](https://github.com/andrewliang25/patched-apps/releases)
@@ -124,8 +127,7 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 #### เปลี่ยนแพตช์ในแอป
 
 แพตช์ "[General] Andrew's Patch Setting" ช่วยให้คุณเปิดหรือปิดแพตช์ส่วนใหญ่ได้โดยไม่ต้องใส่แพตช์ใหม่
-ใน LINE ให้เปิด **ตั้งค่า** แล้วเปิด **Andrew's Patch Setting** ใต้ **โปรไฟล์** ใน Facebook ให้เปิด
-**เมนู** (☰) แล้วเปิด **Andrew's Patch Setting** ที่ด้านบนสุด
+ใน LINE ให้เปิด **ตั้งค่า** แล้วเปิด **Andrew's Patch Setting** ใต้ **โปรไฟล์**
 
 การเปลี่ยนแปลงบางอย่างจะแสดงหลังจากรีสตาร์ทแอปเท่านั้น ในกรณีนี้หน้าจอจะแสดงปุ่มสำหรับรีสตาร์ท
 แพตช์ที่คุณไม่ได้ใส่ในบิลด์จะไม่มีสวิตช์
@@ -170,22 +172,10 @@ QR code
 **วิธีแก้ชั่วคราว:** ติดตั้ง MicroG-RE จาก[รุ่นทางการ](https://github.com/MorpheApp/MicroG-RE/releases)
 ถ้า LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ ให้ปิด **ตรวจสอบใบรับรองของ MicroG-RE** ใน **Andrew's Patch Setting** ทำเช่นนี้เฉพาะเมื่อติดตั้งรุ่นทางการแล้วเท่านั้น
 
-### Facebook: ติดตั้งแอปอื่นของ Meta ไม่ได้ (บิลด์ที่เซ็นใหม่)
-
-**ปัญหา:** เมื่อติดตั้ง **Facebook** ที่ใส่แพตช์แล้ว **Facebook Lite** และ **Messenger** จะติดตั้งไม่สำเร็จ
-พร้อมข้อผิดพลาด `INSTALL_FAILED_DUPLICATE_PERMISSION`
-
-**สาเหตุ:** แอปของ Meta ใช้ชื่อสิทธิ์ร่วมกัน และ Android อนุญาตเฉพาะเมื่อแอปมีลายเซ็นเดียวกัน บิลด์ที่ใส่แพตช์
-ถูกเซ็นใหม่ ปัญหาเดียวกันเกิดใน [patched-apps](https://github.com/andrewliang25/patched-apps#meta-app-clones-duplicate-permission-conflict)
-
-**วิธีแก้ชั่วคราว:** ติดตั้งแบบ **Root Mount** หรือเก็บไว้เพียงแอปเดียวจากสองแอปนี้
-
 ## 🙏 ขอขอบคุณ
 
 - [@f870103](https://github.com/f870103) — ให้ยืมบัญชี LINE สำหรับทดสอบ และค้นพบ URL สำหรับเปลี่ยนเส้นทางไปยังแอป LINE Pay
 - [@uta-a](https://github.com/uta-a) — การแก้ไขการเข้าสู่ระบบด้วย Google, การตรวจใบรับรองของ MicroG-RE ทางการ, รายการ Agent i บางส่วนของ "Hide Agent i buttons" และ "Show who read messages" ได้แนวคิดมาจาก [linimal](https://github.com/uta-a/linimal)
-- [@SapitoSucio](https://github.com/SapitoSucio) — ฟีเจอร์และวิธีทำบางส่วนในที่นี้ได้แนวคิดมาจาก [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches)
-- [@SysAdminDoc](https://github.com/SysAdminDoc) — พบใน [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) ว่าสตอรี่และรีลบางรายการที่ดาวน์โหลดไม่มีเสียง
 
 ## ⭐ ประวัติการติดดาว
 
