@@ -12,7 +12,7 @@ object Constants {
      * Pin the exact version the patches were developed and confirmed against.
      * Add a new version to this list after you verify it.
      *
-     * 26.19.0 and 26.19.2 need Android 11 (API 30). Every fingerprint must match all supported
+     * 26.19.0, 26.19.2 and 26.20.0 need Android 11 (API 30). Every fingerprint must match all supported
      * versions, so anchor only on names R8 keeps.
      * Keep targets sorted in ascending version order (oldest to newest).
      *
@@ -34,6 +34,11 @@ object Constants {
             AppTarget(
                 version = "26.19.2",
                 versionCode = 261920183,
+                minSdk = 30,
+            ),
+            AppTarget(
+                version = "26.20.0",
+                versionCode = 262000117,
                 minSdk = 30,
             ),
         ),

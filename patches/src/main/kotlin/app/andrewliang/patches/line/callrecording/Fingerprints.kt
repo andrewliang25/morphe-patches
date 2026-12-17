@@ -5,6 +5,7 @@ import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.patch.BytecodePatchContext
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -28,7 +29,7 @@ internal object CallRecordingGateFingerprint : Fingerprint(
     },
 )
 
-/** `premiumcall.a.d()` is the enable gate (`st7.e.l() != ro7.b.INACTIVE`). Forced true. */
+/** `premiumcall.a.d()` is the enable gate of 26.19.x (state is not `INACTIVE`). Forced true. */
 internal object CallRecordingEnabledFingerprint : Fingerprint(
     custom = { method, classDef ->
         classDef.type == PREMIUMCALL_GATE &&
@@ -38,7 +39,7 @@ internal object CallRecordingEnabledFingerprint : Fingerprint(
     },
 )
 
-/** `premiumcall.a.e()` is the premium gate (`d() && st7.e.r()`). Forced true. */
+/** `premiumcall.a.e()` is the plan gate of 26.19.x (`d()` and the plan). Forced true. */
 internal object CallRecordingPremiumFingerprint : Fingerprint(
     custom = { method, classDef ->
         classDef.type == PREMIUMCALL_GATE &&
@@ -46,6 +47,24 @@ internal object CallRecordingPremiumFingerprint : Fingerprint(
             method.returnType == "Z" &&
             method.parameterTypes.isEmpty()
     },
+)
+
+/**
+ * `toString` of the `Lab` call recording state of 26.20.0 (`no7/g$b`), which prints
+ * "Lab(isSupported=…)". Kotlin keeps the text, so it names the class on every version that has
+ * the sealed state.
+ */
+internal object CallRecordingLabStateFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(string("Lab(isSupported=")),
+)
+
+/** `toString` of the `Official` call recording state of 26.20.0 (`no7/g$c`). */
+internal object CallRecordingOfficialStateFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(string("Official(isSupported=")),
 )
 
 /**
@@ -87,22 +106,6 @@ internal fun BytecodePatchContext.featureShareInterfaces(): Set<String> {
     }
     return interfaces
 }
-
-private const val UPLOAD_NETWORK = "Lcom/linecorp/voip2/feature/recording/upload/b\$a;"
-
-/**
- * A method of the export router (`bu7/a` in 26.16.0), which sends each finished recording to Keep
- * Memo or to device storage. Its method `b()` picks the upload network type from the enum
- * `recording.upload.b$a`, whose package and constant names are not obfuscated. No other method
- * reads both constants. The patch finds the router class from this match.
- */
-internal object CallRecordingExportNetworkFingerprint : Fingerprint(
-    returnType = "Ljava/lang/Enum;",
-    filters = listOf(
-        fieldAccess(definingClass = UPLOAD_NETWORK, name = "UNMETERED", opcode = Opcode.SGET_OBJECT),
-        fieldAccess(definingClass = UPLOAD_NETWORK, name = "CONNECTED", opcode = Opcode.SGET_OBJECT),
-    ),
-)
 
 private const val MEDIA_TYPE = "Lcom/linecorp/andromeda/core/session/constant/MediaType;"
 
