@@ -12,7 +12,7 @@ every option.
 
 ```bash
 .agents/skills/verify-patch/scripts/verify.sh "[General] Custom font"            # build + both LINE versions
-.agents/skills/verify-patch/scripts/verify.sh --no-build -v 26.17.1 "<a>" "<b>"  # one version, two patches
+.agents/skills/verify-patch/scripts/verify.sh --no-build -v 26.19.0 "<a>" "<b>"  # one version, two patches
 .agents/skills/verify-patch/scripts/verify.sh --all --no-diff                     # every LINE patch, fast
 ```
 

@@ -1,7 +1,6 @@
 package app.andrewliang.patches.line.hidecalendar
 
 import app.andrewliang.patches.line.shared.attachTileTypesPatch
-import app.andrewliang.patches.line.shared.hideAttachTile
 import app.andrewliang.patches.line.shared.hideIfLineSetting
 import app.andrewliang.patches.line.shared.lineSettingsExtensionPatch
 import app.andrewliang.patches.line.shared.markLineSettingIncluded
@@ -72,8 +71,7 @@ val hideCalendarButtonPatch = bytecodePatch(
             addInstructions(result + 1, hideIfLineSetting(FEATURE, "v$shown"))
         }
 
-        // 2. Chat-room "+" attach menu: hide the calendar tile.
-        hideAttachTile(AttachMenuCalendarButtonFingerprint.method.definingClass, FEATURE)
+        // 2. Chat-room "+" attach menu: attachTileTypesPatch drops the calendar tile.
 
         // 3. Chat-room top toolbar: the button is added at two chat-type branches, each a
         //    `sget-object CALENDAR_BUTTON` + following add call. Skip both pairs.

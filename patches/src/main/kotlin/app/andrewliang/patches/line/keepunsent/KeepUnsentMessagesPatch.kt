@@ -75,10 +75,8 @@ val keepUnsentMessagesPatch = bytecodePatch(
 
         val guardRegister = (instructions[guardIndex + 1] as OneRegisterInstruction).registerA
 
-        // The fetched row (na8.b), taken from whatever the guard reads its receiver off. Anchoring on
-        // it keeps the id search below from wandering: an `iget-wide` off the same object the guard
-        // reads is the row's id, and sits in the same straight-line stretch, so its destination
-        // register is live where we inject.
+        // The fetched row (na8.b), taken from whatever the guard reads its receiver off. The block
+        // reads the message id off this row, and the skip target returns it.
         val guardReceiverRegister = (instructions[guardIndex] as FiveRegisterInstruction).registerC
         val rowReadIndex = (guardIndex - 1 downTo 0).firstOrNull { index ->
             instructions[index].opcode == Opcode.IGET_OBJECT &&
@@ -86,42 +84,28 @@ val keepUnsentMessagesPatch = bytecodePatch(
         } ?: throw PatchException("unsend: guard receiver read not found in ${method.definingClass}")
         val rowRegister = (instructions[rowReadIndex] as TwoRegisterInstruction).registerB
 
-        // The message id, read off that row between load and guard. Which of na8.b's longs it is
-        // (local vs server id) does not matter — the extension's WHERE clause accepts either. On
-        // 26.11.0 it is `b`, the server id.
-        val existingIdRegister = ((rowReadIndex + 1) until guardIndex)
-            .firstOrNull { index ->
-                instructions[index].opcode == Opcode.IGET_WIDE &&
-                    (instructions[index] as TwoRegisterInstruction).registerB == rowRegister
-            }
-            ?.let { (instructions[it] as TwoRegisterInstruction).registerA }
-
-        // From 26.17.1 R8 drops that read, so the block reads the id itself: the same field as the
-        // first `iget-wide` on the row class in the method (`b`, as on older versions). It then
-        // jumps straight to the skip target, which must return the row. Every other register is
-        // dead there, so any free low pair can take the id. Do not fall into the original guard
-        // branch: the long pair then meets the stock path, which still reads those registers as
-        // objects, and ART rejects the method.
+        // The block reads the message id itself: the same field as the first `iget-wide` on the
+        // row class in the method. Which of the row's longs it is (local or server id) does not
+        // matter, because the extension's WHERE clause accepts either. The block then jumps
+        // straight to the skip target, which must return the row. Every other register is dead
+        // there, so any free low pair can take the id. Do not fall into the original guard branch:
+        // the long pair then meets the stock path, which still reads those registers as objects,
+        // and ART rejects the method.
         val rowType = ((instructions[rowReadIndex] as ReferenceInstruction).reference as FieldReference)
             .definingClass
-        val ownIdRead = if (existingIdRegister != null) {
-            null
-        } else {
-            val idField = instructions.firstNotNullOfOrNull {
-                val reference = (it as? ReferenceInstruction)?.reference as? FieldReference
-                reference.takeIf { _ ->
-                    it.opcode == Opcode.IGET_WIDE && reference?.definingClass == rowType
-                }
-            } ?: throw PatchException("unsend: message id field of $rowType not found in ${method.definingClass}")
-
-            val skipTarget = branchTarget(instructions, guardIndex + 3)
-            val skipReturn = instructions.getOrNull(skipTarget)
-            if (skipReturn?.opcode != Opcode.RETURN_OBJECT ||
-                (skipReturn as OneRegisterInstruction).registerA != rowRegister
-            ) {
-                throw PatchException("unsend: skip target does not return the row in ${method.definingClass}")
+        val idField = instructions.firstNotNullOfOrNull {
+            val reference = (it as? ReferenceInstruction)?.reference as? FieldReference
+            reference.takeIf { _ ->
+                it.opcode == Opcode.IGET_WIDE && reference?.definingClass == rowType
             }
-            idField to method.getInstruction(skipTarget)
+        } ?: throw PatchException("unsend: message id field of $rowType not found in ${method.definingClass}")
+
+        val skipTarget = branchTarget(instructions, guardIndex + 3)
+        val skipReturn = instructions.getOrNull(skipTarget)
+        if (skipReturn?.opcode != Opcode.RETURN_OBJECT ||
+            (skipReturn as OneRegisterInstruction).registerA != rowRegister
+        ) {
+            throw PatchException("unsend: skip target does not return the row in ${method.definingClass}")
         }
 
         // Registers whose type is proven before the guard. The lambda's parameter is `check-cast`ed
@@ -165,11 +149,10 @@ val keepUnsentMessagesPatch = bytecodePatch(
         // silently mis-assembled. On 26.11.0 these are v1/v6/v7, but the method is `.locals 29`,
         // so a future version could spill them. Fail loudly rather than keeping messages with no
         // label: an unmarked kept message is indistinguishable from one that was never unsent.
-        val messageIdRegister = existingIdRegister
-            ?: (0 until MAX_NIBBLE_REGISTER).first { register ->
-                register !in setOf(guardRegister, databaseHolderRegister, rowRegister) &&
-                    register + 1 !in setOf(guardRegister, databaseHolderRegister, rowRegister)
-            }
+        val messageIdRegister = (0 until MAX_NIBBLE_REGISTER).first { register ->
+            register !in setOf(guardRegister, databaseHolderRegister, rowRegister) &&
+                register + 1 !in setOf(guardRegister, databaseHolderRegister, rowRegister)
+        }
         val highestRegister = maxOf(
             guardRegister,
             databaseHolderRegister,
@@ -185,13 +168,10 @@ val keepUnsentMessagesPatch = bytecodePatch(
         }
 
         // The guard register is dead here (the skipped block reassigns it immediately), so it is
-        // free to borrow for the database reference before being forced to 1.
+        // free to borrow for the database reference.
         //
-        // Both new branches go to the original `if-eqz` with the guard value it expects. A row
-        // that is already a tombstone (non-zero) skips the block as before. With the setting off,
-        // the guard is 0, so the stock unsend runs. A marked row then skips the block: through
-        // the guard forced to 1 when LINE reads the id, or by a jump to the skip target when the
-        // block reads the id itself.
+        // A row that is already a tombstone (non-zero) skips the block as before. With the setting
+        // off, the guard is 0, so the stock unsend runs. A marked row jumps to the skip target.
         method.addInstructionsWithLabels(
             guardIndex + 2,
             """
@@ -199,17 +179,12 @@ val keepUnsentMessagesPatch = bytecodePatch(
             """ + readLineSetting("keepUnsentMessages", "v$guardRegister") + """
                 if-eqz v$guardRegister, :stock
                 iget-object v$guardRegister, v$databaseHolderRegister, ${databaseField.definingClass}->${databaseField.name}:${databaseField.type}
-            """ + (ownIdRead?.let { (idField, _) ->
-                """
                 iget-wide v$messageIdRegister, v$rowRegister, ${idField.definingClass}->${idField.name}:${idField.type}
-                """
-            } ?: "") + """
                 invoke-static {v$guardRegister, v$messageIdRegister, v${messageIdRegister + 1}}, $EXTENSION->$MARK_UNSENT
-            """ + (if (ownIdRead != null) "goto/16 :skip" else "const/16 v$guardRegister, 0x1"),
-            *listOfNotNull(
-                ExternalLabel("stock", method.getInstruction(guardIndex + 2)),
-                ownIdRead?.let { (_, skip) -> ExternalLabel("skip", skip) },
-            ).toTypedArray(),
+                goto/16 :skip
+            """,
+            ExternalLabel("stock", method.getInstruction(guardIndex + 2)),
+            ExternalLabel("skip", method.getInstruction(skipTarget)),
         )
         markLineSettingIncluded("keepUnsentMessages")
 

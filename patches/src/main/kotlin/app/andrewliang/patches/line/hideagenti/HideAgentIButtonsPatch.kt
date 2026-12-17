@@ -70,38 +70,11 @@ val hideAgentIButtonsPatch = bytecodePatch(
         if (retRegister > 15) throw PatchException("Search bar flag accessor returns v$retRegister")
         accessor.addInstructions(ret.index, hideIfLineSetting(SWITCH, "v$retRegister"))
 
-        // Chats: while the switch is on, both getters of the hidden-until time return
-        // Long.MAX_VALUE. The chat and the Settings screen only compare it with the current time,
-        // so Agent i stays hidden whatever the user picks. The result register pair is written
-        // only by the getter's `move-result-wide`, so it is free at entry.
-        val getters = mutableListOf<String>()
-        classDefForEach { classDef ->
-            val matches = classDef.methods.filter(::isAgentIInChatHiddenUntilGetter)
-            if (matches.isEmpty()) return@classDefForEach
-
-            val mutableClass = mutableClassDefBy(classDef.type)
-            matches.forEach { match ->
-                val getter = mutableClass.methods.first {
-                    it.name == match.name && it.returnType == "J" && it.parameterTypes.isEmpty()
-                }
-                val result = (getter.getInstruction(2) as OneRegisterInstruction).registerA
-                getter.addInstructionsWithLabels(
-                    0,
-                    readLineSetting(SWITCH, "v$result") +
-                        """
-                            if-eqz v$result, :stock
-                            const-wide v$result, 0x7fffffffffffffffL
-                            return-wide v$result
-                        """,
-                    ExternalLabel("stock", getter.getInstruction(0)),
-                )
-                getters += "${classDef.type}->${match.name}()J"
-            }
-        }
-
-        // From 26.17.1 one boxed function reference replaces both getters. While the switch is
-        // on, the value read from the store becomes Long.MAX_VALUE before it is boxed. The key
-        // register is free after the store read, because the box call takes only the result pair.
+        // Chats: the chat, the Settings screen and the Labs popup read the hidden-until time
+        // through one boxed function reference. While the switch is on, the value read from the
+        // store becomes Long.MAX_VALUE before it is boxed. They only compare it with the current
+        // time, so Agent i stays hidden whatever the user picks. The key register is free after
+        // the store read, because the box call takes only the result pair.
         val boxedReads = mutableListOf<String>()
         classDefForEach { classDef ->
             val matches = classDef.methods.mapNotNull { method ->
@@ -131,9 +104,7 @@ val hideAgentIButtonsPatch = bytecodePatch(
                 boxedReads += "${classDef.type}->${match.name}()"
             }
         }
-        check((getters.size == 2 && boxedReads.isEmpty()) || (getters.isEmpty() && boxedReads.size == 1)) {
-            "Expected 2 Agent i in chat hidden-until getters or 1 boxed read, found $getters $boxedReads"
-        }
+        check(boxedReads.size == 1) { "Expected 1 Agent i in chat hidden-until read, found $boxedReads" }
 
         // + menu: the "Show Agent i in chat" switch gets the value "hidden" while the switch is on.
         // LINE then sets the view GONE and builds no content. The call goes right after the

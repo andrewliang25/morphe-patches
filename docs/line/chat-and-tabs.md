@@ -38,8 +38,8 @@ requires an id that drifts server-side, so avoid it.
 | LINE GIFT (`chathistory_attach_dialog_label_giftshop`) | `yi1.h` | `GIFT` | `contains(ds3.a.GIFT)` |
 | Files `yi1.g`, Contact `yi1.f`, Location `yi1.m`, Voice `yi1.t`, Keep `yi1.i`, PayPay `yi1.p`, Live talk `yi1.l`, LINE MUSIC `yi1.n` | — | (their own) | — |
 
-**To hide one static tile** (used by "[Chat] Hide Transfer button", "[Chat] Hide LINE GIFT button" and the Calendar
-`+` tile): anchor its ctor on the **unique read of its `wi1.b$b` type constant** — each constant is read
+**To hide one static tile on 26.16.0** (the bundle no longer supports it, so the patches dropped this
+path): anchor its ctor on the **unique read of its `wi1.b$b` type constant** — each constant is read
 in that one ctor only, and pinning the ctor's parameter list excludes the enum's `<clinit>` `sput` —
 then `mutableClassDefBy(fp.method.definingClass)`, select `j(Lxk1/b;)Z` by descriptor, and prepend
 `const/4 p0, 0x0` / `return p0`.
@@ -49,8 +49,8 @@ in 26.19.2) keeps a built-in tile only if the tile's type (`cq1.r.d`, enum `zp1.
 `LinkedHashSet` argument, and only the server tools still go through `cq1.a.d(...)`. The set comes
 from `zp1.i.a()` (26.17.1 `no1.j`, 26.18.2 `kp1.i`, 26.19.0 `zp1.j`): it walks
 `zp1.d$b.getEntries()` and calls LINE's availability checks (`es1.b.d()` and others) itself. The menu,
-the badge view model (`zp1.j.a`) and `ro1.k2` all read it. So the predicate patch above works on
-26.16.0 only. The three hide patches also remove `GIFT`, `PAY` and `CALENDAR` from that set before
+the badge view model (`zp1.j.a`) and `ro1.k2` all read it. So the predicate patch above worked on
+26.16.0 only. The three hide patches remove `GIFT`, `PAY` and `CALENDAR` from that set before
 its one real `return-object` (`attachTileTypesPatch`, `LineSettings.hideAttachTiles`). The
 other `return-object` sites follow a throw stub. The real return is a branch target, so the patch
 replaces it in place, which keeps the label on the new call.
@@ -141,7 +141,7 @@ skips it while its switch in "Andrew's Patch Setting" is on (`skipTab` in `line/
 | `COMMERCE` | `commercetab` | `gnb_commerce` — "Shopping" / ja **ショッピング** | `function.maintab.commercetab` (JP) | **[Tab] Hide Shopping tab** |
 | `COMMERCE_TW` | `commercetwtab` | `tw_commerce_tab_gnb` — "Discover" / zh-TW **逛逛** | `function.maintab.commercetwtab` (TW) | **[Tab] Hide Shopping tab** |
 | `SQUARE` | `squaretab` | `access_chatstab_button_openchat` — "OpenChat" | `rm5.b.C()` (`n76.b.B()` in 26.19.0) | **[Tab] Hide OpenChat tab** |
-| `TIMELINE` | `timeline` | — | `db0.k0.a(m2)` | [Tab] Hide VOOM tab |
+| `TIMELINE` | `timeline` | — | `db0.k0.a(m2)` | — (removed in 26.19.0) |
 | `NEWS` / `NEWS_ROW` | `newstab` / `newsrowtab` | — | `s28.a.b()` / `kc3.d.a()` | [Tab] Hide LINE TODAY tab |
 | `CALL` | `call` | — | `y28.d.c()` | — |
 | `MINI` / `WALLET` | `minitab` / `wallettab` | — | `m2.a().Y().d()` / `m2.a().H0().l()` | [Tab] Hide Wallet tab |
@@ -155,8 +155,7 @@ single slot. Three rules follow:
   the branch's trailing `goto`, so the slot stays empty, as stock LINE does when the gate is on.
 - **Anchor each patch on its own constants only.** The tab patches run in arbitrary order against one
   method and each fingerprint resolves *after* earlier mutations, so anchoring on a constant another
-  patch removes breaks the match. (Thus [Tab] Hide Shopping tab avoids `TIMELINE` and `MINI`/`WALLET`; see
-  also `hidevoomtab/Fingerprints.kt`.) The patches now skip pairs instead of deleting them, so every
+  patch removes breaks the match. (Thus [Tab] Hide Shopping tab avoids `MINI`/`WALLET`.) The patches now skip pairs instead of deleting them, so every
   constant stays, but keep the rule: a future patch may delete again.
 - **The switch value goes in `v2`.** `b68/g.a()` is `.locals 4`, and `v2` is dead at all seven pairs:
   the code after each pair writes `v2` before it reads it, or never reads it again. Recheck this on a

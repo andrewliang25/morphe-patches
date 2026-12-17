@@ -2,20 +2,17 @@
 
 The supported LINE versions, the anchors that survive a version bump, and the offline build and apply recipe. See [README.md](README.md) for the other LINE docs.
 
-## Supported versions (26.16.0, 26.17.1, 26.18.2, 26.19.0 and 26.19.2)
+## Supported versions (26.19.0 and 26.19.2)
 
-26.16.0 needs Android 11 (API 30), so it is the version for Android 11 and 12. 26.17.1 needs
-Android 12L (API 32), and so does 26.18.2. The versions cover the same phones that 26.14.0, 26.15.1 and 26.16.0
-covered, so the bundle dropped 26.14.0 and 26.15.1 with the 26.17.1 bump. Each target in
+26.19.0 and 26.19.2 need Android 11 (API 30). The bundle dropped 26.16.0, 26.17.1 and 26.18.2,
+because 26.19.0 covers the same phones: 26.16.0 also needed API 30, and 26.17.1 and 26.18.2 needed
+API 32. The two VOOM patches went with them, because 26.19.0 has no VOOM. Each target in
 `Constants.kt` (`COMPATIBILITY_LINE.targets`, ascending order) pins the version, its `versionCode`
 and its `minSdk`. All splits of a LINE bundle share one `versionCode`, so the single-`Int` form of
 `AppTarget` applies it to every ABI.
 
 | Version | versionCode | minSdk |
 |---|---|---|
-| 26.16.0 | 261600106 | 30 |
-| 26.17.1 | 261710173 | 32 |
-| 26.18.2 | 261820153 | 32 |
 | 26.19.0 | 261900178 | 30 |
 | 26.19.2 | 261920183 | 30 |
 
@@ -37,7 +34,7 @@ anchor is a name that R8 keeps:
 |---|---|---|
 | `shared/ResourceIds.kt` | A resource id from its name in `res/values/public.xml` | Nine patches |
 | `line/shared/HomeState.kt` | The Home state class from its `PageData(modules=` text, the element type from the generic signature of its list field, and the module field as the one field whose type has `getType()` | Hide Home modules, Hide Home content feed, Disable LINE Premium, Hide calendar buttons |
-| `line/shared/AttachTile.kt` | The availability check of a "+" menu tile: the override of the one abstract `Z` method of the tile base class that takes one argument | Hide LINE GIFT, Hide Transfer, Hide calendar buttons |
+| `line/shared/AttachTile.kt` | The set of "+" menu tile types that LINE shows: the `()LinkedHashSet` method that walks the tile-type enum | Hide LINE GIFT, Hide Transfer, Hide calendar buttons |
 
 `HomeState.addModuleFilter` adds one `filterName(List)List` method and one branchless call at the
 top of the state constructor. A filter with a switch returns the input list while the switch is off.
@@ -55,8 +52,7 @@ dex with the original dex method by method:
 5. Read each site that reuses a register on the new version. The register must be dead there.
 
 26.19.0 needs Android 11 (API 30) again, like 26.16.0. It removed VOOM (the `TIMELINE` main tab and
-`LineVoomActivity` are gone), so *Disable VOOM* and *Hide VOOM tab* use `COMPATIBILITY_LINE_VOOM`
-(the targets up to 26.18.2) and keep a `methodOrNull` guard for a forced build. On the 26.19.0 bump,
+`LineVoomActivity` are gone). On the 26.19.0 bump,
 26.19.0 changed 105 LINE methods, 26.16.0 changed 107, and 26.17.1 and 26.18.2 changed 106. On
 26.18.2 the changed methods were the same as those of the released v4.2.0-dev.1 bundle. The one
 26.19.0 method above the expected 104 was not traced.
@@ -65,8 +61,7 @@ On the 26.19.2 bump, 26.19.0 and 26.19.2 each changed 104 LINE methods, with the
 26.16.0 changed 107, and 26.17.1 and 26.18.2 changed 106. On 26.19.0 the changed methods were the
 same as those of the released v4.3.0-dev.1 bundle. 26.19.2 has the same minSdk (30) as 26.19.0.
 Only *Unlock app icons* broke: R8 merged its list parse lambda with another lambda behind a
-`packed-switch`. `COMPATIBILITY_LINE_VOOM` keeps the targets before 26.19.0, so a new version
-needs no edit there.
+`packed-switch`.
 
 On the 26.18.2 bump, 26.17.1 and 26.18.2 each changed 105 LINE methods, and 26.16.0 changed 106. On
 26.16.0 and 26.17.1 the changed methods and their edits were the same as those of the released

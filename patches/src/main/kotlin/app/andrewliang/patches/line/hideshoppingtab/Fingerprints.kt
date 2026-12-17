@@ -15,9 +15,8 @@ private const val MAIN_TAB = "Ljp/naver/line/android/activity/main/a;"
  * `sget-object` indices whose `sget`+`ArrayList.add` pairs are skipped.
  *
  * Constraining the return type to `List` keeps the enum's own `<clinit>` `sput`s — and the
- * switch tables in `xy7.g` / `xy7.d` / `wy7.f0` — out of the match. Deliberately anchors on
- * neither `MINI`/`WALLET` nor `TIMELINE`, which the Hide-Wallet-tab and Hide-VOOM-tab patches
- * can change first.
+ * switch tables in `xy7.g` / `xy7.d` / `wy7.f0` — out of the match. Deliberately does not anchor
+ * on `MINI`/`WALLET`, which the Hide-Wallet-tab patch can change first.
  */
 internal object ShoppingTabListFingerprint : Fingerprint(
     returnType = "Ljava/util/List;",
