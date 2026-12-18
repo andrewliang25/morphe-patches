@@ -106,6 +106,17 @@ notes for your app at the end of this file before step 1.
   a field, and the old body becomes one case (26.19.2, the App icon list parse). A patch that
   expects a fixed instruction at index 0 breaks. Find the instruction by its shape before the
   first match of the fingerprint.
+- **R8 can swap the names of two methods in one class and inline a call.** In 26.20.0 the Intent
+  builder of `OpenUriActivity$b` became `b` and the web check became `a`, and the builder no longer
+  called the check. Pin a method in a kept class by its full signature, not by name or by a call.
+- **R8 can rewrite a branch.** `if-eqz` over a `goto` to the exit became one `if-nez` to the exit
+  (26.20.0, the keep-unsent guard). Accept both forms, and take the exit from the branch that jumps
+  to it.
+- **An app can redesign a feature between versions.** In 26.20.0 LINE replaced the call recording
+  state enum with a sealed type and moved its gates into lambdas. Map each old gate to the new one
+  by what it computes (the same interface calls), then keep both layouts in the patch with a check
+  that one matched. Kotlin `toString` texts of a sealed type (`"Lab(isSupported="`) name its
+  classes.
 - **A `methodOrNull` site that drifts** applies with no error. Only the method diff of step 5 shows
   it.
 - **Injected smali must not name an obfuscated class.** The patch applies, and the call points at a

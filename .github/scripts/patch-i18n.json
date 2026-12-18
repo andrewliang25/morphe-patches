@@ -63,7 +63,6 @@
   "Adds \"Andrew's Patch Setting\" to LINE Settings, below \"Profile\". There you can turn some patches on or off without patching again, and see the credits and licenses.": "在 LINE「設定」中、「個人檔案」下方新增「Andrew's Patch Setting」。你可以在此開關部分修補，無需重新修補，也能查看感謝名單與授權。",
   "Stops LINE from sending usage events to its analytics service, such as the screens you open and the buttons you tap. Crash reports are not changed.": "阻止 LINE 向分析服務傳送使用事件，例如你開啟的畫面與點擊的按鈕。當機報告不變。",
   "Adds a button to LINE's Font page to use a font file from your device. The page then no longer loads LINE's font list from the server.": "在 LINE 的字型頁面新增按鈕，可使用裝置上的字型檔。此頁面之後不再從伺服器載入 LINE 的字型清單。",
-  "VOOM deep links, shares, and notifications do nothing. If you open the standalone VOOM feed, it closes. Messaging and the other tabs do not change.": "VOOM 的深層連結、分享與通知都不會有作用。若開啟獨立的 VOOM 動態，它會關閉。訊息與其他分頁不受影響。",
   "Lets a sub device (a tablet or second phone logged in to the same account) use themes and the Black theme in dark mode. Hides the Theme Shop button there, because LINE does not open the shop on a sub device.": "讓子裝置（登入同一帳號的平板或第二支手機）可使用佈景主題，以及深色模式下的黑色主題。並隱藏該處的佈景主題商店按鈕，因為 LINE 不會在子裝置上開啟商店。",
   "Removes Agent i from the Home header, the search bar, the Wallet tab header and Settings, and hides Agent i in chats permanently, with its \"Show Agent i in chat\" switch in the + menu.": "移除主頁標題列、搜尋列、錢包分頁標題列與「設定」中的 Agent i，並永久隱藏聊天中的 Agent i（連同「+」選單中的「在聊天中顯示 Agent i」開關）。",
   "Removes the LINE AI image editing buttons: \"AI Edit\" in the message long-press menu, the button next to an image message, and the button in the chat, album, Note and profile photo viewers. The normal photo editor stays.": "移除 LINE AI 圖片編輯按鈕：訊息長按選單中的「AI 編輯」、圖片訊息旁的按鈕，以及聊天、相簿、記事與大頭貼檢視器中的按鈕。一般相片編輯器會保留。",
@@ -79,7 +78,6 @@
   "Removes the LINE TODAY (News) tab from the bottom bar.": "移除底部列的 LINE TODAY（新聞）分頁。",
   "Removes the Shopping tab from the bottom bar, including Discover (逛逛) in Taiwan.": "移除底部列的購物分頁，包括台灣的逛逛。",
   "Removes the OpenChat tab from the bottom bar.": "移除底部列的社群分頁。",
-  "Removes the VOOM (formerly Timeline) tab from the main bottom navigation.": "移除主底部導覽列的 VOOM（前身為貼文串）分頁。",
   "Removes the Wallet (LINE Pay) tab from the bottom bar.": "移除底部列的錢包（LINE Pay）分頁。"
  },
  "ja-JP": {
@@ -108,7 +106,6 @@
   "Adds \"Andrew's Patch Setting\" to LINE Settings, below \"Profile\". There you can turn some patches on or off without patching again, and see the credits and licenses.": "LINE の「設定」の「プロフィール」の下に「Andrew's Patch Setting」を追加します。ここで、パッチを再適用せずに一部のパッチをオン/オフでき、クレジットとライセンスも確認できます。",
   "Stops LINE from sending usage events to its analytics service, such as the screens you open and the buttons you tap. Crash reports are not changed.": "LINE が分析サービスに利用イベント(開いた画面やタップしたボタンなど)を送るのを止めます。クラッシュレポートは変わりません。",
   "Adds a button to LINE's Font page to use a font file from your device. The page then no longer loads LINE's font list from the server.": "LINE のフォントページに、端末のフォントファイルを使うボタンを追加します。このページは LINE のフォント一覧をサーバーから読み込まなくなります。",
-  "VOOM deep links, shares, and notifications do nothing. If you open the standalone VOOM feed, it closes. Messaging and the other tabs do not change.": "VOOM のディープリンク、共有、通知は何も起きません。単独の VOOM フィードを開くと閉じます。メッセージと他のタブは変わりません。",
   "Lets a sub device (a tablet or second phone logged in to the same account) use themes and the Black theme in dark mode. Hides the Theme Shop button there, because LINE does not open the shop on a sub device.": "サブ端末(同じアカウントでログインしたタブレットや2台目のスマートフォン)でテーマと、ダークモードのブラックテーマを使えるようにします。LINE はサブ端末でショップを開かないため、そこでは着せかえショップのボタンを非表示にします。",
   "Removes Agent i from the Home header, the search bar, the Wallet tab header and Settings, and hides Agent i in chats permanently, with its \"Show Agent i in chat\" switch in the + menu.": "ホームのヘッダー、検索バー、ウォレットタブのヘッダー、設定から Agent i を削除し、トーク内の Agent i を常に非表示にします。「+」メニューの「トークで Agent i を表示」スイッチも含みます。",
   "Removes the LINE AI image editing buttons: \"AI Edit\" in the message long-press menu, the button next to an image message, and the button in the chat, album, Note and profile photo viewers. The normal photo editor stays.": "LINE の AI 画像編集ボタンを削除します。メッセージの長押しメニューの「AI 編集」、画像メッセージの横のボタン、トーク、アルバム、ノート、プロフィール写真のビューアのボタンが対象です。通常の写真エディタは残ります。",
@@ -124,7 +121,6 @@
   "Removes the LINE TODAY (News) tab from the bottom bar.": "下部バーから LINE TODAY(ニュース)タブを削除します。",
   "Removes the Shopping tab from the bottom bar, including Discover (逛逛) in Taiwan.": "下部バーからショッピングタブを削除します。台湾の逛逛(Discover)も含みます。",
   "Removes the OpenChat tab from the bottom bar.": "下部バーからオープンチャットタブを削除します。",
-  "Removes the VOOM (formerly Timeline) tab from the main bottom navigation.": "下部のメインナビゲーションから VOOM(旧タイムライン)タブを削除します。",
   "Removes the Wallet (LINE Pay) tab from the bottom bar.": "下部バーからウォレット(LINE Pay)タブを削除します。"
  },
  "th-TH": {
@@ -153,7 +149,6 @@
   "Adds \"Andrew's Patch Setting\" to LINE Settings, below \"Profile\". There you can turn some patches on or off without patching again, and see the credits and licenses.": "เพิ่ม \"Andrew's Patch Setting\" ในการตั้งค่า LINE ใต้ \"โปรไฟล์\" ที่นี่คุณเปิดหรือปิดบางแพตช์ได้โดยไม่ต้องแพตช์ใหม่ และดูเครดิตกับสัญญาอนุญาต",
   "Stops LINE from sending usage events to its analytics service, such as the screens you open and the buttons you tap. Crash reports are not changed.": "หยุด LINE ไม่ให้ส่งเหตุการณ์การใช้งาน เช่น หน้าจอที่คุณเปิดและปุ่มที่คุณแตะ ไปยังบริการวิเคราะห์ รายงานข้อขัดข้องไม่เปลี่ยนแปลง",
   "Adds a button to LINE's Font page to use a font file from your device. The page then no longer loads LINE's font list from the server.": "เพิ่มปุ่มในหน้าฟอนต์ของ LINE เพื่อใช้ไฟล์ฟอนต์จากอุปกรณ์ของคุณ จากนั้นหน้านี้จะไม่โหลดรายการฟอนต์ของ LINE จากเซิร์ฟเวอร์อีก",
-  "VOOM deep links, shares, and notifications do nothing. If you open the standalone VOOM feed, it closes. Messaging and the other tabs do not change.": "ลิงก์ลึก การแชร์ และการแจ้งเตือนของ VOOM จะไม่ทำงาน หากเปิดฟีด VOOM แบบแยกต่างหาก ฟีดจะปิด การส่งข้อความและแท็บอื่นไม่เปลี่ยนแปลง",
   "Lets a sub device (a tablet or second phone logged in to the same account) use themes and the Black theme in dark mode. Hides the Theme Shop button there, because LINE does not open the shop on a sub device.": "ให้อุปกรณ์รอง (แท็บเล็ตหรือโทรศัพท์เครื่องที่สองที่ล็อกอินบัญชีเดียวกัน) ใช้ธีมและธีมสีดำในโหมดมืดได้ ซ่อนปุ่มร้านค้าธีมที่นั่น เพราะ LINE ไม่เปิดร้านค้าบนอุปกรณ์รอง",
   "Removes Agent i from the Home header, the search bar, the Wallet tab header and Settings, and hides Agent i in chats permanently, with its \"Show Agent i in chat\" switch in the + menu.": "ลบ Agent i ออกจากส่วนหัวโฮม แถบค้นหา ส่วนหัวแท็บกระเป๋าเงิน และการตั้งค่า และซ่อน Agent i ในแชทถาวร พร้อมสวิตช์ \"แสดง Agent i ในแชท\" ในเมนู +",
   "Removes the LINE AI image editing buttons: \"AI Edit\" in the message long-press menu, the button next to an image message, and the button in the chat, album, Note and profile photo viewers. The normal photo editor stays.": "ลบปุ่มแก้ไขรูปด้วย AI ของ LINE ได้แก่ \"AI Edit\" ในเมนูกดค้างของข้อความ ปุ่มข้างข้อความรูปภาพ และปุ่มในตัวดูรูปของแชท อัลบั้ม โน้ต และรูปโปรไฟล์ ตัวแก้ไขรูปปกติยังอยู่",
@@ -169,7 +164,6 @@
   "Removes the LINE TODAY (News) tab from the bottom bar.": "ลบแท็บ LINE TODAY (ข่าว) ออกจากแถบด้านล่าง",
   "Removes the Shopping tab from the bottom bar, including Discover (逛逛) in Taiwan.": "ลบแท็บช้อปปิ้งออกจากแถบด้านล่าง รวมถึง Discover (逛逛) ในไต้หวัน",
   "Removes the OpenChat tab from the bottom bar.": "ลบแท็บโอเพนแชทออกจากแถบด้านล่าง",
-  "Removes the VOOM (formerly Timeline) tab from the main bottom navigation.": "ลบแท็บ VOOM (เดิมคือไทม์ไลน์) ออกจากแถบนำทางหลักด้านล่าง",
   "Removes the Wallet (LINE Pay) tab from the bottom bar.": "ลบแท็บกระเป๋าเงิน (LINE Pay) ออกจากแถบด้านล่าง"
  },
  "id-ID": {
@@ -198,7 +192,6 @@
   "Adds \"Andrew's Patch Setting\" to LINE Settings, below \"Profile\". There you can turn some patches on or off without patching again, and see the credits and licenses.": "Menambahkan \"Andrew's Patch Setting\" ke Pengaturan LINE, di bawah \"Profil\". Di sana Anda dapat menyalakan atau mematikan beberapa patch tanpa patch ulang, serta melihat kredit dan lisensi.",
   "Stops LINE from sending usage events to its analytics service, such as the screens you open and the buttons you tap. Crash reports are not changed.": "Menghentikan LINE mengirim peristiwa penggunaan ke layanan analitik, seperti layar yang Anda buka dan tombol yang Anda ketuk. Laporan crash tidak berubah.",
   "Adds a button to LINE's Font page to use a font file from your device. The page then no longer loads LINE's font list from the server.": "Menambahkan tombol di halaman Font LINE untuk memakai file font dari perangkat Anda. Halaman itu lalu tidak lagi memuat daftar font LINE dari server.",
-  "VOOM deep links, shares, and notifications do nothing. If you open the standalone VOOM feed, it closes. Messaging and the other tabs do not change.": "Tautan dalam, bagikan, dan notifikasi VOOM tidak melakukan apa pun. Jika Anda membuka umpan VOOM mandiri, umpan itu menutup. Pesan dan tab lain tidak berubah.",
   "Lets a sub device (a tablet or second phone logged in to the same account) use themes and the Black theme in dark mode. Hides the Theme Shop button there, because LINE does not open the shop on a sub device.": "Memungkinkan perangkat sub (tablet atau ponsel kedua yang masuk ke akun yang sama) memakai tema dan tema Hitam di mode gelap. Menyembunyikan tombol Toko Tema di sana, karena LINE tidak membuka toko di perangkat sub.",
   "Removes Agent i from the Home header, the search bar, the Wallet tab header and Settings, and hides Agent i in chats permanently, with its \"Show Agent i in chat\" switch in the + menu.": "Menghapus Agent i dari header Beranda, bilah pencarian, header tab Dompet, dan Pengaturan, serta menyembunyikan Agent i di obrolan secara permanen, beserta sakelar \"Tampilkan Agent i di obrolan\" di menu +.",
   "Removes the LINE AI image editing buttons: \"AI Edit\" in the message long-press menu, the button next to an image message, and the button in the chat, album, Note and profile photo viewers. The normal photo editor stays.": "Menghapus tombol edit gambar AI LINE: \"AI Edit\" di menu tekan lama pesan, tombol di samping pesan gambar, dan tombol di penampil foto obrolan, album, Catatan, dan foto profil. Editor foto biasa tetap ada.",
@@ -214,7 +207,6 @@
   "Removes the LINE TODAY (News) tab from the bottom bar.": "Menghapus tab LINE TODAY (Berita) dari bilah bawah.",
   "Removes the Shopping tab from the bottom bar, including Discover (逛逛) in Taiwan.": "Menghapus tab Belanja dari bilah bawah, termasuk Discover (逛逛) di Taiwan.",
   "Removes the OpenChat tab from the bottom bar.": "Menghapus tab OpenChat dari bilah bawah.",
-  "Removes the VOOM (formerly Timeline) tab from the main bottom navigation.": "Menghapus tab VOOM (dulu Linimasa) dari navigasi bawah utama.",
   "Removes the Wallet (LINE Pay) tab from the bottom bar.": "Menghapus tab Dompet (LINE Pay) dari bilah bawah."
  }
 }

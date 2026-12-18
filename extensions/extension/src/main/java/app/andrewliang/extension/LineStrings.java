@@ -194,14 +194,6 @@ final class LineStrings {
                 "用裝置的預設瀏覽器開啟網頁連結，而不是 LINE 的瀏覽器。",
                 "เปิดลิงก์เว็บในเบราว์เซอร์เริ่มต้นของคุณ แทนเบราว์เซอร์ของ LINE",
                 "Membuka tautan web di browser default Anda, bukan di browser LINE.");
-        put("Disable VOOM", "VOOM を無効にする", "停用 VOOM",
-                "ปิดใช้งาน VOOM",
-                "Nonaktifkan VOOM");
-        put("VOOM links, shares and notifications do nothing.",
-                "VOOM のリンク、シェア、通知をタップしても何も起きません。",
-                "VOOM 的連結、分享和通知不會有任何動作。",
-                "ลิงก์ การแชร์ และการแจ้งเตือนของ VOOM จะไม่ทำงาน",
-                "Tautan, bagikan, dan pemberitahuan VOOM tidak melakukan apa pun.");
         put("Close LINE", "LINE を終了", "關閉 LINE",
                 "ปิด LINE",
                 "Tutup LINE");
@@ -297,9 +289,6 @@ final class LineStrings {
         put("Hide OpenChat tab", "オープンチャットタブを非表示", "隱藏社群分頁",
                 "ซ่อนแท็บโอเพนแชท",
                 "Sembunyikan tab OpenChat");
-        put("Hide VOOM tab", "VOOM タブを非表示", "隱藏 VOOM 分頁",
-                "ซ่อนแท็บ VOOM",
-                "Sembunyikan tab VOOM");
         put("Hide Wallet tab", "ウォレットタブを非表示", "隱藏錢包分頁",
                 "ซ่อนแท็บ Wallet",
                 "Sembunyikan tab Wallet");
