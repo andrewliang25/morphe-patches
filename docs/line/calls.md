@@ -276,8 +276,9 @@ the two state classes from their `toString` texts `"Lab(isSupported="` and
 `"Official(isSupported="`. It finds the plan lambda as the one `invoke(Object)` that tests both types
 and calls two different `()Z` methods of one other interface. The Labs lambda calls one.
 
-Not device-tested yet on 26.20.0. The mapping is static: the plan lambdas match one for one, and
-"not inactive" maps to `isSupported`.
+Device-confirmed on 26.20.0 (2026-12-18), on a voice call with the default `[Call]` switches and
+auto-record on: recording started on connect without a plan, the peer saw no banner and heard no
+announcement, and a 38.5-second file was saved to Movies/LINE. The time limit was not tested.
 
 ---
 
