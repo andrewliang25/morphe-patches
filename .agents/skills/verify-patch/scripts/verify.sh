@@ -3,8 +3,8 @@
 #
 #   verify.sh [options] "<patch name>" ["<patch name>" ...]
 #
-#   --app NAME    The app: the NAME of COMPATIBILITY_<NAME> in Constants.kt, for example LINE or
-#                 FACEBOOK. Default: LINE.
+#   --app NAME    The app: the NAME of COMPATIBILITY_<NAME> in Constants.kt, for example LINE.
+#                 Default: LINE.
 #   -v VERSION    A version to apply to. Repeat for more. Default: every version pinned in
 #                 COMPATIBILITY_<NAME>.
 #   --apk FILE    Apply to this APK or APKM instead of the pinned versions. Repeat for more.

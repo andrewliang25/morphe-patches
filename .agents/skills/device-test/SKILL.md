@@ -16,7 +16,7 @@ Test a patch on the real phone yourself, including opening the screens. The user
    connected, set `ANDROID_SERIAL` to the phone under test on each command. Run raw adb commands
    as `ui.py adb ARGS...`, which finds the adb binary for you.
 2. **Build the test APK** with `scripts/build-test-apk.sh <tag> <app version> ["<patch>" ...]`
-   (`--app Facebook` for Facebook) after a `verify.sh` run, in the background: it takes about
+   after a `verify.sh` run, in the background: it takes about
    10 minutes. It adds the named patches to the default set, stages the bundle under the name
    that `../patched-apps` needs, and prints the APK path. Done when it exits 0: each named patch
    shows `Applied:` in the log.

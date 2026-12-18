@@ -54,20 +54,6 @@ internal object LegacyHeaderCalendarStatusFingerprint : Fingerprint(
 )
 
 /**
- * The constructor of the "+" attach-menu calendar tile (CalendarButtonType). It reads the
- * attach-item type constant `CALENDAR` and then loads the tile icon `chat_ui_context_calendar`.
- * Other methods read a `CALENDAR` constant or load that drawable, but only this one does both.
- */
-internal object AttachMenuCalendarButtonFingerprint : Fingerprint(
-    name = "<init>",
-    returnType = "V",
-    filters = listOf(
-        fieldAccess(name = "CALENDAR", opcode = Opcode.SGET_OBJECT),
-        literal({ resourceId("drawable", "chat_ui_context_calendar") }),
-    ),
-)
-
-/**
  * The chat-room top-toolbar calendar button is added at two sites (one per chat-type branch),
  * each an `sget-object CALENDAR_BUTTON` followed by the "add header button" call. Two
  * `CALENDAR_BUTTON` filters pin this method — the only `V` method that reads the constant twice —

@@ -2,11 +2,11 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | 日本語 | [ไทย](README.th-TH.md) | [Bahasa Indonesia](README.id-ID.md)
 
-LINE と Facebook 向けの Morphe パッチです。
+LINE 向けの Morphe パッチです。
 
 ## ❓ 概要
 
-これは [LINE](https://line.me)（`jp.naver.line.android`）と Facebook（`com.facebook.katana`）向けの
+これは [LINE](https://line.me)（`jp.naver.line.android`）向けの
 [Morphe](https://github.com/MorpheApp) パッチです。Morphe CLI または
 Morphe Manager でパッチを適用すると、改変した APK をビルドできます。
 
@@ -21,49 +21,15 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 パッチの説明は自動で生成され、翻訳されます。パッチの名前は英語のままです。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;合計 63 件のパッチ
+> **[v5.0.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;合計 41 件のパッチ
 <details open>
-<summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 件のパッチ</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 件のパッチ</summary>
 <br>
 
 **🎯 対応バージョン:**
 
-| 577.0.0.50.72 |
-| :---: |
-
-| 💊&nbsp;パッチ | 📜&nbsp;説明 | ⚙️&nbsp;オプション |
-|----------|----------------|-----------|
-| [[Ad] Block ad telemetry](#ad-block-ad-telemetry) | Facebook が広告のスクリーンショットを監視することと、広告の効果測定のためにインストール済みアプリを報告することを止めます。 |  |
-| [[Ad] Block background ad prefetch](#ad-block-background-ad-prefetch) | Facebook がバックグラウンドで広告と広告モデルをダウンロードするのを止めます。データ通信量、バッテリー、ストレージを節約できます。 |  |
-| [[Ad] Disable Audience Network](#ad-disable-audience-network) | Facebook が他のアプリに広告を配信するのを止めます。それらのアプリは自分の広告を表示するか、広告なしになります。リワード広告は失敗することがあります。 |  |
-| [[Feed] Block feed auto refresh](#feed-block-feed-auto-refresh) | Facebook に戻ったとき、ニュースフィードの位置を保ちます。下に引いてフィードを更新します。 |  |
-| [[Feed] Hide page suggestions and promo cards](#feed-hide-page-suggestions-and-promo-cards) | Facebook がフィードに追加する項目を削除します。「おすすめのページ」、プロモーションカード、アンケートなどです。「おすすめの投稿」は残ります。 |  |
-| [[Feed] Hide post prompts](#feed-hide-post-prompts) | Facebook が投稿の中に追加するプロンプトを削除します。「この投稿に興味がありますか?」などです。 |  |
-| [[Feed] Hide sponsored posts](#feed-hide-sponsored-posts) | ニュースフィードからスポンサー投稿を、空白を残さずに削除します。 |  |
-| [[Fix] Restore screens on re-signed builds](#fix-restore-screens-on-re-signed-builds) | 再署名したビルドで、プロフィールと一部の「設定」ページを再び開けるようにします。Root Mount でのインストールにはこのパッチは不要です。 |  |
-| [[General] AMOLED black theme](#general-amoled-black-theme) | Facebook のダークモードを濃いグレーではなく黒にします。先に Facebook でダークモードをオンにしてください。「Andrew's Patch Setting」でオフにできます。 |  |
-| [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | Facebook のメニューの上部に「Andrew's Patch Setting」を追加します。ここで、パッチを再適用せずに一部のパッチをオン/オフでき、クレジットとライセンスも確認できます。 |  |
-| [[General] Hide affiliate product links](#general-hide-affiliate-product-links) | リール、フィード投稿、コメントから、アフィリエイトショップリンクの商品カードを削除します。「コミッション対象」ラベルは残ります。 |  |
-| [[General] Open links in external browser](#general-open-links-in-external-browser) | ウェブリンクを Facebook のアプリ内ブラウザではなく、既定のブラウザで開きます。Facebook のページは引き続きアプリ内で開きます。 |  |
-| [[Reels] Download any reel](#reels-download-any-reel) | すべてのリールの横にダウンロードボタンを追加します。動画は、プレーヤーがストリーミングする最高画質で保存されます。 | • H.264 で保存 |
-| [[Reels] Hide interest prompts](#reels-hide-interest-prompts) | リールから「このリールに興味がありますか?」のプロンプトを削除します。 |  |
-| [[Reels] Hide sponsored reels](#reels-hide-sponsored-reels) | リールと Watch から広告を削除します。リール上の商品バナーや動画内の広告も含みます。 |  |
-| [[Reels] Picture-in-picture](#reels-picture-in-picture) | リールタブから Facebook を離れたとき、リールを小さなウィンドウで再生し続けます。縦型のリールだけがウィンドウになります。Android 12 以降が必要です。 |  |
-| [[Stories] Disable auto advance](#stories-disable-auto-advance) | ストーリーを、タップまたはスワイプで次へ進むまで画面に表示し続けます。 |  |
-| [[Stories] Download any story](#stories-download-any-story) | 音楽付きのストーリーを含む、すべてのストーリーのメニューに「保存」を追加します。動画は、プレーヤーがストリーミングする最高画質で保存されます。 | • H.264 で保存 |
-| [[Stories] Hide sponsored stories](#stories-hide-sponsored-stories) | ストーリービューアから広告カードを削除します。スワイプすると、人が投稿したストーリーだけが表示されます。 |  |
-| [[Stories] View stories anonymously](#stories-view-stories-anonymously) | どのストーリーを見たかを Facebook がサーバーに伝えるのを止めるので、閲覧者リストに表示されません。見たストーリーは、この端末では既読として表示されます。 |  |
-
-</details>
-
-<details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;43 件のパッチ</summary>
-<br>
-
-**🎯 対応バージョン:**
-
-| 26.16.0 | 26.17.1 | 26.18.2 | 26.19.0 | 26.19.2 |
-| :---: | :---: | :---: | :---: | :---: |
+| 26.19.0 | 26.19.2 | 26.20.0 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;パッチ | 📜&nbsp;説明 | ⚙️&nbsp;オプション |
 |----------|----------------|-----------|
@@ -92,7 +58,6 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | LINE の「設定」の「プロフィール」の下に「Andrew's Patch Setting」を追加します。ここで、パッチを再適用せずに一部のパッチをオン/オフでき、クレジットとライセンスも確認できます。 |  |
 | [[General] Block analytics](#general-block-analytics) | LINE が分析サービスに利用イベント(開いた画面やタップしたボタンなど)を送るのを止めます。クラッシュレポートは変わりません。 |  |
 | [[General] Custom font](#general-custom-font) | LINE のフォントページに、端末のフォントファイルを使うボタンを追加します。このページは LINE のフォント一覧をサーバーから読み込まなくなります。 |  |
-| [[General] Disable VOOM](#general-disable-voom) | VOOM のディープリンク、共有、通知は何も起きません。単独の VOOM フィードを開くと閉じます。メッセージと他のタブは変わりません。 |  |
 | [[General] Enable themes on sub devices](#general-enable-themes-on-sub-devices) | サブ端末(同じアカウントでログインしたタブレットや2台目のスマートフォン)でテーマと、ダークモードのブラックテーマを使えるようにします。LINE はサブ端末でショップを開かないため、そこでは着せかえショップのボタンを非表示にします。 |  |
 | [[General] Hide Agent i buttons](#general-hide-agent-i-buttons) | ホームのヘッダー、検索バー、ウォレットタブのヘッダー、設定から Agent i を削除し、トーク内の Agent i を常に非表示にします。「+」メニューの「トークで Agent i を表示」スイッチも含みます。 |  |
 | [[General] Hide LINE AI image editing](#general-hide-line-ai-image-editing) | LINE の AI 画像編集ボタンを削除します。メッセージの長押しメニューの「AI 編集」、画像メッセージの横のボタン、トーク、アルバム、ノート、プロフィール写真のビューアのボタンが対象です。通常の写真エディタは残ります。 |  |
@@ -108,7 +73,6 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 | [[Tab] Hide LINE TODAY tab](#tab-hide-line-today-tab) | 下部バーから LINE TODAY(ニュース)タブを削除します。 |  |
 | [[Tab] Hide OpenChat tab](#tab-hide-openchat-tab) | 下部バーからオープンチャットタブを削除します。 |  |
 | [[Tab] Hide Shopping tab](#tab-hide-shopping-tab) | 下部バーからショッピングタブを削除します。台湾の逛逛(Discover)も含みます。 |  |
-| [[Tab] Hide VOOM tab](#tab-hide-voom-tab) | 下部のメインナビゲーションから VOOM(旧タイムライン)タブを削除します。 |  |
 | [[Tab] Hide Wallet tab](#tab-hide-wallet-tab) | 下部バーからウォレット(LINE Pay)タブを削除します。 |  |
 
 </details>
@@ -125,10 +89,19 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 
 「[General] Andrew's Patch Setting」パッチを適用すると、もう一度パッチを適用しなくても、ほとんどのパッチを
 オンまたはオフにできます。LINE では、**設定**を開き、**プロフィール**の下の **Andrew's Patch Setting** を
-開きます。Facebook では、**メニュー**（☰）を開き、一番上の **Andrew's Patch Setting** を開きます。
+開きます。
 
 一部の変更は、アプリの再起動後に反映されます。その場合、画面に再起動のボタンが表示されます。
 ビルドに含めなかったパッチにはスイッチがありません。
+
+## 🗄️ 終了したパッチ
+
+以下のパッチはこのバンドルに含まれなくなりました。対応していたアプリのバージョンにパッチを適用するには、
+それらを含む最後のリリースを使ってください。
+
+| アプリ | 最後のリリース | 最後に対応したアプリのバージョン | 後継 |
+|---|---|---|---|
+| Facebook | [v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0) | 577.0.0.50.72 | [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook)：更新、新しい Facebook バージョンへの対応、新機能 |
 
 ## 🛠️ ビルド
 
@@ -170,22 +143,10 @@ MicroG-RE でも解決しません。
 公式リリースが信頼できないと LINE に表示される場合は、**Andrew's Patch Setting** の **MicroG-RE の証明書を確認** をオフにしてください。公式リリースをインストールしているときだけ、
 オフにしてください。
 
-### Facebook：他の Meta アプリがインストールできない（再署名したビルド）
-
-**内容：**パッチ適用済みの **Facebook** があると、**Facebook Lite** と **Messenger** が
-`INSTALL_FAILED_DUPLICATE_PERMISSION` でインストールできません。
-
-**原因：**Meta のアプリは同じ権限名を使います。Android では、署名が同じアプリだけがこれを共有できます。
-パッチ適用済みのビルドは再署名されています。[patched-apps](https://github.com/andrewliang25/patched-apps#meta-app-clones-duplicate-permission-conflict) でも同じ競合が起きます。
-
-**回避策：**root 権限マウントでインストールするか、2 つのアプリのうち 1 つだけを残してください。
-
 ## 🙏 謝辞
 
 - [@f870103](https://github.com/f870103) — テスト用の LINE アカウントを貸してくれ、LINE Pay アプリのリダイレクト URL を見つけてくれました。
 - [@uta-a](https://github.com/uta-a) — Google ログインの修正、公式 MicroG-RE の証明書チェック、「Hide Agent i buttons」の一部の Agent i 項目、および「Show who read messages」は [linimal](https://github.com/uta-a/linimal) のアイデアに基づいています。
-- [@SapitoSucio](https://github.com/SapitoSucio) — ここにある一部の機能と実装は [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches) のアイデアに基づいています。
-- [@SysAdminDoc](https://github.com/SysAdminDoc) — [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) で、一部のストーリーとリールのダウンロードに音声がないことを見つけてくれました。
 
 ## ⭐ スター履歴
 

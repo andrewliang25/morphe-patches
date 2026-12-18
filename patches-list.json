@@ -1,91 +1,7 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "4.5.0",
+  "version": "5.0.0-dev.1",
   "patches": [
-    {
-      "name": "[Ad] Block ad telemetry",
-      "description": "Stops Facebook watching for screenshots of ads and reporting which apps you install for ad attribution.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Ad] Block background ad prefetch",
-      "description": "Stops Facebook downloading ads and its ad model in the background, which saves data, battery and storage.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Ad] Disable Audience Network",
-      "description": "Stops Facebook serving ads to other apps. Those apps then show their own ads or none, and rewarded ads can fail.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
     {
       "name": "[Ad] Hide ad views",
       "description": "Hides LINE display ads: the LINE Ads banners, the Smart Channel banner in the chat list and Google AdManager ads.",
@@ -102,42 +18,6 @@
           "appIconColor": "#06C755",
           "signatures": null,
           "targets": [
-            {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
             {
               "version": "26.19.0",
               "versionCodes": {
@@ -157,6 +37,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -182,42 +74,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -236,6 +92,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -264,42 +132,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -318,6 +150,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -346,42 +190,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -400,6 +208,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -427,42 +247,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -481,6 +265,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -508,42 +304,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -562,6 +322,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -589,42 +361,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -643,6 +379,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -671,42 +419,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -725,6 +437,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -740,7 +464,6 @@
       "description": "Removes the LINE GIFT tile from the + attach menu in a chat room.",
       "default": true,
       "dependencies": [
-        "ResourcePatch",
         "BytecodePatch",
         "BytecodePatch"
       ],
@@ -753,42 +476,6 @@
           "appIconColor": "#06C755",
           "signatures": null,
           "targets": [
-            {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
             {
               "version": "26.19.0",
               "versionCodes": {
@@ -808,6 +495,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -823,7 +522,6 @@
       "description": "Removes the Transfer (LINE Pay) tile from the + attach menu in a chat room.",
       "default": true,
       "dependencies": [
-        "ResourcePatch",
         "BytecodePatch",
         "BytecodePatch"
       ],
@@ -836,42 +534,6 @@
           "appIconColor": "#06C755",
           "signatures": null,
           "targets": [
-            {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
             {
               "version": "26.19.0",
               "versionCodes": {
@@ -891,6 +553,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -918,42 +592,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -972,6 +610,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1001,42 +651,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1055,6 +669,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1082,42 +708,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1136,6 +726,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1164,42 +766,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1218,6 +784,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1245,42 +823,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1299,6 +841,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1326,42 +880,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1380,6 +898,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1409,42 +939,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1467,122 +961,14 @@
               "isExperimental": false,
               "minSdk": 30,
               "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Feed] Block feed auto refresh",
-      "description": "Keeps your place in the news feed when you come back to Facebook. Pull down to refresh the feed.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
+            },
             {
-              "version": "577.0.0.50.72",
+              "version": "26.20.0",
               "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Feed] Hide page suggestions and promo cards",
-      "description": "Removes the items that Facebook adds to the feed, such as \"Pages you may like\", promo cards and surveys. \"Suggested for you\" posts stay.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Feed] Hide post prompts",
-      "description": "Removes the prompts Facebook adds inside a post, such as \"Are you interested in this post?\".",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Feed] Hide sponsored posts",
-      "description": "Removes sponsored posts from the news feed, with no gap left behind.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1611,42 +997,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1665,6 +1015,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1690,42 +1052,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1744,6 +1070,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1772,42 +1110,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1826,6 +1128,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1854,42 +1168,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1908,6 +1186,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -1933,42 +1223,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -1991,91 +1245,14 @@
               "isExperimental": false,
               "minSdk": 30,
               "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Fix] Restore screens on re-signed builds",
-      "description": "Makes profiles and some Settings pages open again on a re-signed build. A Root Mount install does not need this patch.",
-      "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
+            },
             {
-              "version": "577.0.0.50.72",
+              "version": "26.20.0",
               "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[General] AMOLED black theme",
-      "description": "Makes Facebook's dark mode black instead of dark grey. Turn on dark mode in Facebook first. You can turn it off in Andrew's Patch Setting.",
-      "default": true,
-      "dependencies": [
-        "ResourcePatch",
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[General] Andrew's Patch Setting",
-      "description": "Adds \"Andrew's Patch Setting\" to the top of the Facebook menu. There you can turn some patches on or off without patching again, and see the credits and licenses.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -2104,42 +1281,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -2158,6 +1299,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -2185,42 +1338,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -2239,6 +1356,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -2266,42 +1395,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -2324,62 +1417,17 @@
               "isExperimental": false,
               "minSdk": 30,
               "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[General] Disable VOOM",
-      "description": "VOOM deep links, shares, and notifications do nothing. If you open the standalone VOOM feed, it closes. Messaging and the other tabs do not change.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "jp.naver.line.android",
-          "name": "LINE",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#06C755",
-          "signatures": null,
-          "targets": [
+            },
             {
-              "version": "26.16.0",
+              "version": "26.20.0",
               "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
               "description": null
             }
           ]
@@ -2404,42 +1452,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -2458,6 +1470,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -2486,42 +1510,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -2540,6 +1528,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -2567,42 +1567,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -2625,32 +1589,14 @@
               "isExperimental": false,
               "minSdk": 30,
               "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[General] Hide affiliate product links",
-      "description": "Removes the product cards of affiliate shop links from Reels, feed posts and comments. The \"Commission eligible\" label stays.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
+            },
             {
-              "version": "577.0.0.50.72",
+              "version": "26.20.0",
               "versionCodes": {
-                "ARM64_V8A": 474426275
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -2678,42 +1624,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -2736,32 +1646,14 @@
               "isExperimental": false,
               "minSdk": 30,
               "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[General] Open links in external browser",
-      "description": "Opens web links in your default browser instead of Facebook's in-app browser. Facebook pages still open in the app.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
+            },
             {
-              "version": "577.0.0.50.72",
+              "version": "26.20.0",
               "versionCodes": {
-                "ARM64_V8A": 474426275
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -2789,42 +1681,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -2843,6 +1699,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -2868,42 +1736,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -2922,6 +1754,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -2947,42 +1791,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -3001,6 +1809,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -3026,42 +1846,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -3080,6 +1864,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -3105,42 +1901,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -3159,6 +1919,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -3186,42 +1958,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -3240,6 +1976,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -3267,42 +2015,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -3321,6 +2033,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -3348,42 +2072,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -3406,262 +2094,14 @@
               "isExperimental": false,
               "minSdk": 30,
               "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Reels] Download any reel",
-      "description": "Adds a Download button beside every reel. Videos save at the best quality the player streams.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
+            },
             {
-              "version": "577.0.0.50.72",
+              "version": "26.20.0",
               "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "saveAsH264",
-          "title": "Save as H.264",
-          "description": "Saves videos as H.264 with AAC sound, so that apps such as WhatsApp can send them. The device converts a video in another format. This makes the save slower and the file larger.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": true,
-          "values": null
-        }
-      ]
-    },
-    {
-      "name": "[Reels] Hide interest prompts",
-      "description": "Removes the \"Are you interested in this reel?\" prompt from Reels.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Reels] Hide sponsored reels",
-      "description": "Removes ads from Reels and Watch, including product banners over a reel and ads inside a video.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Reels] Picture-in-picture",
-      "description": "Keeps a reel playing in a small window when you leave Facebook from the Reels tab. Only vertical reels get a window. Needs Android 12 or later.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Stories] Disable auto advance",
-      "description": "Keeps each story on the screen until you tap or swipe to the next one.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Stories] Download any story",
-      "description": "Adds Save to the menu of any story, including stories with music. Videos save at the best quality the player streams.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "saveAsH264",
-          "title": "Save as H.264",
-          "description": "Saves videos as H.264 with AAC sound, so that apps such as WhatsApp can send them. The device converts a video in another format. This makes the save slower and the file larger.",
-          "required": false,
-          "type": "kotlin.Boolean",
-          "default": true,
-          "values": null
-        }
-      ]
-    },
-    {
-      "name": "[Stories] Hide sponsored stories",
-      "description": "Removes ad cards from the story viewer, so swiping through stories only shows stories people posted.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Stories] View stories anonymously",
-      "description": "Stops Facebook telling the server which stories you saw, so you are not in the viewer list. Stories that you saw still show as seen on this device.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.katana",
-          "name": "Facebook",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#0864FF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "577.0.0.50.72",
-              "versionCodes": {
-                "ARM64_V8A": 474426275
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -3689,42 +2129,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -3743,6 +2147,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -3770,42 +2186,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -3824,6 +2204,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
@@ -3851,42 +2243,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -3909,62 +2265,17 @@
               "isExperimental": false,
               "minSdk": 30,
               "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "[Tab] Hide VOOM tab",
-      "description": "Removes the VOOM (formerly Timeline) tab from the main bottom navigation.",
-      "default": true,
-      "dependencies": [
-        "BytecodePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "jp.naver.line.android",
-          "name": "LINE",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#06C755",
-          "signatures": null,
-          "targets": [
+            },
             {
-              "version": "26.16.0",
+              "version": "26.20.0",
               "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
               "description": null
             }
           ]
@@ -3989,42 +2300,6 @@
           "signatures": null,
           "targets": [
             {
-              "version": "26.16.0",
-              "versionCodes": {
-                "ARM64_V8A": 261600106,
-                "ARMEABI_V7A": 261600106,
-                "X86_64": 261600106,
-                "X86": 261600106
-              },
-              "isExperimental": false,
-              "minSdk": 30,
-              "description": null
-            },
-            {
-              "version": "26.17.1",
-              "versionCodes": {
-                "ARM64_V8A": 261710173,
-                "ARMEABI_V7A": 261710173,
-                "X86_64": 261710173,
-                "X86": 261710173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": "26.18.2",
-              "versionCodes": {
-                "ARM64_V8A": 261820153,
-                "ARMEABI_V7A": 261820153,
-                "X86_64": 261820153,
-                "X86": 261820153
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
               "version": "26.19.0",
               "versionCodes": {
                 "ARM64_V8A": 261900178,
@@ -4043,6 +2318,18 @@
                 "ARMEABI_V7A": 261920183,
                 "X86_64": 261920183,
                 "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
               },
               "isExperimental": false,
               "minSdk": 30,

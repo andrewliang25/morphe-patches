@@ -21,9 +21,12 @@ recorder does the capture and saves the file. The patches only trigger it, remov
 notice, choose where the copy goes, and remove the time limit.
 
 **Version:** call recording is **26.16.0+ only**. The `premiumcall` / `recording` packages and
-every `callrecording_*` string are absent from 26.14.0 and 26.15.1 (measured 2026-11-15). Both
-supported versions have it, so the `[Call]` patches use `COMPATIBILITY_LINE` and resolve each site
-with `.method`. A site that drifts fails the patch instead of skipping with no error.
+every `callrecording_*` string are absent from 26.14.0 and 26.15.1 (measured 2026-11-15). Every
+supported version has it, so the `[Call]` patches use `COMPATIBILITY_LINE` and resolve each site
+strictly. A site that drifts fails the patch instead of skipping with no error.
+
+**26.20.0 reworked the feature gates and the export path.** See
+[The 26.20.0 layout](#the-2620-layout) below.
 
 LINE's call recording is a **LINE Labs** feature (`linemain_labs_desc_callrecording`
 "Record voice and video calls in a one-to-one chat") that is also **LYP-Premium / eligible
@@ -77,7 +80,8 @@ plays and shows the banner off the inbound SET. So the single `L()` cut removes 
 ### What the patches do
 
 - `callRecordingEnablePatch` (internal) forces the two feature gates true:
-  `premiumcall/a.d()` (Labs) and `.e()` (plan). The record button then appears without a paid plan.
+  `premiumcall/a.d()` (Labs) and `.e()` (plan) on 26.19.x, and their replacements on 26.20.0 (see
+  [The 26.20.0 layout](#the-2620-layout)). The record button then appears without a paid plan.
   The LINE Labs call recording switch must still be on. See
   [Recording with the LINE Labs switch off](#recording-with-the-line-labs-switch-off-not-fixed).
   The server still grants the `"REC"` capability per call, so a region that withholds it is not
@@ -169,13 +173,16 @@ recordings". The Keep Memo 1 GiB limit is the reason for the patch. At its 5 Mbp
 a 720p video recording reaches 1 GiB after about 27 minutes. The real bit rate is lower and depends
 on the picture: a 28-minute video call measured 129 MB.
 
-In `bu7/a.a()`, the Auto branch is
+In `bu7/a.a()` (26.16.0), the Auto branch is
 `instance-of vX, p1, ut7/b$a` → `if-eqz` → `iget-object vX, p0, bu7/a.c` → `goto`. While the switch
 is on, the patch loads `ut7.a.DEVICE_STORAGE` into `vX` instead of the `iget-object`. `vX` holds only
 the dead `instance-of` result there. This is the same path as LINE's own "Save to device" menu item.
-The fingerprint finds the router class from `b()`, which reads `UNMETERED` and `CONNECTED` of the
-unobfuscated enum `com/linecorp/voip2/feature/recording/upload/b$a`. It finds `ut7.a` from the
-constructor's `sget-object …->KEEP_MEMO`.
+The patch finds the router as the class whose constructor stores `KEEP_MEMO` of the destination
+enum (the enum that also has `DEVICE_STORAGE`) in its own field. A data class of the recording
+pipeline (`lo7/h$b` in 26.19.0) does the same, so the router is also the one class that reads that
+field right after an `instance-of` + `if-eqz` and before a `goto`. Until 26.19.2 the patch found the
+router from its read of the upload-network enum `recording/upload/b$a`. In 26.20.0 that enum moved
+to `premiumcall/impl/export/upload/b$a` and only the Keep Memo uploader (`fo7/p`) reads it.
 
 A probe on 26.16.0 (2026-11-15) forced `DEVICE_STORAGE` for a voice call and a video call. Each
 call saved one file: `/sdcard/Movies/LINE/[Voice call]<name>_<date>.mp4` and `[Video call]…mp4`.
@@ -243,7 +250,35 @@ drifts in `au7/d` (limit timer), `xt7/r.q()` and `qt7/b$b` (video limits). These
 In 26.17.1 the patched sites are `nv7/n0` (notify emitter), `hv7/a` with `iv7/b` (recorder and
 extension), `nv7/r` (start/stop impl), `rv7/a` (export router) and `qv7/d$d$b` (limit check).
 In 26.18.2 the notify emitter is `qv7/o0` and the FeatureShare interface is `ww7/f`.
+In 26.20.0 the patched sites are `ao7/q2` (notify emitter), `premiumcall/a.a()` (auto-record),
+`eo7/h$d$b` (limit check), `fo7/e` (export router, destination enum `xn7/c`), and the gates in
+[The 26.20.0 layout](#the-2620-layout).
 Re-anchor them and re-confirm on each LINE bump.
+
+### The 26.20.0 layout
+
+26.20.0 replaced the feature-state enum `{INACTIVE, LAB, OFFICIAL}` (`co7/e` in 26.19.2) with a
+sealed type: `Inactive`, `Lab(isSupported)` and `Official(isSupported, isInTransitionPeriod)`
+(`no7/g$a`, `$b`, `$c`). Its `a()` is `isSupported`. The two gates that `callRecordingEnablePatch`
+forced are gone:
+
+| Role | 26.19.2 | 26.20.0 |
+|---|---|---|
+| Not inactive | `premiumcall/a.d()`: state is not `INACTIVE` | `a()` (`isSupported`) of `Lab` and `Official` |
+| Plan | `premiumcall/a.e()` = `d()` and `qn7/e.p()`, which runs lambda `yn7/l` | lambda `eo7/p`, run by `tn7/g.v()`. 8 callers read `v()` directly |
+| Labs switch (not forced) | lambda `yn7/a`, run by `qn7/e.a()` | lambda `eo7/a`, run by `tn7/g.isEnabled()` |
+
+The two plan lambdas do the same thing: `x()` for Lab and `t()` for Official, on one interface
+(`pj7/m`, `sj7/m`). `premiumcall/a.e()` still exists in 26.20.0, but it is the old `c()` (the flag
+or the state). So the patch takes the old path only when both `d()` and `e()` match. Otherwise it
+forces `isSupported` of `Lab` and `Official` true, and makes the plan lambda return `TRUE`. It finds
+the two state classes from their `toString` texts `"Lab(isSupported="` and
+`"Official(isSupported="`. It finds the plan lambda as the one `invoke(Object)` that tests both types
+and calls two different `()Z` methods of one other interface. The Labs lambda calls one.
+
+Device-confirmed on 26.20.0 (2026-12-18), on a voice call with the default `[Call]` switches and
+auto-record on: recording started on connect without a plan, the peer saw no banner and heard no
+announcement, and a 38.5-second file was saved to Movies/LINE. The time limit was not tested.
 
 ---
 

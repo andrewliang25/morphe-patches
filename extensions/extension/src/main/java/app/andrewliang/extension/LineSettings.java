@@ -36,11 +36,9 @@ public final class LineSettings {
     static final String KEEP_UNSENT_MESSAGES = "keep_unsent_messages";
     static final String SHOW_READERS = "show_readers";
     static final String EXTERNAL_BROWSER = "external_browser";
-    static final String DISABLE_VOOM = "disable_voom";
     static final String HIDE_TODAY_TAB = "hide_today_tab";
     static final String HIDE_SHOPPING_TAB = "hide_shopping_tab";
     static final String HIDE_OPENCHAT_TAB = "hide_openchat_tab";
-    static final String HIDE_VOOM_TAB = "hide_voom_tab";
     static final String HIDE_WALLET_TAB = "hide_wallet_tab";
     static final String HIDE_AI_FRIENDS = "hide_ai_friends";
     static final String HIDE_COMMUNITY_BUTTON = "hide_community_button";
@@ -88,10 +86,6 @@ public final class LineSettings {
         return isOn(EXTERNAL_BROWSER);
     }
 
-    public static boolean disableVoom() {
-        return isOn(DISABLE_VOOM);
-    }
-
     public static boolean hideTodayTab() {
         return isOn(HIDE_TODAY_TAB);
     }
@@ -102,10 +96,6 @@ public final class LineSettings {
 
     public static boolean hideOpenChatTab() {
         return isOn(HIDE_OPENCHAT_TAB);
-    }
-
-    public static boolean hideVoomTab() {
-        return isOn(HIDE_VOOM_TAB);
     }
 
     public static boolean hideWalletTab() {
@@ -137,9 +127,9 @@ public final class LineSettings {
     }
 
     /**
-     * Removes the hidden tiles from the set of "+" attach-menu tile types. LINE 26.17.1 and later
-     * show a built-in tile only if its type is in this set. The types are enum constants, and
-     * their names are not obfuscated. Called by the patch.
+     * Removes the hidden tiles from the set of "+" attach-menu tile types. LINE shows a built-in
+     * tile only if its type is in this set. The types are enum constants, and their names are not
+     * obfuscated. Called by the patch.
      */
     public static void hideAttachTiles(Set<?> types) {
         for (Iterator<?> it = types.iterator(); it.hasNext(); ) {
@@ -307,10 +297,6 @@ public final class LineSettings {
         return false;
     }
 
-    static boolean disableVoomIncluded() {
-        return false;
-    }
-
     static boolean hideTodayTabIncluded() {
         return false;
     }
@@ -320,10 +306,6 @@ public final class LineSettings {
     }
 
     static boolean hideOpenChatTabIncluded() {
-        return false;
-    }
-
-    static boolean hideVoomTabIncluded() {
         return false;
     }
 
