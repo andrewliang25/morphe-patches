@@ -21,7 +21,7 @@ Morphe Manager 套用，產生修改過的 APK。
 修補程式的說明由程式自動產生並翻譯。修補程式的名稱維持英文。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.0.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 41 個修補
+> **[v5.0.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;共 41 個修補
 <details open>
 <summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 個修補</summary>
 <br>
