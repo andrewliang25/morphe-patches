@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build a test APK of this branch through ../patched-apps (step 3 of the procedure in AGENTS.md).
 #
-#   build-test-apk.sh [--app LINE|Facebook] <tag> <app version> ["<patch name>" ...]
+#   build-test-apk.sh [--app LINE] <tag> <app version> ["<patch name>" ...]
 #
 #   <tag>          A short name for this test, for example callrec or fontprobe. Letters, digits, '-'.
 #   <app version>  The version on the phone: ui.py adb shell dumpsys package <pkg> | grep versionName
@@ -26,8 +26,6 @@ tag=$1 version=$2; shift 2
 [[ "$tag" =~ ^[A-Za-z0-9-]+$ ]] || { echo "The tag may hold only letters, digits and '-'."; exit 2; }
 case $(echo "$app" | tr '[:upper:]' '[:lower:]') in
     line) app=LINE pkg=jp.naver.line.android extra="" ;;
-    facebook) app=Facebook pkg=com.facebook.katana
-        extra='uptodown-dlurl = "https://facebook.en.uptodown.com/android"' ;;
     *) echo "Unknown app $app. Add it to the case list in this script."; exit 2 ;;
 esac
 app_l=$(echo "$app" | tr '[:upper:]' '[:lower:]')

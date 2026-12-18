@@ -122,12 +122,11 @@ final class LineSettingsScreen {
     private static void addSwitches(Activity activity, LinearLayout content) {
         boolean chats = LineSettings.keepChatsUnreadIncluded() || LineSettings.keepUnsentMessagesIncluded()
                 || LineSettings.showReadersIncluded();
-        boolean general = LineSettings.externalBrowserIncluded() || LineSettings.disableVoomIncluded()
+        boolean general = LineSettings.externalBrowserIncluded()
                 || LineSettings.customFontIncluded() || LineSettings.blockAnalyticsIncluded()
                 || LineSettings.checkMicrogCertIncluded();
         boolean tabs = LineSettings.hideTodayTabIncluded() || LineSettings.hideShoppingTabIncluded()
-                || LineSettings.hideOpenChatTabIncluded()
-                || LineSettings.hideVoomTabIncluded() || LineSettings.hideWalletTabIncluded();
+                || LineSettings.hideOpenChatTabIncluded() || LineSettings.hideWalletTabIncluded();
         boolean buttons = LineSettings.hideAiFriendsIncluded() || LineSettings.hideCommunityButtonIncluded()
                 || LineSettings.hideCalendarIncluded() || LineSettings.hideEventsIncluded()
                 || LineSettings.hideGiftIncluded() || LineSettings.hideTransferIncluded()
@@ -216,10 +215,6 @@ final class LineSettingsScreen {
                 content.addView(toggle(activity, LineSettings.EXTERNAL_BROWSER, "Open links in external browser",
                         "Opens web links in your default browser instead of LINE's browser.", null));
             }
-            if (LineSettings.disableVoomIncluded()) {
-                content.addView(toggle(activity, LineSettings.DISABLE_VOOM, "Disable VOOM",
-                        "VOOM links, shares and notifications do nothing.", null));
-            }
             if (LineSettings.customFontIncluded()) {
                 // A restart in a new task does not change the font of LINE's Compose screens.
                 View close = row(activity, "Close LINE", "Open LINE again to apply your font change.", true);
@@ -291,9 +286,6 @@ final class LineSettingsScreen {
             }
             if (LineSettings.hideOpenChatTabIncluded()) {
                 content.addView(toggle(activity, LineSettings.HIDE_OPENCHAT_TAB, "Hide OpenChat tab", null, showRestart));
-            }
-            if (LineSettings.hideVoomTabIncluded()) {
-                content.addView(toggle(activity, LineSettings.HIDE_VOOM_TAB, "Hide VOOM tab", null, showRestart));
             }
             if (LineSettings.hideWalletTabIncluded()) {
                 content.addView(toggle(activity, LineSettings.HIDE_WALLET_TAB, "Hide Wallet tab", null, showRestart));

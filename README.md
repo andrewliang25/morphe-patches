@@ -2,13 +2,12 @@
 
 English | [繁體中文](README.zh-TW.md) | [日本語](README.ja-JP.md) | [ไทย](README.th-TH.md) | [Bahasa Indonesia](README.id-ID.md)
 
-Morphe patches for LINE and Facebook.
+Morphe patches for LINE.
 
 ## ❓ About
 
 These are [Morphe](https://github.com/MorpheApp) patches for [LINE](https://line.me)
-(`jp.naver.line.android`) and Facebook (`com.facebook.katana`). Apply them with the Morphe CLI or
-Morphe Manager to build a modified APK.
+(`jp.naver.line.android`). Apply them with the Morphe CLI or Morphe Manager to build a modified APK.
 
 > 💡 **Do not want to build it yourself?** Download ready-made patched apps from
 > [andrewliang25/patched-apps](https://github.com/andrewliang25/patched-apps/releases).
@@ -122,11 +121,19 @@ Or add this repository URL as a patch source in Morphe: https://github.com/andre
 #### Change patches in the app
 
 With the "[General] Andrew's Patch Setting" patch, you can turn most patches on or off without
-patching again. In LINE, open **Settings**, then **Andrew's Patch Setting** below **Profile**. In
-Facebook, open the **Menu** (☰), then **Andrew's Patch Setting** at the top.
+patching again. In LINE, open **Settings**, then **Andrew's Patch Setting** below **Profile**.
 
 Some changes show only after the app restarts. The screen then shows a button to restart it. A patch
 that you did not include in the build has no switch.
+
+## 🗄️ Discontinued patches
+
+These patches are no longer in this bundle. To patch an app version that they supported, use the
+last release that has them.
+
+| App | Last release | Last supported app version | Successor |
+|---|---|---|---|
+| Facebook | [v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0) | 577.0.0.50.72 | [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook): updates, support for newer Facebook versions, and new features |
 
 ## 🛠️ Building
 
@@ -170,22 +177,10 @@ use it only when its signing certificate is the one of the official release.
 If LINE says that the official release is not trusted, turn off **Check MicroG-RE certificate** in
 **Andrew's Patch Setting**. Do this only with the official release installed.
 
-### Facebook: other Meta apps do not install (re-signed builds)
-
-**What:** With a patched **Facebook** installed, **Facebook Lite** and **Messenger** fail to install
-with `INSTALL_FAILED_DUPLICATE_PERMISSION`.
-
-**Why:** Meta apps share permission names, and Android allows that only when the apps have the same
-signature. A patched build is re-signed. The same conflict occurs in [patched-apps](https://github.com/andrewliang25/patched-apps#meta-app-clones-duplicate-permission-conflict).
-
-**Workaround:** use a **Root Mount** install, or keep only one of the two apps.
-
 ## 🙏 Special thanks
 
 - [@f870103](https://github.com/f870103) — lent a LINE account for tests, and found the redirect URL of the LINE Pay app.
 - [@uta-a](https://github.com/uta-a) — the Google login fix, the official MicroG-RE certificate check, some Agent i entries of "Hide Agent i buttons" and "Show who read messages" take their idea from [linimal](https://github.com/uta-a/linimal).
-- [@SapitoSucio](https://github.com/SapitoSucio) — some features and implementations here take their idea from [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches).
-- [@SysAdminDoc](https://github.com/SysAdminDoc) — found in [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) that some story and reel downloads saved with no sound.
 
 ## ⭐ Star history
 

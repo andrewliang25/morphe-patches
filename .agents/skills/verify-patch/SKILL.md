@@ -1,6 +1,6 @@
 ---
 name: verify-patch
-description: Build the bundle, apply patches to every pinned version of their app (LINE, Facebook), list the classes and instructions each patch changed, and run BranchSweep. Use after each patch edit, before a device test, and when a patch fails to apply or seems to change nothing.
+description: Build the bundle, apply patches to every pinned version of their app (LINE), list the classes and instructions each patch changed, and run BranchSweep. Use after each patch edit, before a device test, and when a patch fails to apply or seems to change nothing.
 ---
 
 # Verify a patch
@@ -12,9 +12,8 @@ every option.
 
 ```bash
 .agents/skills/verify-patch/scripts/verify.sh "[General] Custom font"            # build + both LINE versions
-.agents/skills/verify-patch/scripts/verify.sh --no-build -v 26.17.1 "<a>" "<b>"  # one version, two patches
+.agents/skills/verify-patch/scripts/verify.sh --no-build -v 26.19.0 "<a>" "<b>"  # one version, two patches
 .agents/skills/verify-patch/scripts/verify.sh --all --no-diff                     # every LINE patch, fast
-.agents/skills/verify-patch/scripts/verify.sh --app facebook "[Reels] Picture-in-picture"
 ```
 
 Run it in the background when it covers both versions or `--all`.
@@ -61,7 +60,7 @@ Run it in the background when it covers both versions or `--all`.
 ### Files and inputs
 
 - APKs: `../patched-apps/temp/<package>-<version>-<arch>.apk.apkm`, or a merged `.apk` with the
-  same name (Facebook). The package and the pinned versions come from `COMPATIBILITY_<APP>` in
+  same name. The package and the pinned versions come from `COMPATIBILITY_<APP>` in
   `Constants.kt`. `--apk FILE` takes any other APK or APKM.
 - Output: `work/verify/<label>/` holds `patched.apk`, `result.json`, `patch.log`, `diff.txt` and
   `sweep.txt`. The original dex files are cached in `work/verify/.orig/`.
@@ -71,8 +70,3 @@ Run it in the background when it covers both versions or `--all`.
   uses `work/tools/android-sdk`.
 - The build uses the `gh` token. If there is no token, or the token cannot read the Morphe
   packages, the script builds offline from the Gradle cache and mavenLocal (`work/init.gradle.kts`).
-- **A verification tool that ignores an argument will verify the wrong file.** `work/Fb.java` takes
-  its dex directory from the **`FBDEX` environment variable**. It accepts `--dex <dir>` and ignores
-  it, falling back to the unpatched `work/fb-extract/dex`. Export `FBDEX` before every post-apply
-  dump and make sure that the dump names the expected dex. `Fb dump` also omits `invoke` operand
-  registers, so check separately that an injected call takes the register that `return` reads.

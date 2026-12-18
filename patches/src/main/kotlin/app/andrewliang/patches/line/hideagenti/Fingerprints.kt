@@ -42,33 +42,8 @@ internal object SearchBarAiEntryFlagFingerprint :
 internal const val AGENT_I_IN_CHAT_HIDDEN_UNTIL_KEY = "CHATROOM_AI_BUTTON_SHOWN_AFTER_MILLIS"
 
 /**
- * True for a getter of the hidden-until time: a `()J` method that only reads
- * [AGENT_I_IN_CHAT_HIDDEN_UNTIL_KEY] from the key-value store and returns it. There are two
- * (`s81.c.v()` for the chat, `r21.b.a()` for the Settings screen in 26.16.0).
- */
-internal fun isAgentIInChatHiddenUntilGetter(method: Method): Boolean {
-    if (method.returnType != "J" || method.parameterTypes.isNotEmpty()) return false
-    val instructions = method.implementation?.instructions?.toList() ?: return false
-    if (instructions.size != 4) return false
-
-    val keyRead = instructions[0]
-    val field = (keyRead as? ReferenceInstruction)?.reference as? FieldReference ?: return false
-    if (keyRead.opcode != Opcode.SGET_OBJECT || field.name != AGENT_I_IN_CHAT_HIDDEN_UNTIL_KEY) {
-        return false
-    }
-
-    val storeRead = (instructions[1] as? ReferenceInstruction)?.reference as? MethodReference
-        ?: return false
-    return instructions[1].opcode == Opcode.INVOKE_STATIC &&
-        storeRead.returnType == "J" &&
-        storeRead.parameterTypes == listOf(field.type) &&
-        instructions[2].opcode == Opcode.MOVE_RESULT_WIDE &&
-        instructions[3].opcode == Opcode.RETURN_WIDE
-}
-
-/**
- * From 26.17.1 the two getters are one function reference, `getAiButtonShownAfterMillis()J`
- * (`x21.a$a.invoke()`), that the chat, the Settings screen and the Labs popup all read. It reads
+ * The function reference `getAiButtonShownAfterMillis()J` (`x21.a$a.invoke()` in 26.17.1). The
+ * chat, the Settings screen and the Labs popup all read it. It reads
  * [AGENT_I_IN_CHAT_HIDDEN_UNTIL_KEY] and returns it boxed with `Long.valueOf`. Returns the index of
  * its `move-result-wide`, or null for any other method.
  */

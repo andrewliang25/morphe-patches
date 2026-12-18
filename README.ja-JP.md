@@ -2,11 +2,11 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md) | 日本語 | [ไทย](README.th-TH.md) | [Bahasa Indonesia](README.id-ID.md)
 
-LINE と Facebook 向けの Morphe パッチです。
+LINE 向けの Morphe パッチです。
 
 ## ❓ 概要
 
-これは [LINE](https://line.me)（`jp.naver.line.android`）と Facebook（`com.facebook.katana`）向けの
+これは [LINE](https://line.me)（`jp.naver.line.android`）向けの
 [Morphe](https://github.com/MorpheApp) パッチです。Morphe CLI または
 Morphe Manager でパッチを適用すると、改変した APK をビルドできます。
 
@@ -125,10 +125,19 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 
 「[General] Andrew's Patch Setting」パッチを適用すると、もう一度パッチを適用しなくても、ほとんどのパッチを
 オンまたはオフにできます。LINE では、**設定**を開き、**プロフィール**の下の **Andrew's Patch Setting** を
-開きます。Facebook では、**メニュー**（☰）を開き、一番上の **Andrew's Patch Setting** を開きます。
+開きます。
 
 一部の変更は、アプリの再起動後に反映されます。その場合、画面に再起動のボタンが表示されます。
 ビルドに含めなかったパッチにはスイッチがありません。
+
+## 🗄️ 終了したパッチ
+
+以下のパッチはこのバンドルに含まれなくなりました。対応していたアプリのバージョンにパッチを適用するには、
+それらを含む最後のリリースを使ってください。
+
+| アプリ | 最後のリリース | 最後に対応したアプリのバージョン | 後継 |
+|---|---|---|---|
+| Facebook | [v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0) | 577.0.0.50.72 | [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook)：更新、新しい Facebook バージョンへの対応、新機能 |
 
 ## 🛠️ ビルド
 
@@ -170,22 +179,10 @@ MicroG-RE でも解決しません。
 公式リリースが信頼できないと LINE に表示される場合は、**Andrew's Patch Setting** の **MicroG-RE の証明書を確認** をオフにしてください。公式リリースをインストールしているときだけ、
 オフにしてください。
 
-### Facebook：他の Meta アプリがインストールできない（再署名したビルド）
-
-**内容：**パッチ適用済みの **Facebook** があると、**Facebook Lite** と **Messenger** が
-`INSTALL_FAILED_DUPLICATE_PERMISSION` でインストールできません。
-
-**原因：**Meta のアプリは同じ権限名を使います。Android では、署名が同じアプリだけがこれを共有できます。
-パッチ適用済みのビルドは再署名されています。[patched-apps](https://github.com/andrewliang25/patched-apps#meta-app-clones-duplicate-permission-conflict) でも同じ競合が起きます。
-
-**回避策：**root 権限マウントでインストールするか、2 つのアプリのうち 1 つだけを残してください。
-
 ## 🙏 謝辞
 
 - [@f870103](https://github.com/f870103) — テスト用の LINE アカウントを貸してくれ、LINE Pay アプリのリダイレクト URL を見つけてくれました。
 - [@uta-a](https://github.com/uta-a) — Google ログインの修正、公式 MicroG-RE の証明書チェック、「Hide Agent i buttons」の一部の Agent i 項目、および「Show who read messages」は [linimal](https://github.com/uta-a/linimal) のアイデアに基づいています。
-- [@SapitoSucio](https://github.com/SapitoSucio) — ここにある一部の機能と実装は [FroggoMorphePatches](https://github.com/SapitoSucio/FroggoMorphePatches) のアイデアに基づいています。
-- [@SysAdminDoc](https://github.com/SysAdminDoc) — [Hushfacebook](https://github.com/SysAdminDoc/Hushfacebook) で、一部のストーリーとリールのダウンロードに音声がないことを見つけてくれました。
 
 ## ⭐ スター履歴
 

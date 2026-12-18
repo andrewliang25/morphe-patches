@@ -41,6 +41,4 @@ is local work: commit it on the local branch if it must survive, and never push 
   only registers are the parameters, so pass `p0` (the object itself) and read the rest in Java.
 - **Who calls it.** `TopicProbe.caller` logs a stack trace. Use it on one site, because a stack
   trace on a hot path floods logcat.
-- **Facebook probes** use `COMPATIBILITY_FACEBOOK` and their own tag. Name each probe
-  `[Probe] <topic>`, so `list-patches` shows what it is.
 - Past probe configs are in `../patched-apps/*-probe-test.toml`: copy the newest one for the app.
