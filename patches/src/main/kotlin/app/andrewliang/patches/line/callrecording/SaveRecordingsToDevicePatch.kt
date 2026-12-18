@@ -6,7 +6,10 @@ import app.andrewliang.patches.line.shared.readLineSetting
 import app.andrewliang.patches.shared.Constants.COMPATIBILITY_LINE
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.BytecodePatchContext
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -18,8 +21,8 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
  * Keep Memo. Keep Memo refuses files over 1 GB. Use the "Save recordings to device" switch to
  * turn it off.
  *
- * After a call, LINE sends an automatic export request to its export router (`bu7/a.a()` in
- * 26.16.0). For that request the router reads its default destination from a field that the
+ * After a call, LINE sends an automatic export request to its export router (`zn7/a.a()` in
+ * 26.19.2, `fo7/e.a()` in 26.20.0). For that request the router reads its default destination from a field that the
  * constructor sets to `KEEP_MEMO`. While the switch is on, the patch gives `DEVICE_STORAGE`
  * instead. That is the path of LINE's own "Save to device" menu item. The register is the
  * `instance-of` result that selected the automatic request, so it is dead at this point.
@@ -36,38 +39,8 @@ val saveRecordingsToDevicePatch = bytecodePatch(
     dependsOn(lineSettingsExtensionPatch)
 
     execute {
-        val routerClass = CallRecordingExportNetworkFingerprint.method.definingClass
-        val router = mutableClassDefBy(routerClass)
-
-        // The destination enum (`ut7.a`): the constructor stores its KEEP_MEMO default.
-        val destinationType = router.methods.first { it.name == "<init>" }.implementation!!
-            .instructions.firstNotNullOfOrNull {
-                ((it as? ReferenceInstruction)?.reference as? FieldReference)
-                    ?.takeIf { field -> it.opcode == Opcode.SGET_OBJECT && field.name == "KEEP_MEMO" }
-                    ?.type
-            } ?: error("could not find the KEEP_MEMO default in the export router constructor")
-
-        // The one read of that default, on the branch of the automatic request.
-        val (method, index) = router.methods.firstNotNullOfOrNull { method ->
-            method.implementation?.instructions?.indexOfFirst {
-                it.opcode == Opcode.IGET_OBJECT &&
-                    ((it as ReferenceInstruction).reference as FieldReference).let { field ->
-                        field.definingClass == routerClass && field.type == destinationType
-                    }
-            }?.takeIf { it >= 0 }?.let { method to it }
-        } ?: error("could not find the default destination read in the export router")
-
-        val instructions = method.implementation!!.instructions.toList()
-        val check = instructions[index - 2]
-        check(
-            check.opcode == Opcode.INSTANCE_OF &&
-                instructions[index - 1].opcode == Opcode.IF_EQZ &&
-                instructions[index + 1].opcode.let { it == Opcode.GOTO || it == Opcode.GOTO_16 },
-        ) { "the default destination read is not on the automatic-request branch" }
-        val register = (instructions[index] as TwoRegisterInstruction).registerA
-        check(register == (check as TwoRegisterInstruction).registerA) {
-            "the default destination read does not reuse the instance-of register"
-        }
+        val (method, index, destinationType) = exportRouterDefaultRead()
+        val register = (method.implementation!!.instructions.elementAt(index) as TwoRegisterInstruction).registerA
 
         method.addInstructionsWithLabels(
             index,
@@ -83,4 +56,65 @@ val saveRecordingsToDevicePatch = bytecodePatch(
 
         markLineSettingIncluded("saveCallRecordingsToDevice")
     }
+}
+
+/**
+ * The read of the export router's default destination on the branch of the automatic request:
+ * the method, the index of the `iget-object`, and the destination enum type.
+ *
+ * The router is the class whose constructor stores `KEEP_MEMO` of the destination enum (the enum
+ * that also has `DEVICE_STORAGE`) in a field of its own. A data class of the recording pipeline
+ * does the same, so the router is also the one class that reads that field right after an
+ * `instance-of` + `if-eqz` and before a `goto`. R8 renames every class here and in 26.20.0 moved
+ * the upload classes into another package, so the match uses only this shape.
+ */
+private fun BytecodePatchContext.exportRouterDefaultRead(): Triple<MutableMethod, Int, String> {
+    data class Site(val type: String, val name: String, val parameters: List<String>, val index: Int)
+    val sites = mutableListOf<Site>()
+    classDefForEach { classDef ->
+        val constructor = classDef.methods.firstOrNull { it.name == "<init>" } ?: return@classDefForEach
+        val code = constructor.implementation?.instructions?.toList() ?: return@classDefForEach
+        val destinationType = code.firstNotNullOfOrNull {
+            ((it as? ReferenceInstruction)?.reference as? FieldReference)
+                ?.takeIf { field -> it.opcode == Opcode.SGET_OBJECT && field.name == "KEEP_MEMO" }
+                ?.type
+        } ?: return@classDefForEach
+        val stored = code.any {
+            it.opcode == Opcode.IPUT_OBJECT &&
+                ((it as ReferenceInstruction).reference as FieldReference).let { field ->
+                    field.definingClass == classDef.type && field.type == destinationType
+                }
+        }
+        if (!stored) return@classDefForEach
+        if (classDefByOrNull(destinationType)?.fields?.any { it.name == "DEVICE_STORAGE" } != true) {
+            return@classDefForEach
+        }
+
+        classDef.methods.forEach { method ->
+            val instructions = method.implementation?.instructions?.toList() ?: return@forEach
+            instructions.indices.forEach { index ->
+                val read = instructions[index]
+                val isDefaultRead = index >= 2 && read.opcode == Opcode.IGET_OBJECT &&
+                    ((read as ReferenceInstruction).reference as FieldReference).let { field ->
+                        field.definingClass == classDef.type && field.type == destinationType
+                    } &&
+                    instructions[index - 2].opcode == Opcode.INSTANCE_OF &&
+                    instructions[index - 1].opcode == Opcode.IF_EQZ &&
+                    instructions.getOrNull(index + 1)?.opcode.let { it == Opcode.GOTO || it == Opcode.GOTO_16 } &&
+                    (read as TwoRegisterInstruction).registerA ==
+                    (instructions[index - 2] as TwoRegisterInstruction).registerA
+                if (isDefaultRead) {
+                    sites += Site(classDef.type, method.name, method.parameterTypes.map { it.toString() }, index)
+                }
+            }
+        }
+    }
+    val site = sites.singleOrNull()
+        ?: throw PatchException("Expected one call recording export router default read, found $sites")
+    val method = mutableClassDefBy(site.type).methods.first {
+        it.name == site.name && it.parameterTypes.map { type -> type.toString() } == site.parameters
+    }
+    val destinationType = ((method.implementation!!.instructions.elementAt(site.index) as ReferenceInstruction)
+        .reference as FieldReference).type
+    return Triple(method, site.index, destinationType)
 }

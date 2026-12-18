@@ -59,18 +59,27 @@ val keepUnsentMessagesPatch = bytecodePatch(
         val method = UnsendMessageDbWriteFingerprint.method
         val instructions = method.implementation!!.instructions.toList()
 
-        // The guard: a no-arg boolean call whose result is immediately branched on, where the
-        // fall-through is an unconditional jump (the "already unsent, skip everything" exit).
-        // No other call in this method has that shape.
+        // The guard: a no-arg boolean call whose result is immediately branched on to the
+        // "already unsent, skip everything" exit. R8 writes that branch in one of two forms:
+        // `if-eqz` over an unconditional jump to the exit (26.19.x), or one `if-nez` to the exit
+        // (26.20.0). No other call in this method has either shape. skipBranch is the index of the
+        // instruction that jumps to the exit.
+        val gotos = setOf(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32)
+        var skipBranch = -1
         val guardIndex = instructions.indices.firstOrNull { index ->
             val reference = (instructions[index] as? ReferenceInstruction)?.reference as? MethodReference
-            instructions[index].opcode == Opcode.INVOKE_VIRTUAL &&
+            val isGuardCall = instructions[index].opcode == Opcode.INVOKE_VIRTUAL &&
                 reference?.returnType == "Z" &&
                 reference.parameterTypes.isEmpty() &&
-                instructions.getOrNull(index + 1)?.opcode == Opcode.MOVE_RESULT &&
-                instructions.getOrNull(index + 2)?.opcode == Opcode.IF_EQZ &&
-                instructions.getOrNull(index + 3)?.opcode in
-                setOf(Opcode.GOTO, Opcode.GOTO_16, Opcode.GOTO_32)
+                instructions.getOrNull(index + 1)?.opcode == Opcode.MOVE_RESULT
+            if (!isGuardCall) return@firstOrNull false
+            val branch = instructions.getOrNull(index + 2)?.opcode
+            skipBranch = when {
+                branch == Opcode.IF_EQZ && instructions.getOrNull(index + 3)?.opcode in gotos -> index + 3
+                branch == Opcode.IF_NEZ -> index + 2
+                else -> -1
+            }
+            skipBranch >= 0
         } ?: throw PatchException("unsend: already-unsent guard not found in ${method.definingClass}")
 
         val guardRegister = (instructions[guardIndex + 1] as OneRegisterInstruction).registerA
@@ -100,7 +109,7 @@ val keepUnsentMessagesPatch = bytecodePatch(
             }
         } ?: throw PatchException("unsend: message id field of $rowType not found in ${method.definingClass}")
 
-        val skipTarget = branchTarget(instructions, guardIndex + 3)
+        val skipTarget = branchTarget(instructions, skipBranch)
         val skipReturn = instructions.getOrNull(skipTarget)
         if (skipReturn?.opcode != Opcode.RETURN_OBJECT ||
             (skipReturn as OneRegisterInstruction).registerA != rowRegister

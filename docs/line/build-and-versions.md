@@ -2,9 +2,9 @@
 
 The supported LINE versions, the anchors that survive a version bump, and the offline build and apply recipe. See [README.md](README.md) for the other LINE docs.
 
-## Supported versions (26.19.0 and 26.19.2)
+## Supported versions (26.19.0, 26.19.2 and 26.20.0)
 
-26.19.0 and 26.19.2 need Android 11 (API 30). The bundle dropped 26.16.0, 26.17.1 and 26.18.2,
+26.19.0, 26.19.2 and 26.20.0 need Android 11 (API 30). The bundle dropped 26.16.0, 26.17.1 and 26.18.2,
 because 26.19.0 covers the same phones: 26.16.0 also needed API 30, and 26.17.1 and 26.18.2 needed
 API 32. The two VOOM patches went with them, because 26.19.0 has no VOOM. Each target in
 `Constants.kt` (`COMPATIBILITY_LINE.targets`, ascending order) pins the version, its `versionCode`
@@ -15,6 +15,7 @@ and its `minSdk`. All splits of a LINE bundle share one `versionCode`, so the si
 |---|---|---|
 | 26.19.0 | 261900178 | 30 |
 | 26.19.2 | 261920183 | 30 |
+| 26.20.0 | 262000117 | 30 |
 
 Each fingerprint must match every version, so no patch has a table of names per version. Each
 anchor is a name that R8 keeps:
@@ -56,6 +57,14 @@ dex with the original dex method by method:
 26.19.0 changed 105 LINE methods, 26.16.0 changed 107, and 26.17.1 and 26.18.2 changed 106. On
 26.18.2 the changed methods were the same as those of the released v4.2.0-dev.1 bundle. The one
 26.19.0 method above the expected 104 was not traced.
+
+On the 26.20.0 bump, 26.19.0 and 26.19.2 each changed 104 LINE methods, byte for byte the same as
+before the bump. 26.20.0 changed 105: the call recording gates are three methods there in place of
+two (see `calls.md`, "The 26.20.0 layout"). Five patches broke. *Open links in external browser*:
+R8 swapped two method names in `OpenUriActivity$b` and inlined the web check, so the fingerprint
+now pins only the signature. *Keep unsent messages*: the guard branch became one `if-nez`. The
+three `[Call]` patches: LINE reworked the feature gates and moved the upload classes. 26.20.0 has
+the same minSdk (30) as 26.19.x.
 
 On the 26.19.2 bump, 26.19.0 and 26.19.2 each changed 104 LINE methods, with the same edits.
 26.16.0 changed 107, and 26.17.1 and 26.18.2 changed 106. On 26.19.0 the changed methods were the
