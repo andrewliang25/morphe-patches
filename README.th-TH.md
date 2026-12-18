@@ -21,49 +21,15 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 คำอธิบายแพตช์สร้างและแปลโดยอัตโนมัติ ชื่อแพตช์ยังเป็นภาษาอังกฤษ
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 63 แพตช์
+> **[v5.0.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 41 แพตช์
 <details open>
-<summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 แพตช์</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 แพตช์</summary>
 <br>
 
 **🎯 เวอร์ชันที่รองรับ:**
 
-| 577.0.0.50.72 |
-| :---: |
-
-| 💊&nbsp;แพตช์ | 📜&nbsp;คำอธิบาย | ⚙️&nbsp;ตัวเลือก |
-|----------|----------------|-----------|
-| [[Ad] Block ad telemetry](#ad-block-ad-telemetry) | หยุด Facebook ไม่ให้ตรวจจับภาพหน้าจอของโฆษณา และไม่ให้รายงานว่าคุณติดตั้งแอปอะไรบ้างเพื่อใช้อ้างอิงโฆษณา |  |
-| [[Ad] Block background ad prefetch](#ad-block-background-ad-prefetch) | หยุด Facebook ไม่ให้ดาวน์โหลดโฆษณาและโมเดลโฆษณาในเบื้องหลัง ช่วยประหยัดข้อมูล แบตเตอรี่ และพื้นที่จัดเก็บ |  |
-| [[Ad] Disable Audience Network](#ad-disable-audience-network) | หยุด Facebook ไม่ให้แสดงโฆษณาในแอปอื่น แอปเหล่านั้นจะแสดงโฆษณาของตนเองหรือไม่แสดงเลย และโฆษณาแบบให้รางวัลอาจล้มเหลว |  |
-| [[Feed] Block feed auto refresh](#feed-block-feed-auto-refresh) | คงตำแหน่งของคุณในฟีดข่าวเมื่อคุณกลับมาที่ Facebook ดึงลงเพื่อรีเฟรชฟีด |  |
-| [[Feed] Hide page suggestions and promo cards](#feed-hide-page-suggestions-and-promo-cards) | ลบรายการที่ Facebook เพิ่มในฟีด เช่น "เพจที่คุณอาจชอบ" การ์ดโปรโมชัน และแบบสำรวจ โพสต์ "แนะนำสำหรับคุณ" ยังอยู่ |  |
-| [[Feed] Hide post prompts](#feed-hide-post-prompts) | ลบข้อความถามที่ Facebook เพิ่มในโพสต์ เช่น "คุณสนใจโพสต์นี้หรือไม่" |  |
-| [[Feed] Hide sponsored posts](#feed-hide-sponsored-posts) | ลบโพสต์ที่ได้รับการสนับสนุนออกจากฟีดข่าว โดยไม่ทิ้งช่องว่าง |  |
-| [[Fix] Restore screens on re-signed builds](#fix-restore-screens-on-re-signed-builds) | ทำให้โปรไฟล์และบางหน้าในการตั้งค่าเปิดได้อีกครั้งบนบิลด์ที่เซ็นชื่อใหม่ การติดตั้งแบบ Root Mount ไม่ต้องใช้แพตช์นี้ |  |
-| [[General] AMOLED black theme](#general-amoled-black-theme) | ทำให้โหมดมืดของ Facebook เป็นสีดำแทนสีเทาเข้ม โปรดเปิดโหมดมืดใน Facebook ก่อน ปิดได้ใน Andrew's Patch Setting |  |
-| [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | เพิ่ม "Andrew's Patch Setting" ที่ด้านบนของเมนู Facebook ที่นี่คุณเปิดหรือปิดบางแพตช์ได้โดยไม่ต้องแพตช์ใหม่ และดูเครดิตกับสัญญาอนุญาต |  |
-| [[General] Hide affiliate product links](#general-hide-affiliate-product-links) | ลบการ์ดสินค้าของลิงก์ร้านค้าพันธมิตรออกจาก Reels โพสต์ในฟีด และความคิดเห็น ป้าย "มีสิทธิ์รับค่าคอมมิชชัน" ยังอยู่ |  |
-| [[General] Open links in external browser](#general-open-links-in-external-browser) | เปิดลิงก์เว็บในเบราว์เซอร์เริ่มต้นของคุณ แทนเบราว์เซอร์ในแอปของ Facebook หน้า Facebook ยังเปิดในแอป |  |
-| [[Reels] Download any reel](#reels-download-any-reel) | เพิ่มปุ่มดาวน์โหลดข้างทุก Reel วิดีโอบันทึกด้วยคุณภาพสูงสุดที่ตัวเล่นสตรีม | • บันทึกเป็น H.264 |
-| [[Reels] Hide interest prompts](#reels-hide-interest-prompts) | ลบข้อความถาม "คุณสนใจ Reel นี้หรือไม่" ออกจาก Reels |  |
-| [[Reels] Hide sponsored reels](#reels-hide-sponsored-reels) | ลบโฆษณาออกจาก Reels และ Watch รวมถึงแบนเนอร์สินค้าบน Reel และโฆษณาในวิดีโอ |  |
-| [[Reels] Picture-in-picture](#reels-picture-in-picture) | เล่น Reel ต่อในหน้าต่างเล็กเมื่อคุณออกจาก Facebook จากแท็บ Reels เฉพาะ Reels แนวตั้งที่มีหน้าต่าง ต้องใช้ Android 12 ขึ้นไป |  |
-| [[Stories] Disable auto advance](#stories-disable-auto-advance) | คงสตอรี่แต่ละรายการบนหน้าจอจนกว่าคุณจะแตะหรือปัดไปรายการถัดไป |  |
-| [[Stories] Download any story](#stories-download-any-story) | เพิ่ม บันทึก ในเมนูของสตอรี่ทุกรายการ รวมถึงสตอรี่ที่มีเพลง วิดีโอบันทึกด้วยคุณภาพสูงสุดที่ตัวเล่นสตรีม | • บันทึกเป็น H.264 |
-| [[Stories] Hide sponsored stories](#stories-hide-sponsored-stories) | ลบการ์ดโฆษณาออกจากตัวดูสตอรี่ การปัดดูสตอรี่จึงเห็นเฉพาะสตอรี่ที่ผู้คนโพสต์ |  |
-| [[Stories] View stories anonymously](#stories-view-stories-anonymously) | หยุด Facebook ไม่ให้บอกเซิร์ฟเวอร์ว่าคุณดูสตอรี่ใด คุณจึงไม่อยู่ในรายชื่อผู้ดู สตอรี่ที่คุณดูแล้วยังแสดงว่าดูแล้วบนอุปกรณ์นี้ |  |
-
-</details>
-
-<details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;43 แพตช์</summary>
-<br>
-
-**🎯 เวอร์ชันที่รองรับ:**
-
-| 26.16.0 | 26.17.1 | 26.18.2 | 26.19.0 | 26.19.2 |
-| :---: | :---: | :---: | :---: | :---: |
+| 26.19.0 | 26.19.2 | 26.20.0 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;แพตช์ | 📜&nbsp;คำอธิบาย | ⚙️&nbsp;ตัวเลือก |
 |----------|----------------|-----------|
@@ -92,7 +58,6 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | เพิ่ม "Andrew's Patch Setting" ในการตั้งค่า LINE ใต้ "โปรไฟล์" ที่นี่คุณเปิดหรือปิดบางแพตช์ได้โดยไม่ต้องแพตช์ใหม่ และดูเครดิตกับสัญญาอนุญาต |  |
 | [[General] Block analytics](#general-block-analytics) | หยุด LINE ไม่ให้ส่งเหตุการณ์การใช้งาน เช่น หน้าจอที่คุณเปิดและปุ่มที่คุณแตะ ไปยังบริการวิเคราะห์ รายงานข้อขัดข้องไม่เปลี่ยนแปลง |  |
 | [[General] Custom font](#general-custom-font) | เพิ่มปุ่มในหน้าฟอนต์ของ LINE เพื่อใช้ไฟล์ฟอนต์จากอุปกรณ์ของคุณ จากนั้นหน้านี้จะไม่โหลดรายการฟอนต์ของ LINE จากเซิร์ฟเวอร์อีก |  |
-| [[General] Disable VOOM](#general-disable-voom) | ลิงก์ลึก การแชร์ และการแจ้งเตือนของ VOOM จะไม่ทำงาน หากเปิดฟีด VOOM แบบแยกต่างหาก ฟีดจะปิด การส่งข้อความและแท็บอื่นไม่เปลี่ยนแปลง |  |
 | [[General] Enable themes on sub devices](#general-enable-themes-on-sub-devices) | ให้อุปกรณ์รอง (แท็บเล็ตหรือโทรศัพท์เครื่องที่สองที่ล็อกอินบัญชีเดียวกัน) ใช้ธีมและธีมสีดำในโหมดมืดได้ ซ่อนปุ่มร้านค้าธีมที่นั่น เพราะ LINE ไม่เปิดร้านค้าบนอุปกรณ์รอง |  |
 | [[General] Hide Agent i buttons](#general-hide-agent-i-buttons) | ลบ Agent i ออกจากส่วนหัวโฮม แถบค้นหา ส่วนหัวแท็บกระเป๋าเงิน และการตั้งค่า และซ่อน Agent i ในแชทถาวร พร้อมสวิตช์ "แสดง Agent i ในแชท" ในเมนู + |  |
 | [[General] Hide LINE AI image editing](#general-hide-line-ai-image-editing) | ลบปุ่มแก้ไขรูปด้วย AI ของ LINE ได้แก่ "AI Edit" ในเมนูกดค้างของข้อความ ปุ่มข้างข้อความรูปภาพ และปุ่มในตัวดูรูปของแชท อัลบั้ม โน้ต และรูปโปรไฟล์ ตัวแก้ไขรูปปกติยังอยู่ |  |
@@ -108,7 +73,6 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 | [[Tab] Hide LINE TODAY tab](#tab-hide-line-today-tab) | ลบแท็บ LINE TODAY (ข่าว) ออกจากแถบด้านล่าง |  |
 | [[Tab] Hide OpenChat tab](#tab-hide-openchat-tab) | ลบแท็บโอเพนแชทออกจากแถบด้านล่าง |  |
 | [[Tab] Hide Shopping tab](#tab-hide-shopping-tab) | ลบแท็บช้อปปิ้งออกจากแถบด้านล่าง รวมถึง Discover (逛逛) ในไต้หวัน |  |
-| [[Tab] Hide VOOM tab](#tab-hide-voom-tab) | ลบแท็บ VOOM (เดิมคือไทม์ไลน์) ออกจากแถบนำทางหลักด้านล่าง |  |
 | [[Tab] Hide Wallet tab](#tab-hide-wallet-tab) | ลบแท็บกระเป๋าเงิน (LINE Pay) ออกจากแถบด้านล่าง |  |
 
 </details>

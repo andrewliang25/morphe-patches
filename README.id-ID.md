@@ -21,49 +21,15 @@ Morphe Manager untuk membuat APK yang dimodifikasi.
 Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam bahasa Inggris.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;Total 63 patch
+> **[v5.0.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 41 patch
 <details open>
-<summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 patch</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 patch</summary>
 <br>
 
 **🎯 Versi yang didukung:**
 
-| 577.0.0.50.72 |
-| :---: |
-
-| 💊&nbsp;Patch | 📜&nbsp;Deskripsi | ⚙️&nbsp;Opsi |
-|----------|----------------|-----------|
-| [[Ad] Block ad telemetry](#ad-block-ad-telemetry) | Menghentikan Facebook memantau tangkapan layar iklan dan melaporkan aplikasi apa yang Anda pasang untuk atribusi iklan. |  |
-| [[Ad] Block background ad prefetch](#ad-block-background-ad-prefetch) | Menghentikan Facebook mengunduh iklan dan model iklannya di latar belakang, sehingga hemat data, baterai, dan penyimpanan. |  |
-| [[Ad] Disable Audience Network](#ad-disable-audience-network) | Menghentikan Facebook menayangkan iklan di aplikasi lain. Aplikasi itu lalu menampilkan iklannya sendiri atau tidak ada iklan, dan iklan berhadiah bisa gagal. |  |
-| [[Feed] Block feed auto refresh](#feed-block-feed-auto-refresh) | Menjaga posisi Anda di umpan berita saat kembali ke Facebook. Tarik ke bawah untuk menyegarkan umpan. |  |
-| [[Feed] Hide page suggestions and promo cards](#feed-hide-page-suggestions-and-promo-cards) | Menghapus item yang ditambahkan Facebook ke umpan, seperti "Laman yang mungkin Anda sukai", kartu promo, dan survei. Postingan "Disarankan untuk Anda" tetap ada. |  |
-| [[Feed] Hide post prompts](#feed-hide-post-prompts) | Menghapus pertanyaan yang ditambahkan Facebook di dalam postingan, seperti "Apakah Anda tertarik dengan postingan ini?". |  |
-| [[Feed] Hide sponsored posts](#feed-hide-sponsored-posts) | Menghapus postingan bersponsor dari umpan berita, tanpa meninggalkan celah. |  |
-| [[Fix] Restore screens on re-signed builds](#fix-restore-screens-on-re-signed-builds) | Membuat profil dan beberapa halaman Pengaturan terbuka lagi di build yang ditandatangani ulang. Instalasi Root Mount tidak memerlukan patch ini. |  |
-| [[General] AMOLED black theme](#general-amoled-black-theme) | Membuat mode gelap Facebook menjadi hitam, bukan abu-abu gelap. Aktifkan mode gelap di Facebook terlebih dahulu. Anda dapat mematikannya di Andrew's Patch Setting. |  |
-| [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | Menambahkan "Andrew's Patch Setting" di bagian atas menu Facebook. Di sana Anda dapat menyalakan atau mematikan beberapa patch tanpa patch ulang, serta melihat kredit dan lisensi. |  |
-| [[General] Hide affiliate product links](#general-hide-affiliate-product-links) | Menghapus kartu produk dari tautan toko afiliasi di Reels, postingan umpan, dan komentar. Label "Memenuhi syarat komisi" tetap ada. |  |
-| [[General] Open links in external browser](#general-open-links-in-external-browser) | Membuka tautan web di browser default Anda, bukan browser dalam aplikasi Facebook. Laman Facebook tetap terbuka di aplikasi. |  |
-| [[Reels] Download any reel](#reels-download-any-reel) | Menambahkan tombol Unduh di samping setiap reel. Video disimpan dengan kualitas terbaik yang di-streaming pemutar. | • Simpan sebagai H.264 |
-| [[Reels] Hide interest prompts](#reels-hide-interest-prompts) | Menghapus pertanyaan "Apakah Anda tertarik dengan reel ini?" dari Reels. |  |
-| [[Reels] Hide sponsored reels](#reels-hide-sponsored-reels) | Menghapus iklan dari Reels dan Watch, termasuk banner produk di atas reel dan iklan di dalam video. |  |
-| [[Reels] Picture-in-picture](#reels-picture-in-picture) | Menjaga reel tetap diputar di jendela kecil saat Anda meninggalkan Facebook dari tab Reels. Hanya reel vertikal yang mendapat jendela. Memerlukan Android 12 atau lebih baru. |  |
-| [[Stories] Disable auto advance](#stories-disable-auto-advance) | Menjaga setiap cerita tetap di layar sampai Anda mengetuk atau menggeser ke cerita berikutnya. |  |
-| [[Stories] Download any story](#stories-download-any-story) | Menambahkan Simpan ke menu cerita mana pun, termasuk cerita dengan musik. Video disimpan dengan kualitas terbaik yang di-streaming pemutar. | • Simpan sebagai H.264 |
-| [[Stories] Hide sponsored stories](#stories-hide-sponsored-stories) | Menghapus kartu iklan dari penampil cerita, sehingga menggeser cerita hanya menampilkan cerita yang diposting orang. |  |
-| [[Stories] View stories anonymously](#stories-view-stories-anonymously) | Menghentikan Facebook memberi tahu server cerita mana yang Anda lihat, sehingga Anda tidak ada di daftar penonton. Cerita yang sudah Anda lihat tetap tampil sebagai sudah dilihat di perangkat ini. |  |
-
-</details>
-
-<details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;43 patch</summary>
-<br>
-
-**🎯 Versi yang didukung:**
-
-| 26.16.0 | 26.17.1 | 26.18.2 | 26.19.0 | 26.19.2 |
-| :---: | :---: | :---: | :---: | :---: |
+| 26.19.0 | 26.19.2 | 26.20.0 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Deskripsi | ⚙️&nbsp;Opsi |
 |----------|----------------|-----------|
@@ -92,7 +58,6 @@ Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | Menambahkan "Andrew's Patch Setting" ke Pengaturan LINE, di bawah "Profil". Di sana Anda dapat menyalakan atau mematikan beberapa patch tanpa patch ulang, serta melihat kredit dan lisensi. |  |
 | [[General] Block analytics](#general-block-analytics) | Menghentikan LINE mengirim peristiwa penggunaan ke layanan analitik, seperti layar yang Anda buka dan tombol yang Anda ketuk. Laporan crash tidak berubah. |  |
 | [[General] Custom font](#general-custom-font) | Menambahkan tombol di halaman Font LINE untuk memakai file font dari perangkat Anda. Halaman itu lalu tidak lagi memuat daftar font LINE dari server. |  |
-| [[General] Disable VOOM](#general-disable-voom) | Tautan dalam, bagikan, dan notifikasi VOOM tidak melakukan apa pun. Jika Anda membuka umpan VOOM mandiri, umpan itu menutup. Pesan dan tab lain tidak berubah. |  |
 | [[General] Enable themes on sub devices](#general-enable-themes-on-sub-devices) | Memungkinkan perangkat sub (tablet atau ponsel kedua yang masuk ke akun yang sama) memakai tema dan tema Hitam di mode gelap. Menyembunyikan tombol Toko Tema di sana, karena LINE tidak membuka toko di perangkat sub. |  |
 | [[General] Hide Agent i buttons](#general-hide-agent-i-buttons) | Menghapus Agent i dari header Beranda, bilah pencarian, header tab Dompet, dan Pengaturan, serta menyembunyikan Agent i di obrolan secara permanen, beserta sakelar "Tampilkan Agent i di obrolan" di menu +. |  |
 | [[General] Hide LINE AI image editing](#general-hide-line-ai-image-editing) | Menghapus tombol edit gambar AI LINE: "AI Edit" di menu tekan lama pesan, tombol di samping pesan gambar, dan tombol di penampil foto obrolan, album, Catatan, dan foto profil. Editor foto biasa tetap ada. |  |
@@ -108,7 +73,6 @@ Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam
 | [[Tab] Hide LINE TODAY tab](#tab-hide-line-today-tab) | Menghapus tab LINE TODAY (Berita) dari bilah bawah. |  |
 | [[Tab] Hide OpenChat tab](#tab-hide-openchat-tab) | Menghapus tab OpenChat dari bilah bawah. |  |
 | [[Tab] Hide Shopping tab](#tab-hide-shopping-tab) | Menghapus tab Belanja dari bilah bawah, termasuk Discover (逛逛) di Taiwan. |  |
-| [[Tab] Hide VOOM tab](#tab-hide-voom-tab) | Menghapus tab VOOM (dulu Linimasa) dari navigasi bawah utama. |  |
 | [[Tab] Hide Wallet tab](#tab-hide-wallet-tab) | Menghapus tab Dompet (LINE Pay) dari bilah bawah. |  |
 
 </details>

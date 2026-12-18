@@ -21,49 +21,15 @@ Morphe Manager 套用，產生修改過的 APK。
 修補程式的說明由程式自動產生並翻譯。修補程式的名稱維持英文。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;共 63 個修補
+> **[v5.0.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 41 個修補
 <details open>
-<summary>📦 Facebook&nbsp;&nbsp;•&nbsp;&nbsp;20 個修補</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 個修補</summary>
 <br>
 
 **🎯 支援版本:**
 
-| 577.0.0.50.72 |
-| :---: |
-
-| 💊&nbsp;修補 | 📜&nbsp;說明 | ⚙️&nbsp;選項 |
-|----------|----------------|-----------|
-| [[Ad] Block ad telemetry](#ad-block-ad-telemetry) | 停止 Facebook 偵測廣告截圖，以及為了廣告歸因而回報你安裝了哪些應用程式。 |  |
-| [[Ad] Block background ad prefetch](#ad-block-background-ad-prefetch) | 停止 Facebook 在背景下載廣告及其廣告模型，可節省流量、電量與儲存空間。 |  |
-| [[Ad] Disable Audience Network](#ad-disable-audience-network) | 停止 Facebook 向其他應用程式投放廣告。那些應用程式會改為顯示自己的廣告或不顯示廣告，獎勵廣告可能失敗。 |  |
-| [[Feed] Block feed auto refresh](#feed-block-feed-auto-refresh) | 回到 Facebook 時保留你在動態消息中的位置。下拉即可重新整理動態。 |  |
-| [[Feed] Hide page suggestions and promo cards](#feed-hide-page-suggestions-and-promo-cards) | 移除 Facebook 加入動態的項目，例如「你可能會喜歡的粉絲專頁」、推廣卡片與問卷。「為你推薦」貼文會保留。 |  |
-| [[Feed] Hide post prompts](#feed-hide-post-prompts) | 移除 Facebook 在貼文內加入的提示，例如「你對這則貼文感興趣嗎？」。 |  |
-| [[Feed] Hide sponsored posts](#feed-hide-sponsored-posts) | 移除動態消息中的贊助貼文，且不留空白。 |  |
-| [[Fix] Restore screens on re-signed builds](#fix-restore-screens-on-re-signed-builds) | 在重新簽署的版本上，讓個人檔案與部分「設定」頁面可再次開啟。Root Mount 安裝不需要此修補。 |  |
-| [[General] AMOLED black theme](#general-amoled-black-theme) | 讓 Facebook 的深色模式變成純黑而非深灰。請先在 Facebook 開啟深色模式。可在「Andrew's Patch Setting」中關閉。 |  |
-| [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | 在 Facebook 選單頂部新增「Andrew's Patch Setting」。你可以在此開關部分修補，無需重新修補，也能查看感謝名單與授權。 |  |
-| [[General] Hide affiliate product links](#general-hide-affiliate-product-links) | 移除 Reels、動態貼文與留言中的聯盟行銷商品卡片。「符合佣金資格」標籤會保留。 |  |
-| [[General] Open links in external browser](#general-open-links-in-external-browser) | 用預設瀏覽器開啟網頁連結，而不是 Facebook 內建瀏覽器。Facebook 頁面仍在應用程式內開啟。 |  |
-| [[Reels] Download any reel](#reels-download-any-reel) | 在每則 Reel 旁新增下載按鈕。影片以播放器串流的最高畫質儲存。 | • 儲存為 H.264 |
-| [[Reels] Hide interest prompts](#reels-hide-interest-prompts) | 移除 Reels 中的「你對這則 Reel 感興趣嗎？」提示。 |  |
-| [[Reels] Hide sponsored reels](#reels-hide-sponsored-reels) | 移除 Reels 與 Watch 中的廣告，包括 Reel 上的商品橫幅與影片內的廣告。 |  |
-| [[Reels] Picture-in-picture](#reels-picture-in-picture) | 從 Reels 分頁離開 Facebook 時，讓 Reel 繼續在小視窗播放。只有直式 Reels 會有小視窗。需要 Android 12 或更新版本。 |  |
-| [[Stories] Disable auto advance](#stories-disable-auto-advance) | 讓每則限時動態停留在畫面上，直到你點擊或滑動到下一則。 |  |
-| [[Stories] Download any story](#stories-download-any-story) | 在任何限時動態的選單中新增「儲存」，包括含音樂的限時動態。影片以播放器串流的最高畫質儲存。 | • 儲存為 H.264 |
-| [[Stories] Hide sponsored stories](#stories-hide-sponsored-stories) | 移除限時動態檢視器中的廣告卡片，滑動時只會看到他人發布的限時動態。 |  |
-| [[Stories] View stories anonymously](#stories-view-stories-anonymously) | 阻止 Facebook 告知伺服器你看過哪些限時動態，因此你不會出現在觀看者名單中。你看過的限時動態在此裝置上仍顯示為已看過。 |  |
-
-</details>
-
-<details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;43 個修補</summary>
-<br>
-
-**🎯 支援版本:**
-
-| 26.16.0 | 26.17.1 | 26.18.2 | 26.19.0 | 26.19.2 |
-| :---: | :---: | :---: | :---: | :---: |
+| 26.19.0 | 26.19.2 | 26.20.0 |
+| :---: | :---: | :---: |
 
 | 💊&nbsp;修補 | 📜&nbsp;說明 | ⚙️&nbsp;選項 |
 |----------|----------------|-----------|
@@ -92,7 +58,6 @@ Morphe Manager 套用，產生修改過的 APK。
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | 在 LINE「設定」中、「個人檔案」下方新增「Andrew's Patch Setting」。你可以在此開關部分修補，無需重新修補，也能查看感謝名單與授權。 |  |
 | [[General] Block analytics](#general-block-analytics) | 阻止 LINE 向分析服務傳送使用事件，例如你開啟的畫面與點擊的按鈕。當機報告不變。 |  |
 | [[General] Custom font](#general-custom-font) | 在 LINE 的字型頁面新增按鈕，可使用裝置上的字型檔。此頁面之後不再從伺服器載入 LINE 的字型清單。 |  |
-| [[General] Disable VOOM](#general-disable-voom) | VOOM 的深層連結、分享與通知都不會有作用。若開啟獨立的 VOOM 動態，它會關閉。訊息與其他分頁不受影響。 |  |
 | [[General] Enable themes on sub devices](#general-enable-themes-on-sub-devices) | 讓子裝置（登入同一帳號的平板或第二支手機）可使用佈景主題，以及深色模式下的黑色主題。並隱藏該處的佈景主題商店按鈕，因為 LINE 不會在子裝置上開啟商店。 |  |
 | [[General] Hide Agent i buttons](#general-hide-agent-i-buttons) | 移除主頁標題列、搜尋列、錢包分頁標題列與「設定」中的 Agent i，並永久隱藏聊天中的 Agent i（連同「+」選單中的「在聊天中顯示 Agent i」開關）。 |  |
 | [[General] Hide LINE AI image editing](#general-hide-line-ai-image-editing) | 移除 LINE AI 圖片編輯按鈕：訊息長按選單中的「AI 編輯」、圖片訊息旁的按鈕，以及聊天、相簿、記事與大頭貼檢視器中的按鈕。一般相片編輯器會保留。 |  |
@@ -108,7 +73,6 @@ Morphe Manager 套用，產生修改過的 APK。
 | [[Tab] Hide LINE TODAY tab](#tab-hide-line-today-tab) | 移除底部列的 LINE TODAY（新聞）分頁。 |  |
 | [[Tab] Hide OpenChat tab](#tab-hide-openchat-tab) | 移除底部列的社群分頁。 |  |
 | [[Tab] Hide Shopping tab](#tab-hide-shopping-tab) | 移除底部列的購物分頁，包括台灣的逛逛。 |  |
-| [[Tab] Hide VOOM tab](#tab-hide-voom-tab) | 移除主底部導覽列的 VOOM（前身為貼文串）分頁。 |  |
 | [[Tab] Hide Wallet tab](#tab-hide-wallet-tab) | 移除底部列的錢包（LINE Pay）分頁。 |  |
 
 </details>

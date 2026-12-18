@@ -1,3 +1,20 @@
+## [5.0.0-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v4.5.0...v5.0.0-dev.1) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+* **LINE:** LINE 26.16.0, 26.17.1 and 26.18.2 are no longer
+supported. Update LINE to 26.19.0 or later before you patch it.
+* **Facebook:** The bundle has no Facebook patches. For updates, support
+for newer Facebook versions and new features, use
+https://github.com/SysAdminDoc/HushFacebook. The last release with
+Facebook patches is v4.5.0.
+
+### 🚀 Updated App Support
+
+* **Facebook:** remove the Facebook patches ([56cb9c8](https://github.com/andrewliang25/morphe-patches/commit/56cb9c8511a875597d93fdfebbbaccf14211f093))
+* **LINE:** add support for LINE 26.20.0 ([09c141b](https://github.com/andrewliang25/morphe-patches/commit/09c141b760fd985ca0157aed01b42b29b8d44230))
+* **LINE:** drop LINE versions before 26.19.0 and the VOOM patches ([85e931c](https://github.com/andrewliang25/morphe-patches/commit/85e931c3056ec62b3f43a0ab893a99561e3b4eea))
+
 ## [4.5.0](https://github.com/andrewliang25/morphe-patches/compare/v4.4.0...v4.5.0) (2026-12-15)
 
 ### 🐛 Bug Fixes
