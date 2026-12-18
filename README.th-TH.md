@@ -10,9 +10,6 @@
 (`jp.naver.line.android`) ใช้ Morphe CLI หรือ
 Morphe Manager เพื่อใส่แพตช์และสร้าง APK ที่แก้ไขแล้ว
 
-> **Facebook:** การพัฒนาแพตช์ Facebook ของฉันดำเนินต่อที่ [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook)
-> ไปที่นั่นเพื่อรับอัปเดต การรองรับ Facebook เวอร์ชันใหม่ และฟีเจอร์ใหม่
-
 > 💡 **ไม่อยากสร้างเอง?** ดาวน์โหลดแอปที่ใส่แพตช์แล้วได้จาก
 > [andrewliang25/patched-apps](https://github.com/andrewliang25/patched-apps/releases)
 
@@ -131,6 +128,15 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 
 การเปลี่ยนแปลงบางอย่างจะแสดงหลังจากรีสตาร์ทแอปเท่านั้น ในกรณีนี้หน้าจอจะแสดงปุ่มสำหรับรีสตาร์ท
 แพตช์ที่คุณไม่ได้ใส่ในบิลด์จะไม่มีสวิตช์
+
+## 🗄️ แพตช์ที่หยุดพัฒนาแล้ว
+
+แพตช์เหล่านี้ไม่อยู่ในชุดแพตช์นี้แล้ว หากต้องการแพตช์แอปเวอร์ชันที่แพตช์เหล่านี้เคยรองรับ
+ให้ใช้รีลีสสุดท้ายที่ยังมีแพตช์เหล่านี้
+
+| แอป | รีลีสสุดท้าย | แอปเวอร์ชันสุดท้ายที่รองรับ | โปรเจกต์ที่พัฒนาต่อ |
+|---|---|---|---|
+| Facebook | [v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0) | 577.0.0.50.72 | [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook): อัปเดต การรองรับ Facebook เวอร์ชันใหม่ และฟีเจอร์ใหม่ |
 
 ## 🛠️ การสร้าง
 

@@ -10,9 +10,6 @@ Ini adalah patch [Morphe](https://github.com/MorpheApp) untuk [LINE](https://lin
 (`jp.naver.line.android`). Terapkan dengan Morphe CLI atau
 Morphe Manager untuk membuat APK yang dimodifikasi.
 
-> **Facebook:** Pengembangan patch Facebook saya berlanjut di [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook).
-> Buka di sana untuk pembaruan, dukungan versi Facebook yang lebih baru, dan fitur baru.
-
 > 💡 **Tidak mau membuatnya sendiri?** Unduh aplikasi yang sudah di-patch dari
 > [andrewliang25/patched-apps](https://github.com/andrewliang25/patched-apps/releases).
 
@@ -132,6 +129,15 @@ bawah **Profil**.
 
 Beberapa perubahan baru muncul setelah aplikasi dimulai ulang. Layar lalu menampilkan tombol untuk
 memulai ulang aplikasi. Patch yang tidak Anda masukkan ke build tidak punya sakelar.
+
+## 🗄️ Patch yang dihentikan
+
+Patch ini tidak lagi ada di bundel ini. Untuk mem-patch versi aplikasi yang dulu didukung, pakai
+rilis terakhir yang masih memuatnya.
+
+| Aplikasi | Rilis terakhir | Versi aplikasi terakhir yang didukung | Penerus |
+|---|---|---|---|
+| Facebook | [v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0) | 577.0.0.50.72 | [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook): pembaruan, dukungan versi Facebook yang lebih baru, dan fitur baru |
 
 ## 🛠️ Membuat build
 

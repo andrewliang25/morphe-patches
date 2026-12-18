@@ -9,9 +9,6 @@ Morphe patches for LINE.
 These are [Morphe](https://github.com/MorpheApp) patches for [LINE](https://line.me)
 (`jp.naver.line.android`). Apply them with the Morphe CLI or Morphe Manager to build a modified APK.
 
-> **Facebook:** Development of my Facebook patches continues in [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook).
-> Go there for updates, support for newer Facebook versions, and new features.
-
 > 💡 **Do not want to build it yourself?** Download ready-made patched apps from
 > [andrewliang25/patched-apps](https://github.com/andrewliang25/patched-apps/releases).
 
@@ -128,6 +125,15 @@ patching again. In LINE, open **Settings**, then **Andrew's Patch Setting** belo
 
 Some changes show only after the app restarts. The screen then shows a button to restart it. A patch
 that you did not include in the build has no switch.
+
+## 🗄️ Discontinued patches
+
+These patches are no longer in this bundle. To patch an app version that they supported, use the
+last release that has them.
+
+| App | Last release | Last supported app version | Successor |
+|---|---|---|---|
+| Facebook | [v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0) | 577.0.0.50.72 | [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook): updates, support for newer Facebook versions, and new features |
 
 ## 🛠️ Building
 

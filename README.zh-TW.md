@@ -10,9 +10,6 @@
 [Morphe](https://github.com/MorpheApp) 修補程式。請使用 Morphe CLI 或
 Morphe Manager 套用，產生修改過的 APK。
 
-> **Facebook：**我的 Facebook 修補程式由 [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook) 接續開發。
-> 如需更新、新版 Facebook 的支援和新功能，請前往該專案。
-
 > 💡 **不想自己建置？** 可以到
 > [andrewliang25/patched-apps](https://github.com/andrewliang25/patched-apps/releases) 下載已修補的應用程式。
 
@@ -130,6 +127,14 @@ Morphe Manager 套用，產生修改過的 APK。
 **Andrew's Patch Setting**。
 
 部分變更會在應用程式重新啟動後才生效，畫面上會出現重新啟動的按鈕。建置時沒有加入的修補程式不會出現開關。
+
+## 🗄️ 已停止維護的修補程式
+
+本組合已不再包含下列修補程式。如要修補它們支援過的應用程式版本，請使用最後一個包含它們的版本。
+
+| 應用程式 | 最後版本 | 最後支援的應用程式版本 | 後繼專案 |
+|---|---|---|---|
+| Facebook | [v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0) | 577.0.0.50.72 | [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook)：更新、新版 Facebook 的支援和新功能 |
 
 ## 🛠️ 建置
 

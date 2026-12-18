@@ -10,9 +10,6 @@ LINE 向けの Morphe パッチです。
 [Morphe](https://github.com/MorpheApp) パッチです。Morphe CLI または
 Morphe Manager でパッチを適用すると、改変した APK をビルドできます。
 
-> **Facebook：**私の Facebook パッチの開発は [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook) で続いています。
-> 更新、新しい Facebook バージョンへの対応、新機能はそちらをご覧ください。
-
 > 💡 **自分でビルドしたくない場合は？**
 > [andrewliang25/patched-apps](https://github.com/andrewliang25/patched-apps/releases) からパッチ適用済みのアプリをダウンロードできます。
 
@@ -132,6 +129,15 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 
 一部の変更は、アプリの再起動後に反映されます。その場合、画面に再起動のボタンが表示されます。
 ビルドに含めなかったパッチにはスイッチがありません。
+
+## 🗄️ 終了したパッチ
+
+以下のパッチはこのバンドルに含まれなくなりました。対応していたアプリのバージョンにパッチを適用するには、
+それらを含む最後のリリースを使ってください。
+
+| アプリ | 最後のリリース | 最後に対応したアプリのバージョン | 後継 |
+|---|---|---|---|
+| Facebook | [v4.5.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v4.5.0) | 577.0.0.50.72 | [SysAdminDoc/HushFacebook](https://github.com/SysAdminDoc/HushFacebook)：更新、新しい Facebook バージョンへの対応、新機能 |
 
 ## 🛠️ ビルド
 
