@@ -35,6 +35,8 @@ public final class LineSettings {
     static final String KEEP_CHATS_UNREAD = "keep_chats_unread";
     static final String KEEP_UNSENT_MESSAGES = "keep_unsent_messages";
     static final String SHOW_READERS = "show_readers";
+    static final String GROUP_NOTIFICATIONS = "group_notifications";
+    static final String NOTIFICATION_STICKERS = "notification_stickers";
     static final String EXTERNAL_BROWSER = "external_browser";
     static final String HIDE_TODAY_TAB = "hide_today_tab";
     static final String HIDE_SHOPPING_TAB = "hide_shopping_tab";
@@ -80,6 +82,14 @@ public final class LineSettings {
 
     public static boolean showReaders() {
         return isOn(SHOW_READERS);
+    }
+
+    public static boolean groupNotifications() {
+        return isOn(GROUP_NOTIFICATIONS);
+    }
+
+    public static boolean notificationStickers() {
+        return isOn(NOTIFICATION_STICKERS);
     }
 
     public static boolean externalBrowser() {
@@ -290,6 +300,10 @@ public final class LineSettings {
     }
 
     static boolean showReadersIncluded() {
+        return false;
+    }
+
+    static boolean groupNotificationsIncluded() {
         return false;
     }
 
