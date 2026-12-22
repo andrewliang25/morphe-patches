@@ -25,9 +25,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Arrays;
-import java.util.LinkedHashSet;
 import java.util.Locale;
-import java.util.Set;
 
 /**
  * The picture of a sticker in a notification. LINE gives only the id and the address of the sticker,
@@ -77,30 +75,17 @@ final class NotificationStickers {
 
     /** Downloads a sticker in the background, and then runs {@code done} if the picture is there. */
     static void download(Context context, long id, Bundle extras, Runnable done) {
-        Set<String> addresses = new LinkedHashSet<>();
         String address = extras.getString(STICKER_URL);
-        if (address != null) addresses.add(address);
-        addresses.add("https://stickershop.line-scdn.net/stickershop/v1/sticker/" + id + "/android/sticker.png");
+        if (address == null) return;
         NotificationWorker.run(() -> {
             try {
-                if (cached(context, id) != null || downloadFirst(context, id, addresses)) done.run();
+                if (cached(context, id) == null) save(context, id, read(address));
+                done.run();
             } catch (Throwable t) {
-                Log.e(TAG, "Could not show a sticker", t);
+                // Without the address: it tells which sticker the user got.
+                Log.w(TAG, "Could not show a sticker: " + t.getClass().getSimpleName());
             }
         });
-    }
-
-    private static boolean downloadFirst(Context context, long id, Set<String> addresses) {
-        for (String address : addresses) {
-            try {
-                save(context, id, read(address));
-                return true;
-            } catch (Exception e) {
-                // Without the address: it tells which sticker the user got.
-                Log.w(TAG, "Could not download a sticker: " + e.getClass().getSimpleName());
-            }
-        }
-        return false;
     }
 
     private static byte[] read(String address) throws IOException {
