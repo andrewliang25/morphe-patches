@@ -67,6 +67,42 @@ public final class LineNotificationEnhancer {
 
     private LineNotificationEnhancer() {}
 
+    /**
+     * The type of a chat, from the first letter of its LINE id: c group, r room, m OpenChat,
+     * t OpenChat thread, and any other letter a person. {@link #shortcutType} is the type for
+     * {@link #SHORTCUT_ACTIVITY}. LINE uses {@code chatmid} for a room too. An OpenChat thread uses
+     * {@code chatsquare}, because the launcher finds a thread id in LINE's thread table.
+     */
+    enum ChatType {
+        PERSON("chatmid"), GROUP("chatgroup"), ROOM("chatmid"), OPEN_CHAT("chatsquare");
+
+        final String shortcutType;
+
+        ChatType(String shortcutType) {
+            this.shortcutType = shortcutType;
+        }
+
+        static ChatType of(String chatId) {
+            switch (chatId.charAt(0)) {
+                case 'c': return GROUP;
+                case 'r': return ROOM;
+                case 'm':
+                case 't': return OPEN_CHAT;
+                default: return PERSON;
+            }
+        }
+
+        /** More than two people: LINE gives the sender of each message. */
+        boolean isGroup() {
+            return this != PERSON;
+        }
+
+        /** A group or a room. Their notification gets the picture of the chat from the extension. */
+        boolean hasGroupPicture() {
+            return this == GROUP || this == ROOM;
+        }
+    }
+
     private static final String TAG = "AndrewNotification";
 
     private static final String MESSAGE_TAG = "NOTIFICATION_TAG_MESSAGE";
@@ -320,7 +356,8 @@ public final class LineNotificationEnhancer {
 
     private static Notification build(Context context, int id, Notification stock, String chatId, List<Item> items) {
         Bundle extras = stock.extras;
-        boolean isGroup = isGroup(chatId);
+        ChatType type = ChatType.of(chatId);
+        boolean isGroup = type.isGroup();
         String chatTitle = text(extras, Notification.EXTRA_CONVERSATION_TITLE);
         String subText = text(extras, Notification.EXTRA_SUB_TEXT);
         if (isEmpty(chatTitle)) chatTitle = subText;
@@ -362,13 +399,13 @@ public final class LineNotificationEnhancer {
         Item newest = last(items);
         String label = isGroup ? chatTitle : newest.sender;
         // LINE's large icon of a group is the sender, and that of an OpenChat is the OpenChat.
-        Icon picture = !isGroup ? icons.get(newest.sender) : isOpenChat(chatId) ? stock.getLargeIcon()
+        Icon picture = !isGroup ? icons.get(newest.sender) : !type.hasGroupPicture() ? stock.getLargeIcon()
                 : groupPicture(context, id, chatId, chatTitle);
         // A null picture removes LINE's icon, which is the sender. Android then shows the faces of the
         // senders, not one sender as the picture of the group.
-        if (isGroup && !isOpenChat(chatId)) builder.setLargeIcon(picture);
+        if (type.hasGroupPicture()) builder.setLargeIcon(picture);
         String shortcutId = publishShortcut(context, chatId, isEmpty(label) ? HIDDEN_TITLE : label, picture,
-                isGroup ? null : people.get(newest.sender), isGroup && !isOpenChat(chatId) ? picture : null);
+                isGroup ? null : people.get(newest.sender), type.hasGroupPicture() ? picture : null);
         if (shortcutId != null) {
             builder.setShortcutId(shortcutId);
             builder.setLocusId(new LocusId(shortcutId));
@@ -401,7 +438,7 @@ public final class LineNotificationEnhancer {
 
             Intent open = new Intent("jp.naver.line.android.activity.shortcut.MAKE_SHOTCUT")
                     .setClassName(context, SHORTCUT_ACTIVITY)
-                    .putExtra("shortcutType", shortcutType(chatId))
+                    .putExtra("shortcutType", ChatType.of(chatId).shortcutType)
                     .putExtra("shortcutTargetId", chatId)
                     .putExtra("shortcutTargetName", label);
             // LINE removes the shortcuts that it does not know, but not one with a locus id.
@@ -509,16 +546,6 @@ public final class LineNotificationEnhancer {
     }
 
     /**
-     * The chat types of {@link #SHORTCUT_ACTIVITY}. LINE uses {@code chatmid} for a room too. An
-     * OpenChat thread uses {@code chatsquare}, because the launcher finds a thread id in LINE's
-     * thread table.
-     */
-    private static String shortcutType(String chatId) {
-        if (isOpenChat(chatId)) return "chatsquare";
-        return chatId.charAt(0) == 'c' ? "chatgroup" : "chatmid";
-    }
-
-    /**
      * Fills the history from the notification on the screen. LINE's process can stop while the
      * notification stays, and then the memory is empty.
      */
@@ -551,15 +578,6 @@ public final class LineNotificationEnhancer {
             if (active.getId() == id && MESSAGE_TAG.equals(active.getTag())) return active.getNotification();
         }
         return null;
-    }
-
-    /** LINE ids start with c (group), r (room), m (OpenChat) or t (OpenChat thread), and u for a person. */
-    private static boolean isGroup(String chatId) {
-        return "crmt".indexOf(chatId.charAt(0)) >= 0;
-    }
-
-    private static boolean isOpenChat(String chatId) {
-        return "mt".indexOf(chatId.charAt(0)) >= 0;
     }
 
     private static Person self(Bundle extras) {
