@@ -222,7 +222,9 @@ public final class LineNotificationEnhancer {
      */
     public static Notification notify(String tag, int id, Notification notification) {
         if (!MESSAGE_TAG.equals(tag)) return notification;
-        // LINE posts from more than one thread. The lock keeps the newest message last.
+        // LINE posts from more than one thread. The lock keeps the newest message last. The Android
+        // calls in it stay there: the check of the active notification, the shortcut that must
+        // exist before the post, and the post itself.
         synchronized (HISTORY) {
             REFRESHED.remove(id);
             LATEST.remove(id);
