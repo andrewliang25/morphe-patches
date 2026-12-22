@@ -56,12 +56,18 @@ Stub disassembly:
 The symbol string is identical in both ABIs:
 `_ZN2sg8checkDexEPNSt6__ndk13mapI…EEEEESF_P10ReportBean`. Re-dump it from `.dynstr` on a bump.
 
-### Why gate 3 ships in the module
+### Gate 3 in the module
 
 Gate 2 reads the signature, which a Root Mount (module) install keeps, so gate 2 is off in the
 module build. Gate 3 reads the dex, which every dex patch edits, so it fails on **both** a re-signed
 install and a Root Mount install. So "Bypass unofficial check" is default on and is **not** excluded
 from the module build.
+
+The patch alone is not enough on a Root Mount install. The mount replaces only `base.apk`, but
+ProCCD loads `libVAV.so` from the extracted `lib/<arch>` folder of the installed app
+(`extractNativeLibs=true`). The module must also copy the patched library into that folder. To do
+this, set `module-keep-libs = true` for ProCCD in the `patched-apps` configuration. Without this key,
+the stock library stays and the app shows the dialog.
 
 Keep "Bypass unofficial check" on whenever any dex patch ships. If it is off while a dex patch is on,
 `checkDex` fails and the app shows the dialog.
