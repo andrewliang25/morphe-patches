@@ -133,8 +133,9 @@ The switch "Show stickers in notifications" turns off the download and the pictu
 
 ### Rules of the extension (`LineNotificationEnhancer`)
 
-- **Never lose a notification.** The extension posts in place of LINE's call. If the grouped one
-  fails, it posts LINE's own. `recoverBuilder` changes the notification that it gets, so the
+- **Never lose a notification.** The extension runs before LINE's call. If it posts the grouped
+  notification, it returns null and the patch skips LINE's call. If not, or if anything fails, LINE's
+  own call posts LINE's notification. `recoverBuilder` changes the notification that it gets, so the
   extension gives it a copy.
 - **The message id decides.** The same id replaces the old text in its place, because LINE posts a
   message again when its text arrives late. Two ids with the same text are two messages.

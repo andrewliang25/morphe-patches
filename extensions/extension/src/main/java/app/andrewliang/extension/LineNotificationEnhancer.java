@@ -174,31 +174,32 @@ public final class LineNotificationEnhancer {
     private static final Set<Integer> REFRESHED = new HashSet<>();
 
     /**
-     * Posts {@code notification} in place of LINE's own call. The patch calls this for every
-     * notification of the shared LINE sender. If anything fails, LINE's notification is posted.
+     * Called before LINE's own call for every notification of the shared LINE sender. Returns null
+     * after it posted the grouped notification, or the notification for LINE's own call to post,
+     * so that LINE's own code posts it if anything fails.
      */
-    public static void notify(String tag, int id, Notification notification) {
-        Application app = LineSettings.application();
-        NotificationManager manager =
-                (NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (MESSAGE_TAG.equals(tag)) {
-            // LINE posts from more than one thread. The lock keeps the newest message last.
-            synchronized (HISTORY) {
-                REFRESHED.remove(id);
-                LATEST.remove(id);
-                try {
-                    Notification grouped = group(app, manager, id, notification);
-                    if (grouped != null) {
-                        manager.notify(tag, id, grouped);
-                        LATEST.put(id, notification);
-                        return;
-                    }
-                } catch (Throwable t) {
-                    Log.e(TAG, "Posting LINE's own notification", t);
+    public static Notification notify(String tag, int id, Notification notification) {
+        if (!MESSAGE_TAG.equals(tag)) return notification;
+        // LINE posts from more than one thread. The lock keeps the newest message last.
+        synchronized (HISTORY) {
+            REFRESHED.remove(id);
+            LATEST.remove(id);
+            try {
+                Application app = LineSettings.application();
+                if (app == null) return notification;
+                NotificationManager manager =
+                        (NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
+                Notification grouped = group(app, manager, id, notification);
+                if (grouped != null) {
+                    manager.notify(tag, id, grouped);
+                    LATEST.put(id, notification);
+                    return null;
                 }
+            } catch (Throwable t) {
+                Log.e(TAG, "Posting LINE's own notification", t);
             }
         }
-        manager.notify(tag, id, notification);
+        return notification;
     }
 
     /** LINE removes a notification, for example because the chat was read. Called by the patch. */

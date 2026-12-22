@@ -4,8 +4,10 @@ import app.andrewliang.patches.line.shared.lineSettingsExtensionPatch
 import app.andrewliang.patches.line.shared.markLineSettingIncluded
 import app.andrewliang.patches.shared.Constants.COMPATIBILITY_LINE
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -39,10 +41,17 @@ val groupNotificationsPatch = bytecodePatch(
         val notifyMatch = NotificationSenderFingerprint.instructionMatches[1]
         // C is the NotificationManagerCompat. D, E and F are the tag, the id and the notification.
         val notify = notifyMatch.instruction as FiveRegisterInstruction
-        sender.replaceInstruction(
+        // The extension returns null when it posted the notification itself. Otherwise LINE's own
+        // call posts what it returns, so a failure in the extension still shows LINE's notification.
+        // F is not read again after the call, so the patch can write the result into it.
+        sender.addInstructionsWithLabels(
             notifyMatch.index,
-            "invoke-static {v${notify.registerD}, v${notify.registerE}, v${notify.registerF}}, " +
-                "$ENHANCER->notify(Ljava/lang/String;ILandroid/app/Notification;)V",
+            """
+                invoke-static {v${notify.registerD}, v${notify.registerE}, v${notify.registerF}}, $ENHANCER->notify(Ljava/lang/String;ILandroid/app/Notification;)Landroid/app/Notification;
+                move-result-object v${notify.registerF}
+                if-eqz v${notify.registerF}, :posted
+            """,
+            ExternalLabel("posted", sender.getInstruction(notifyMatch.index + 1)),
         )
 
         // The sibling that removes a notification: the tag, the id, the summary id and the group.
