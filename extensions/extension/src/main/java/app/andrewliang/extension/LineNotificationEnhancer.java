@@ -158,9 +158,15 @@ public final class LineNotificationEnhancer {
 
     /**
      * The shortcuts that this process published, with the picture of a group. The first message of a
-     * chat refreshes its picture.
+     * chat refreshes its picture. The lock is {@link #HISTORY}. A chat that drops out of the map only
+     * publishes its shortcut again.
      */
-    private static final Map<String, Icon> PUBLISHED = new HashMap<>();
+    private static final Map<String, Icon> PUBLISHED = new LinkedHashMap<String, Icon>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Icon> eldest) {
+            return size() > MAX_PICTURES;
+        }
+    };
 
     /** LINE's own notification of the last message of a chat. The lock is {@link #HISTORY}. */
     private static final Map<Integer, Notification> LATEST = new LinkedHashMap<Integer, Notification>(16, 0.75f, true) {
