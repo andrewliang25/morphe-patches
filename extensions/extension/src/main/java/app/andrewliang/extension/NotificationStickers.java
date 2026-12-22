@@ -55,6 +55,7 @@ final class NotificationStickers {
 
     private static final int MAX_FILES = 50;
     private static final int MAX_BYTES = 2 * 1024 * 1024;
+    /** SystemUI decodes the file, and a small PNG can still decode to a picture too large for its memory. */
     private static final int MAX_SIDE = 2048;
     private static final int MAX_REDIRECTS = 3;
     private static final int TIMEOUT_MS = 8000;

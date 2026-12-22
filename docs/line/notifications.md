@@ -119,7 +119,8 @@ LINE shows only a text such as "sent a sticker". The extension adds the picture:
 1. It posts the text at once, so a slow network never delays a notification.
 2. It downloads the PNG in the background, from `line.sticker.url`. LINE sets this address with the
    sticker id. It connects only to LINE's sticker servers with https, also after a redirect. It
-   refuses a file that is not a PNG or is larger than 2 MB. It never reads an address from a message.
+   refuses a file that is not a PNG, is larger than 2 MB, or is wider or taller than 2048 px. It
+   never reads an address from a message.
 3. It saves the file in `cache/external_share/andrew_stickers`, and keeps the 50 newest. LINE's
    `LineCommonFileProvider` shares `external_share` in the three versions, so the patch changes no
    manifest. Android draws the notification in another process and needs a `content://` address.
