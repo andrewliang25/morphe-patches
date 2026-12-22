@@ -109,7 +109,7 @@ static call that returns a `Bitmap`. It fills in `NotificationGroupPictures.chat
 
 The extension calls it in the background for a group or a room, never for a person or an OpenChat.
 Until the picture is there, the header shows the first letter of the group on a color that its name
-picks, as Sidepeek does. The notification then changes without a sound. The picture stays in memory
+picks. The notification then changes without a sound. The picture stays in memory
 for an hour. If LINE gave no picture, the next try is after 10 minutes. The shortcut gets the same picture.
 
 ### Stickers (`NotificationStickers`)
