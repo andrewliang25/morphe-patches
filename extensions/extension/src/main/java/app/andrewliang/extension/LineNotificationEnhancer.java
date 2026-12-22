@@ -41,8 +41,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * "[Notification] Group messages by chat": the notification of a chat shows its last messages, and
- * not only the newest one.
+ * "[Notification] Show recent messages by chat in notifications": the notification of a chat shows
+ * its last messages, and not only the newest one.
  *
  * <p>LINE posts each message with the tag {@link #MESSAGE_TAG} and an id for each chat, so a new
  * message replaces the old one. This class keeps the last messages of each chat in memory and gives

@@ -2,7 +2,7 @@
 
 How LINE posts and removes a message notification, and the patch that groups the messages of a chat. See [README.md](README.md) for the other LINE docs.
 
-## "[Notification] Group messages by chat" (`patches/line/groupnotifications/`)
+## "[Notification] Show recent messages by chat in notifications" (`patches/line/groupnotifications/`)
 
 Read statically from the patched `arm64-v8a` APKs of `patched-apps` (releases 98, 106 and 109), for
 LINE 26.19.0, 26.19.2 and 26.20.0. No patch in those builds changes the notification code. Names are

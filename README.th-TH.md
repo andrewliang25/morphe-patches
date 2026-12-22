@@ -146,7 +146,7 @@ QR code
 
 - [@f870103](https://github.com/f870103) — ให้ยืมบัญชี LINE สำหรับทดสอบ และค้นพบ URL สำหรับเปลี่ยนเส้นทางไปยังแอป LINE Pay
 - [@uta-a](https://github.com/uta-a) — การแก้ไขการเข้าสู่ระบบด้วย Google, การตรวจใบรับรองของ MicroG-RE ทางการ, รายการ Agent i บางส่วนของ "Hide Agent i buttons" และ "Show who read messages" ได้แนวคิดมาจาก [linimal](https://github.com/uta-a/linimal)
-- [@Sidepeekapp](https://github.com/Sidepeekapp) — "Group messages by chat" ดัดแปลงจาก [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0)
+- [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages by chat in notifications" ดัดแปลงจาก [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0)
 
 ## ⭐ ประวัติการติดดาว
 

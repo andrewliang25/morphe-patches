@@ -156,7 +156,8 @@ final class LineSettingsScreen {
                         "Adds \"Read by\" to the long-press menu of a message in groups.", null));
             }
             if (LineSettings.groupNotificationsIncluded()) {
-                content.addView(toggle(activity, LineSettings.GROUP_NOTIFICATIONS, "Group notifications by chat",
+                content.addView(toggle(activity, LineSettings.GROUP_NOTIFICATIONS,
+                        "Show recent messages by chat in notifications",
                         "Shows the last messages of a chat in its notification, with the sender of each.", null));
                 content.addView(toggle(activity, LineSettings.NOTIFICATION_STICKERS, "Show stickers in notifications",
                         "Needs the switch above. Downloads the picture of each sticker from LINE.", null));

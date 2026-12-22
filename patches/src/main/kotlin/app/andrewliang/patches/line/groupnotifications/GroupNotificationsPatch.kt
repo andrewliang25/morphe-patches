@@ -16,15 +16,15 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 private const val ENHANCER = "Lapp/andrewliang/extension/LineNotificationEnhancer;"
 
 /**
- * Shows the last messages of a chat in its notification. Use the "Group notifications by chat"
- * switch to turn it off.
+ * Shows the last messages of a chat in its notification. Use the "Show recent messages by chat in
+ * notifications" switch to turn it off.
  *
  * The extension posts the notification in place of LINE's call, so that it can post LINE's own
  * notification if the changed one fails. It changes only notifications with LINE's message tag.
  */
 @Suppress("unused")
 val groupNotificationsPatch = bytecodePatch(
-    name = "[Notification] Group messages by chat",
+    name = "[Notification] Show recent messages by chat in notifications",
     description = "The notification of a chat shows its last 8 messages, and in a group the sender " +
         "of each one, under the picture of the group. LINE shows only the newest message. " +
         "A sticker shows as a picture. " +

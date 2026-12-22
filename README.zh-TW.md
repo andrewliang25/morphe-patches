@@ -139,7 +139,7 @@ Morphe Manager 套用，產生修改過的 APK。
 
 - [@f870103](https://github.com/f870103) — 借出 LINE 帳號供測試，並找到 LINE Pay 應用程式的轉址網址。
 - [@uta-a](https://github.com/uta-a) — Google 登入修正、官方 MicroG-RE 憑證檢查、「Hide Agent i buttons」中部分 Agent i 項目，以及「Show who read messages」的構想來自 [linimal](https://github.com/uta-a/linimal)。
-- [@Sidepeekapp](https://github.com/Sidepeekapp) — 「Group messages by chat」改寫自 [Sidepeek](https://github.com/Sidepeekapp/Sidepeek)（GPL-3.0）。
+- [@Sidepeekapp](https://github.com/Sidepeekapp) — 「Show recent messages by chat in notifications」改寫自 [Sidepeek](https://github.com/Sidepeekapp/Sidepeek)（GPL-3.0）。
 
 ## ⭐ Star 歷史
 
