@@ -6,8 +6,9 @@
  * rewritten from Kotlin to Java for use in LINE's own process, with the Android framework classes
  * only. It edits LINE's notification before LINE posts it, so there is no listener, no second
  * notification and no hidden one. The store on disk, the picture comparison and the support for
- * other apps are left out. The sticker download is in NotificationStickers.java. The shortcut opens the chat through LINE's own
- * activity.
+ * other apps are left out. The sticker download is in NotificationStickers.java, the shortcuts in
+ * NotificationShortcuts.java and the pictures of groups in NotificationGroupPictures.java. The
+ * shortcut opens the chat through LINE's own activity.
  */
 package app.andrewliang.extension;
 
@@ -16,15 +17,7 @@ import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.Person;
 import android.content.Context;
-import android.content.Intent;
 import android.content.LocusId;
-import android.content.pm.ShortcutInfo;
-import android.content.pm.ShortcutManager;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.Typeface;
 import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Bundle;
@@ -70,7 +63,7 @@ public final class LineNotificationEnhancer {
     /**
      * The type of a chat, from the first letter of its LINE id: c group, r room, m OpenChat,
      * t OpenChat thread, and any other letter a person. {@link #shortcutType} is the type for
-     * {@link #SHORTCUT_ACTIVITY}. LINE uses {@code chatmid} for a room too. An OpenChat thread uses
+     * LINE's shortcut launcher. LINE uses {@code chatmid} for a room too. An OpenChat thread uses
      * {@code chatsquare}, because the launcher finds a thread id in LINE's thread table.
      */
     enum ChatType {
@@ -118,54 +111,12 @@ public final class LineNotificationEnhancer {
     /** The androidx copy of the style name. It is wrong after the style changes. */
     private static final String COMPAT_TEMPLATE = "androidx.core.app.extra.COMPAT_TEMPLATE";
 
-    private static final String SHORTCUT_PREFIX = "andrew_chat_";
-
-    /**
-     * After the shortcuts of LINE (ranks 0 to 4). LINE's own actions thus stay first in the menu of
-     * the app icon, and Android drops one of these shortcuts first when the list is full.
-     */
-    private static final int SHORTCUT_RANK = 100;
-
-    /** Opens a chat from a shortcut on the home screen. The name and the extras are not obfuscated. */
-    private static final String SHORTCUT_ACTIVITY =
-            "jp.naver.line.android.activity.shortcut.ShortcutLauncherActivity";
-
     private static final int MAX_MESSAGES = 8;
     private static final int MAX_CHATS = 100;
 
     /** How long to wait for a new notification in Android's list, if a download is faster than it. */
     private static final int REFRESH_TRIES = 4;
     private static final long REFRESH_WAIT_MS = 500;
-
-    /** How long a picture of a group is used before it is loaded again. */
-    private static final long PICTURE_MS = 60 * 60 * 1000;
-    /** How long to wait before a new try when LINE had no picture. */
-    private static final long NO_PICTURE_MS = 10 * 60 * 1000;
-    private static final int MAX_PICTURES = 40;
-    private static final int BADGE_PX = 128;
-    /** The colors of the first-letter picture. The name of the group picks one. */
-    private static final int[] BADGE_COLORS = {
-            0xFF06C755, 0xFF2E7D32, 0xFF00838F, 0xFF1565C0, 0xFF3949AB, 0xFF6A1B9A,
-            0xFFAD1457, 0xFFC62828, 0xFFD84315, 0xFFEF6C00, 0xFF5D4037, 0xFF546E7A,
-    };
-
-    private static final class Picture {
-        /** The picture of the group, or null while there is none. */
-        Icon photo;
-        Bitmap photoBitmap;
-        Icon badge;
-        String badgeName;
-        long loadedAt;
-        boolean loading;
-    }
-
-    /** The pictures of groups, by chat id. In memory only. The lock is {@link #HISTORY}. */
-    private static final Map<String, Picture> PICTURES = new LinkedHashMap<String, Picture>(16, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, Picture> eldest) {
-            return size() > MAX_PICTURES;
-        }
-    };
 
     /** The chats whose last LINE notification is kept for a sticker that comes later. */
     private static final int MAX_LATEST = 20;
@@ -192,17 +143,8 @@ public final class LineNotificationEnhancer {
     private static final NotificationHistory<Item> HISTORY =
             new NotificationHistory<>(MAX_MESSAGES, MAX_CHATS);
 
-    /**
-     * The shortcuts that this process published, with the picture of a group. The first message of a
-     * chat refreshes its picture. The lock is {@link #HISTORY}. A chat that drops out of the map only
-     * publishes its shortcut again.
-     */
-    private static final Map<String, Icon> PUBLISHED = new LinkedHashMap<String, Icon>(16, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, Icon> eldest) {
-            return size() > MAX_PICTURES;
-        }
-    };
+    /** The lock of the history, of {@link NotificationShortcuts} and of {@link NotificationGroupPictures}. */
+    static final Object LOCK = HISTORY;
 
     /** LINE's own notification of the last message of a chat. The lock is {@link #HISTORY}. */
     private static final Map<Integer, Notification> LATEST = new LinkedHashMap<Integer, Notification>(16, 0.75f, true) {
@@ -297,7 +239,7 @@ public final class LineNotificationEnhancer {
         List<Item> items = HISTORY.messages(id);
         Notification grouped = build(context, id, stock, chatId, items);
         Log.d(TAG, "Grouped id=" + id + " messages=" + items.size()
-                + " conversation=" + (grouped.getShortcutId() != null && grouped.getShortcutId().startsWith(SHORTCUT_PREFIX)));
+                + " conversation=" + (grouped.getShortcutId() != null && grouped.getShortcutId().startsWith(NotificationShortcuts.SHORTCUT_PREFIX)));
         return grouped;
     }
 
@@ -335,7 +277,7 @@ public final class LineNotificationEnhancer {
      * Posts the notification of a chat again, if it is still on the screen and {@code change} says
      * yes. {@code change} runs with the lock.
      */
-    private static void refresh(Context context, int id, String what, java.util.function.BooleanSupplier change) {
+    static void refresh(Context context, int id, String what, java.util.function.BooleanSupplier change) {
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         for (int i = 0; i < REFRESH_TRIES; i++) {
             if (i > 0) SystemClock.sleep(REFRESH_WAIT_MS);
@@ -402,11 +344,11 @@ public final class LineNotificationEnhancer {
         String label = isGroup ? chatTitle : newest.sender;
         // LINE's large icon of a group is the sender, and that of an OpenChat is the OpenChat.
         Icon picture = !isGroup ? icons.get(newest.sender) : !type.hasGroupPicture() ? stock.getLargeIcon()
-                : groupPicture(context, id, chatId, chatTitle);
+                : NotificationGroupPictures.get(context, id, chatId, chatTitle);
         // A null picture removes LINE's icon, which is the sender. Android then shows the faces of the
         // senders, not one sender as the picture of the group.
         if (type.hasGroupPicture()) builder.setLargeIcon(picture);
-        String shortcutId = publishShortcut(context, chatId, isEmpty(label) ? HIDDEN_TITLE : label, picture,
+        String shortcutId = NotificationShortcuts.publish(context, chatId, isEmpty(label) ? HIDDEN_TITLE : label, picture,
                 isGroup ? null : people.get(newest.sender), type.hasGroupPicture() ? picture : null);
         if (shortcutId != null) {
             builder.setShortcutId(shortcutId);
@@ -423,128 +365,6 @@ public final class LineNotificationEnhancer {
                 new Notification.MessagingStyle.Message(item.text, item.time, person);
         message.getExtras().putString(ITEM_MESSAGE_ID, item.id);
         return message;
-    }
-
-    /**
-     * Publishes the long-lived shortcut of a chat and gives its id, or null if that fails. The
-     * notification then keeps LINE's shortcut and shows outside the "Conversations" section.
-     */
-    private static String publishShortcut(Context context, String chatId, String label, Icon picture,
-            Person person, Icon groupPicture) {
-        String id = SHORTCUT_PREFIX + chatId;
-        try {
-            ShortcutManager manager = context.getSystemService(ShortcutManager.class);
-            if (PUBLISHED.containsKey(id) && PUBLISHED.get(id) == groupPicture && isPublished(manager, id, label)) {
-                return id;
-            }
-
-            Intent open = new Intent("jp.naver.line.android.activity.shortcut.MAKE_SHOTCUT")
-                    .setClassName(context, SHORTCUT_ACTIVITY)
-                    .putExtra("shortcutType", ChatType.of(chatId).shortcutType)
-                    .putExtra("shortcutTargetId", chatId)
-                    .putExtra("shortcutTargetName", label);
-            // LINE removes the shortcuts that it does not know, but not one with a locus id.
-            ShortcutInfo.Builder shortcut = new ShortcutInfo.Builder(context, id)
-                    .setShortLabel(label)
-                    .setLongLived(true)
-                    .setLocusId(new LocusId(id))
-                    .setRank(SHORTCUT_RANK)
-                    .setIntent(open);
-            if (picture != null) shortcut.setIcon(picture);
-            if (person != null) shortcut.setPerson(person);
-            manager.pushDynamicShortcut(shortcut.build());
-            PUBLISHED.put(id, groupPicture);
-            return id;
-        } catch (Throwable t) {
-            Log.e(TAG, "Could not publish the shortcut of a chat", t);
-            return null;
-        }
-    }
-
-    /**
-     * The picture of a group: the one from LINE, or else its first letter. A missing or old picture is
-     * loaded in the background, and the notification then changes without a sound. Null without a
-     * name, so Android shows the senders.
-     */
-    private static Icon groupPicture(Context context, int id, String chatId, String name) {
-        Picture picture = PICTURES.get(chatId);
-        if (picture == null) {
-            picture = new Picture();
-            PICTURES.put(chatId, picture);
-        }
-        long now = System.currentTimeMillis();
-        long wait = picture.photo != null ? PICTURE_MS : NO_PICTURE_MS;
-        if (!picture.loading && (picture.loadedAt == 0 || now - picture.loadedAt >= wait)) {
-            picture.loading = true;
-            Picture loading = picture;
-            NotificationWorker.run(() -> loadGroupPicture(context, id, chatId, loading));
-        }
-        if (picture.photo != null) return picture.photo;
-        if (isEmpty(name)) return null;
-        if (picture.badge == null || !name.equals(picture.badgeName)) {
-            picture.badge = Icon.createWithBitmap(badge(name));
-            picture.badgeName = name;
-        }
-        return picture.badge;
-    }
-
-    private static void loadGroupPicture(Context context, int id, String chatId, Picture picture) {
-        Bitmap bitmap = null;
-        try {
-            bitmap = chatPicture(context, chatId, null, null);
-        } catch (Throwable t) {
-            Log.e(TAG, "Could not load the picture of a group", t);
-        }
-        Bitmap loaded = bitmap;
-        boolean changed;
-        synchronized (HISTORY) {
-            picture.loading = false;
-            picture.loadedAt = System.currentTimeMillis();
-            changed = loaded != null && (picture.photoBitmap == null || !picture.photoBitmap.sameAs(loaded));
-            if (changed) {
-                picture.photo = Icon.createWithBitmap(loaded);
-                picture.photoBitmap = loaded;
-            }
-        }
-        if (changed) refresh(context, id, "the picture of a group", () -> PICTURES.get(chatId) == picture);
-    }
-
-    /**
-     * The picture of a chat from LINE's own loader, which can wait up to 3 seconds. The patch fills
-     * in this method. Without the patch, it gives null. Not on the main thread.
-     *
-     * <p>{@code helper} and {@code none} are null. They give the patch two registers of its own, because
-     * the compiler can leave this method with only the registers of its parameters.
-     */
-    static Bitmap chatPicture(Context context, String chatId, Object helper, String none) {
-        return null;
-    }
-
-    /** The first letter of a name in white on a round color. */
-    private static Bitmap badge(String name) {
-        Bitmap bitmap = Bitmap.createBitmap(BADGE_PX, BADGE_PX, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmap);
-        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(BADGE_COLORS[Math.floorMod(name.hashCode(), BADGE_COLORS.length)]);
-        canvas.drawCircle(BADGE_PX / 2f, BADGE_PX / 2f, BADGE_PX / 2f, paint);
-        String letter = new String(Character.toChars(name.codePointAt(0))).toUpperCase(java.util.Locale.ROOT);
-        paint.setColor(0xFFFFFFFF);
-        paint.setTypeface(Typeface.DEFAULT_BOLD);
-        paint.setTextSize(BADGE_PX * 0.5f);
-        paint.setTextAlign(Paint.Align.CENTER);
-        Rect bounds = new Rect();
-        paint.getTextBounds(letter, 0, letter.length(), bounds);
-        canvas.drawText(letter, BADGE_PX / 2f, BADGE_PX / 2f - bounds.exactCenterY(), paint);
-        return bitmap;
-    }
-
-    /** Android drops old shortcuts when the list is full, and LINE removes all of them on logout. */
-    private static boolean isPublished(ShortcutManager manager, String id, String label) {
-        int flags = ShortcutManager.FLAG_MATCH_DYNAMIC | ShortcutManager.FLAG_MATCH_CACHED;
-        for (ShortcutInfo shortcut : manager.getShortcuts(flags)) {
-            if (shortcut.getId().equals(id)) return label.contentEquals(shortcut.getShortLabel());
-        }
-        return false;
     }
 
     /**
@@ -602,7 +422,7 @@ public final class LineNotificationEnhancer {
         return value == null ? null : value.toString().trim();
     }
 
-    private static boolean isEmpty(CharSequence text) {
+    static boolean isEmpty(CharSequence text) {
         return text == null || text.length() == 0;
     }
 }

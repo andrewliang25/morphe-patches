@@ -105,7 +105,7 @@ LINE has its own loader for the picture of a chat, and uses it only for the star
 null)`. It returns a `Bitmap` and can wait up to 3 seconds. The helper is `yi8.s` in
 26.19.0 and `vi8.q` in 26.20.0. The
 fingerprint uses the string `LINEAND-201318` and the shape of the method, and the patch takes the
-static call that returns a `Bitmap`. It fills in `LineNotificationEnhancer.chatPicture`.
+static call that returns a `Bitmap`. It fills in `NotificationGroupPictures.chatPicture`.
 
 The extension calls it in the background for a group or a room, never for a person or an OpenChat.
 Until the picture is there, the header shows the first letter of the group on a color that its name
