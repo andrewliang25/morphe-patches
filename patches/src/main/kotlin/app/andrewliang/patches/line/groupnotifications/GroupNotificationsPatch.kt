@@ -8,7 +8,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -19,8 +18,8 @@ private const val ENHANCER = "Lapp/andrewliang/extension/LineNotificationEnhance
  * Shows the last messages of a chat in its notification. Use the "Show recent messages by chat in
  * notifications" switch to turn it off.
  *
- * The extension posts the notification in place of LINE's call, so that it can post LINE's own
- * notification if the changed one fails. It changes only notifications with LINE's message tag.
+ * The extension runs before LINE's call and returns what LINE's call posts, so a failure still shows
+ * LINE's notification. It changes only notifications with LINE's message tag.
  */
 @Suppress("unused")
 val groupNotificationsPatch = bytecodePatch(
@@ -55,36 +54,20 @@ val groupNotificationsPatch = bytecodePatch(
         )
 
         // The sibling that removes a notification: the tag, the id, the summary id and the group.
-        val cancel = mutableClassDefBy(sender.definingClass).methods.single { method ->
-            method.returnType == "V" &&
-                method.parameterTypes.map { it.toString() } ==
-                listOf("Ljava/lang/String;", "I", "I", "Ljava/lang/String;")
-        }
-        val cancelIndex = cancel.implementation!!.instructions.indexOfFirst { instruction ->
-            instruction.opcode == Opcode.INVOKE_VIRTUAL &&
-                ((instruction as ReferenceInstruction).reference as MethodReference).let {
-                    it.definingClass == "Landroid/app/NotificationManager;" && it.name == "cancel" &&
-                        it.parameterTypes.size == 2
-                }
-        }
-        check(cancelIndex >= 0) { "could not find the cancel call next to the notification sender" }
-        val cancelCall = cancel.implementation!!.instructions.elementAt(cancelIndex) as FiveRegisterInstruction
-        cancel.addInstructions(
-            cancelIndex + 1,
+        val cancelMatch = NotificationCancelFingerprint.instructionMatches[0]
+        val cancelCall = cancelMatch.instruction as FiveRegisterInstruction
+        NotificationCancelFingerprint.method.addInstructions(
+            cancelMatch.index + 1,
             "invoke-static {v${cancelCall.registerD}, v${cancelCall.registerE}}, " +
                 "$ENHANCER->onCancel(Ljava/lang/String;I)V",
         )
 
         // The picture of a group: LINE's own helper, which the extension calls in the background.
-        val helper = ChatPictureFingerprint.method.implementation!!.instructions.mapNotNull { instruction ->
-            if (instruction.opcode != Opcode.INVOKE_STATIC) return@mapNotNull null
-            val reference = (instruction as ReferenceInstruction).reference as MethodReference
-            reference.takeIf {
-                it.returnType == "Landroid/graphics/Bitmap;" &&
-                    it.parameterTypes.map { type -> type.toString() } ==
-                    listOf(it.definingClass, "Ljava/lang/String;", "Ljava/lang/String;")
-            }
-        }.distinct().single()
+        val helper = (ChatPictureFingerprint.instructionMatches[1].instruction as ReferenceInstruction)
+            .reference as MethodReference
+        check(helper.parameterTypes.first().toString() == helper.definingClass) {
+            "the chat picture helper does not take its own class first"
+        }
         val helperClass = helper.definingClass
         check(
             classDefBy(helperClass).methods.any { method ->
