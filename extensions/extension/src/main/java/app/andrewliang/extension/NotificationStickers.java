@@ -191,7 +191,8 @@ final class NotificationStickers {
             return null;
         }
         try {
-            // Android also gives this right when it gets the notification. Sidepeek does both.
+            // Android gives this right when it gets the notification, but not on every version. The
+            // package name is the same on the phones of all large makers.
             context.grantUriPermission("com.android.systemui", uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
         } catch (Exception e) {
             Log.w(TAG, "Could not grant a sticker: " + e.getClass().getSimpleName());

@@ -124,6 +124,8 @@ LINE shows only a text such as "sent a sticker". The extension adds the picture:
 3. It saves the file in `cache/external_share/andrew_stickers`, and keeps the 50 newest. LINE's
    `LineCommonFileProvider` shares `external_share` in the three versions, so the patch changes no
    manifest. Android draws the notification in another process and needs a `content://` address.
+   The extension also gives `com.android.systemui` the right to read the file, because the right
+   that Android gives with the notification is not enough on every version.
 4. It posts the notification again with `FLAG_ONLY_ALERT_ONCE`, so there is no second sound. It does
    not do this if the chat was read or the notification is gone.
 
