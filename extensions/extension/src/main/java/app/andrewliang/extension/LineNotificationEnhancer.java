@@ -364,6 +364,8 @@ public final class LineNotificationEnhancer {
         // LINE's large icon of a group is the sender, and that of an OpenChat is the OpenChat.
         Icon picture = !isGroup ? icons.get(newest.sender) : isOpenChat(chatId) ? stock.getLargeIcon()
                 : groupPicture(context, id, chatId, chatTitle);
+        // A null picture removes LINE's icon, which is the sender. Android then shows the faces of the
+        // senders, not one sender as the picture of the group.
         if (isGroup && !isOpenChat(chatId)) builder.setLargeIcon(picture);
         String shortcutId = publishShortcut(context, chatId, isEmpty(label) ? HIDDEN_TITLE : label, picture,
                 isGroup ? null : people.get(newest.sender), isGroup && !isOpenChat(chatId) ? picture : null);
