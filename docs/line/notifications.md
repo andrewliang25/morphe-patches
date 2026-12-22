@@ -87,7 +87,8 @@ The extension publishes its own shortcut, `andrew_chat_<chat id>`, before it pos
 - **Rank 100.** LINE's actions use ranks up to 4, so they stay first in the menu of the app icon.
 - **The intent** opens `jp.naver.line.android.activity.shortcut.ShortcutLauncherActivity`, as LINE's
   own chat shortcut does. The extra `shortcutType` is `chatmid`, `chatgroup` or `chatsquare`. The
-  names are the same in the three versions.
+  names are the same in the three versions. An OpenChat thread (`t…`) also uses `chatsquare`: the
+  launcher looks a thread id up in LINE's thread table and opens the chat (static check only).
 - **The picture** is the person or the OpenChat. A group has none, because its large icon is the
   sender.
 

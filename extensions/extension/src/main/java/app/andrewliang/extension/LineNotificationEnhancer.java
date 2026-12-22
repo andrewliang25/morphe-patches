@@ -508,7 +508,11 @@ public final class LineNotificationEnhancer {
         return false;
     }
 
-    /** The chat types of {@link #SHORTCUT_ACTIVITY}. LINE uses {@code chatmid} for a room too. */
+    /**
+     * The chat types of {@link #SHORTCUT_ACTIVITY}. LINE uses {@code chatmid} for a room too. An
+     * OpenChat thread uses {@code chatsquare}, because the launcher finds a thread id in LINE's
+     * thread table.
+     */
     private static String shortcutType(String chatId) {
         if (isOpenChat(chatId)) return "chatsquare";
         return chatId.charAt(0) == 'c' ? "chatgroup" : "chatmid";
