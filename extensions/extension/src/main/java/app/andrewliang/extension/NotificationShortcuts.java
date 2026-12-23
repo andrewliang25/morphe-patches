@@ -12,6 +12,7 @@ import android.content.Intent;
 import android.content.LocusId;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
+import android.graphics.Bitmap;
 import android.graphics.drawable.Icon;
 import android.util.Log;
 
@@ -41,16 +42,15 @@ final class NotificationShortcuts {
     private static final String SHORTCUT_ACTIVITY =
             "jp.naver.line.android.activity.shortcut.ShortcutLauncherActivity";
 
-    /** As many as the pictures of groups. */
     private static final int MAX_PUBLISHED = 40;
 
     /**
-     * The shortcuts that this process published, with the picture of a group. The first message of a
-     * chat refreshes its picture. A chat that drops out of the map only publishes its shortcut again.
+     * The shortcuts that this process published, with the picture of a group. A new picture publishes
+     * the shortcut again. A chat that drops out of the map only publishes its shortcut again.
      */
-    private static final Map<String, Icon> PUBLISHED = new LinkedHashMap<String, Icon>(16, 0.75f, true) {
+    private static final Map<String, Bitmap> PUBLISHED = new LinkedHashMap<String, Bitmap>(16, 0.75f, true) {
         @Override
-        protected boolean removeEldestEntry(Map.Entry<String, Icon> eldest) {
+        protected boolean removeEldestEntry(Map.Entry<String, Bitmap> eldest) {
             return size() > MAX_PUBLISHED;
         }
     };
@@ -60,11 +60,12 @@ final class NotificationShortcuts {
      * notification then keeps LINE's shortcut and shows outside the "Conversations" section.
      */
     static String publish(Context context, String chatId, String label, Icon picture,
-            Person person, Icon groupPicture) {
+            Person person, Bitmap groupPicture) {
         String id = SHORTCUT_PREFIX + chatId;
         try {
             ShortcutManager manager = context.getSystemService(ShortcutManager.class);
-            if (PUBLISHED.containsKey(id) && PUBLISHED.get(id) == groupPicture && isPublished(manager, id, label)) {
+            if (PUBLISHED.containsKey(id) && same(PUBLISHED.get(id), groupPicture)
+                    && isPublished(manager, id, label)) {
                 return id;
             }
 
@@ -89,6 +90,11 @@ final class NotificationShortcuts {
             Log.e(TAG, "Could not publish the shortcut of a chat", t);
             return null;
         }
+    }
+
+    /** LINE's loader can give a new bitmap with the same picture. */
+    private static boolean same(Bitmap a, Bitmap b) {
+        return a == b || (a != null && b != null && a.sameAs(b));
     }
 
     /** Android drops old shortcuts when the list is full, and LINE removes all of them on logout. */

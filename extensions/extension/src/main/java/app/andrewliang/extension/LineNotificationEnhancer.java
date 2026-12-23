@@ -6,9 +6,9 @@
  * rewritten from Kotlin to Java for use in LINE's own process, with the Android framework classes
  * only. It edits LINE's notification before LINE posts it, so there is no listener, no second
  * notification and no hidden one. The store on disk, the picture comparison and the support for
- * other apps are left out. The sticker download is in NotificationStickers.java, the shortcuts in
- * NotificationShortcuts.java and the pictures of groups in NotificationGroupPictures.java. The
- * shortcut opens the chat through LINE's own activity.
+ * other apps are left out. The sticker download is in NotificationStickers.java and the shortcuts in
+ * NotificationShortcuts.java. The picture of a group comes from LINE's own loader and its image
+ * cache. The shortcut opens the chat through LINE's own activity.
  */
 package app.andrewliang.extension;
 
@@ -18,6 +18,7 @@ import android.app.NotificationManager;
 import android.app.Person;
 import android.content.Context;
 import android.content.LocusId;
+import android.graphics.Bitmap;
 import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Bundle;
@@ -121,6 +122,17 @@ public final class LineNotificationEnhancer {
     /** The chats whose last LINE notification is kept for a sticker that comes later. */
     private static final int MAX_LATEST = 20;
 
+    /** LINE's notification of the last message of a chat, and the picture of the group posted with it. */
+    private static final class Latest {
+        final Notification stock;
+        final Bitmap groupPicture;
+
+        Latest(Notification stock, Bitmap groupPicture) {
+            this.stock = stock;
+            this.groupPicture = groupPicture;
+        }
+    }
+
     private static final class Item {
         final String id;
         final CharSequence text;
@@ -143,13 +155,13 @@ public final class LineNotificationEnhancer {
     private static final NotificationHistory<Item> HISTORY =
             new NotificationHistory<>(MAX_MESSAGES, MAX_CHATS);
 
-    /** The lock of the history, of {@link NotificationShortcuts} and of {@link NotificationGroupPictures}. */
+    /** The lock of the history and of {@link NotificationShortcuts}. */
     static final Object LOCK = HISTORY;
 
     /** LINE's own notification of the last message of a chat. The lock is {@link #HISTORY}. */
-    private static final Map<Integer, Notification> LATEST = new LinkedHashMap<Integer, Notification>(16, 0.75f, true) {
+    private static final Map<Integer, Latest> LATEST = new LinkedHashMap<Integer, Latest>(16, 0.75f, true) {
         @Override
-        protected boolean removeEldestEntry(Map.Entry<Integer, Notification> eldest) {
+        protected boolean removeEldestEntry(Map.Entry<Integer, Latest> eldest) {
             return size() > MAX_LATEST;
         }
     };
@@ -164,6 +176,10 @@ public final class LineNotificationEnhancer {
      */
     public static Notification notify(String tag, int id, Notification notification) {
         if (!MESSAGE_TAG.equals(tag)) return notification;
+        Application app = LineSettings.application();
+        if (app == null) return notification;
+        // Outside the lock: LINE's loader can wait for the network.
+        Bitmap groupPicture = groupPicture(app, notification);
         // LINE posts from more than one thread. The lock keeps the newest message last. The Android
         // calls in it stay there: the check of the active notification, the shortcut that must
         // exist before the post, and the post itself.
@@ -171,14 +187,12 @@ public final class LineNotificationEnhancer {
             REFRESHED.remove(id);
             LATEST.remove(id);
             try {
-                Application app = LineSettings.application();
-                if (app == null) return notification;
                 NotificationManager manager =
                         (NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
-                Notification grouped = group(app, manager, id, notification);
+                Notification grouped = group(app, manager, id, notification, groupPicture);
                 if (grouped != null) {
                     manager.notify(tag, id, grouped);
-                    LATEST.put(id, notification);
+                    LATEST.put(id, new Latest(notification, groupPicture));
                     return null;
                 }
             } catch (Throwable t) {
@@ -207,7 +221,8 @@ public final class LineNotificationEnhancer {
     }
 
     /** The conversation for {@code stock}, or null to post {@code stock} as it is. */
-    private static Notification group(Context context, NotificationManager manager, int id, Notification stock) {
+    private static Notification group(Context context, NotificationManager manager, int id, Notification stock,
+            Bitmap groupPicture) {
         long now = System.currentTimeMillis();
         Bundle extras = stock.extras;
         String chatId = extras.getString(CHAT_ID);
@@ -237,7 +252,7 @@ public final class LineNotificationEnhancer {
                 person == null ? null : person.getIcon(), sticker(context, id, messageId, extras)), now);
 
         List<Item> items = HISTORY.messages(id);
-        Notification grouped = build(context, id, stock, chatId, items);
+        Notification grouped = build(context, stock, chatId, items, groupPicture);
         Log.d(TAG, "Grouped id=" + id + " messages=" + items.size()
                 + " conversation=" + (grouped.getShortcutId() != null && grouped.getShortcutId().startsWith(NotificationShortcuts.SHORTCUT_PREFIX)));
         return grouped;
@@ -277,17 +292,18 @@ public final class LineNotificationEnhancer {
      * Posts the notification of a chat again, if it is still on the screen and {@code change} says
      * yes. {@code change} runs with the lock.
      */
-    static void refresh(Context context, int id, String what, java.util.function.BooleanSupplier change) {
+    private static void refresh(Context context, int id, String what, java.util.function.BooleanSupplier change) {
         NotificationManager manager = context.getSystemService(NotificationManager.class);
         for (int i = 0; i < REFRESH_TRIES; i++) {
             if (i > 0) SystemClock.sleep(REFRESH_WAIT_MS);
             synchronized (HISTORY) {
-                Notification stock = LATEST.get(id);
-                if (stock == null || !LineSettings.groupNotifications()) return;
+                Latest latest = LATEST.get(id);
+                if (latest == null || !LineSettings.groupNotifications()) return;
                 // Not on the screen: the user removed it, or Android has not listed it yet.
                 if (active(manager, id) == null) continue;
                 if (!change.getAsBoolean()) return;
-                Notification grouped = build(context, id, stock, stock.extras.getString(CHAT_ID), HISTORY.messages(id));
+                Notification grouped = build(context, latest.stock, latest.stock.extras.getString(CHAT_ID),
+                        HISTORY.messages(id), latest.groupPicture);
                 // No second sound. "setSilent" also takes back a heads-up that is on the screen.
                 grouped.flags |= Notification.FLAG_ONLY_ALERT_ONCE;
                 manager.notify(MESSAGE_TAG, id, grouped);
@@ -298,7 +314,8 @@ public final class LineNotificationEnhancer {
         }
     }
 
-    private static Notification build(Context context, int id, Notification stock, String chatId, List<Item> items) {
+    private static Notification build(Context context, Notification stock, String chatId, List<Item> items,
+            Bitmap groupPicture) {
         Bundle extras = stock.extras;
         ChatType type = ChatType.of(chatId);
         boolean isGroup = type.isGroup();
@@ -344,12 +361,12 @@ public final class LineNotificationEnhancer {
         String label = isGroup ? chatTitle : newest.sender;
         // LINE's large icon of a group is the sender, and that of an OpenChat is the OpenChat.
         Icon picture = !isGroup ? icons.get(newest.sender) : !type.hasGroupPicture() ? stock.getLargeIcon()
-                : NotificationGroupPictures.get(context, id, chatId, chatTitle);
-        // A null picture removes LINE's icon, which is the sender. Android then shows the faces of the
-        // senders, not one sender as the picture of the group.
+                : groupPicture == null ? null : Icon.createWithBitmap(groupPicture);
+        // A null picture (LINE's loader failed) removes LINE's icon, which is the sender. Android then
+        // shows the faces of the senders, not one sender as the picture of the group.
         if (type.hasGroupPicture()) builder.setLargeIcon(picture);
         String shortcutId = NotificationShortcuts.publish(context, chatId, isEmpty(label) ? HIDDEN_TITLE : label, picture,
-                isGroup ? null : people.get(newest.sender), type.hasGroupPicture() ? picture : null);
+                isGroup ? null : people.get(newest.sender), type.hasGroupPicture() ? groupPicture : null);
         if (shortcutId != null) {
             builder.setShortcutId(shortcutId);
             builder.setLocusId(new LocusId(shortcutId));
@@ -365,6 +382,35 @@ public final class LineNotificationEnhancer {
                 new Notification.MessagingStyle.Message(item.text, item.time, person);
         message.getExtras().putString(ITEM_MESSAGE_ID, item.id);
         return message;
+    }
+
+    /**
+     * The picture of a group or a room from LINE's own loader, which uses LINE's image cache. LINE
+     * gives its default picture to a group without one, and the pictures of the members to a room.
+     * Null for another chat, or if the loader fails.
+     */
+    private static Bitmap groupPicture(Context context, Notification stock) {
+        String chatId = stock.extras.getString(CHAT_ID);
+        if (!LineSettings.groupNotifications() || isEmpty(chatId) || !ChatType.of(chatId).hasGroupPicture()) {
+            return null;
+        }
+        try {
+            return chatPicture(context, chatId, null, null);
+        } catch (Throwable t) {
+            Log.e(TAG, "Could not load the picture of a group", t);
+            return null;
+        }
+    }
+
+    /**
+     * The picture of a chat from LINE's own loader, which can wait up to 3 seconds. The patch fills
+     * in this method. Without the patch, it gives null. Not on the main thread.
+     *
+     * <p>{@code helper} and {@code none} are null. They give the patch two registers of its own, because
+     * the compiler can leave this method with only the registers of its parameters.
+     */
+    static Bitmap chatPicture(Context context, String chatId, Object helper, String none) {
+        return null;
     }
 
     /**

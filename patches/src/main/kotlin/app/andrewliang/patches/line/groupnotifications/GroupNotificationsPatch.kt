@@ -13,7 +13,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val ENHANCER = "Lapp/andrewliang/extension/LineNotificationEnhancer;"
-private const val GROUP_PICTURES = "Lapp/andrewliang/extension/NotificationGroupPictures;"
 
 /**
  * Shows the last messages of a chat in its notification. Use the "Show recent messages by chat in
@@ -77,7 +76,7 @@ val groupNotificationsPatch = bytecodePatch(
         ) { "the chat picture helper has no constructor for a Context" }
         // p0 to p3 are the Context, the chat id, and two nulls (a register for the helper, and its
         // last argument). The stub can have no other register.
-        val stub = mutableClassDefBy(GROUP_PICTURES).methods.single { it.name == "chatPicture" }
+        val stub = mutableClassDefBy(ENHANCER).methods.single { it.name == "chatPicture" }
         check(stub.parameterTypes.size == 4) { "chatPicture must keep its four parameters" }
         stub.addInstructions(
             0,

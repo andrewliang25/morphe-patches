@@ -89,8 +89,8 @@ The extension publishes its own shortcut, `andrew_chat_<chat id>`, before it pos
   own chat shortcut does. The extra `shortcutType` is `chatmid`, `chatgroup` or `chatsquare`. The
   names are the same in the three versions. An OpenChat thread (`t…`) also uses `chatsquare`: the
   launcher looks a thread id up in LINE's thread table and opens the chat (static check only).
-- **The picture** is the person or the OpenChat. A group has none, because its large icon is the
-  sender.
+- **The picture** is the person, the OpenChat, or the picture of the group (see below). A new
+  picture of a group publishes the shortcut again.
 
 If the shortcut fails, the notification is still grouped, outside the section.
 
@@ -105,12 +105,17 @@ LINE has its own loader for the picture of a chat, and uses it only for the star
 null)`. It returns a `Bitmap` and can wait up to 3 seconds. The helper is `yi8.s` in
 26.19.0 and `vi8.q` in 26.20.0. The
 fingerprint uses the string `LINEAND-201318` and the shape of the method, and the patch takes the
-static call that returns a `Bitmap`. It fills in `NotificationGroupPictures.chatPicture`.
+static call that returns a `Bitmap`. It fills in `LineNotificationEnhancer.chatPicture`.
 
-The extension calls it in the background for a group or a room, never for a person or an OpenChat.
-Until the picture is there, the header shows the first letter of the group on a color that its name
-picks. The notification then changes without a sound. The picture stays in memory
-for an hour. If LINE gave no picture, the next try is after 10 minutes. The shortcut gets the same picture.
+The loader goes through LINE's own image cache (Glide, in memory and on disk). The key holds the
+picture path from LINE's database, so a new picture of the group shows at the next message. A group
+without a picture gets LINE's default picture, and a room gets the pictures of its members.
+
+The extension calls the loader for each message of a group or a room, never for a person or an
+OpenChat. It calls it before it takes its lock, on LINE's thread, as LINE itself loads the picture of
+the sender. The extension keeps no picture of its own, except the one posted with the last message
+of a chat, for a sticker that comes later. If the loader fails, the header shows no picture, and
+Android shows the faces of the senders.
 
 ### Stickers (`NotificationStickers`)
 
@@ -157,7 +162,8 @@ The switch "Show stickers in notifications" turns off the download and the pictu
 - When another device reads only some of the messages, LINE keeps the notification, and the patch
   keeps all its messages.
 - An OpenChat notification has no picture of the sender, so Android draws the first letter.
-- After LINE starts, the first notification of a group shows the first letter for a moment.
+- When the picture of a group is not in LINE's cache, its download delays the notification, as
+  LINE's own picture of the sender does.
 - On Android 11, a group notification has no name of the group.
 - An animated sticker shows as a still picture. A sticker with custom text shows without that text.
 - A photo has no picture in the notification, because LINE gives no address for it.
