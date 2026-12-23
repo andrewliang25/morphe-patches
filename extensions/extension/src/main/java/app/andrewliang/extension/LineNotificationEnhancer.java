@@ -47,8 +47,8 @@ import java.util.Set;
  * this class posts it again without a sound when the picture is there.
  *
  * <p>LINE gives the picture of the sender in a group notification. The header of a group shows the
- * picture of the group: LINE's own loader for its group call notifications gets it in the background,
- * and the first letter of the group stands in until then. The messages keep their senders' pictures.
+ * picture of the group: LINE's own loader for its group call notifications gets it before the post.
+ * If the loader fails, the header has no picture. The messages keep their senders' pictures.
  *
  * <p>Android shows a notification in its "Conversations" section, above the others, only if it names
  * a long-lived shortcut. The shortcuts of LINE are not long-lived, so this class publishes its own.

@@ -62,7 +62,7 @@ val groupNotificationsPatch = bytecodePatch(
                 "$ENHANCER->onCancel(Ljava/lang/String;I)V",
         )
 
-        // The picture of a group: LINE's own helper, which the extension calls in the background.
+        // The picture of a group: LINE's own helper, which the extension calls before the post.
         val helper = (ChatPictureFingerprint.instructionMatches[1].instruction as ReferenceInstruction)
             .reference as MethodReference
         check(helper.parameterTypes.first().toString() == helper.definingClass) {
