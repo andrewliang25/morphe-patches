@@ -150,6 +150,7 @@ Jika LINE mengatakan rilis resmi tidak tepercaya, matikan **Periksa sertifikat M
 
 - [@f870103](https://github.com/f870103) — meminjamkan akun LINE untuk pengujian, dan menemukan URL pengalihan aplikasi LINE Pay.
 - [@uta-a](https://github.com/uta-a) — perbaikan login Google, pemeriksaan sertifikat MicroG-RE resmi, beberapa entri Agent i di "Hide Agent i buttons", dan "Show who read messages" mengambil ide dari [linimal](https://github.com/uta-a/linimal).
+- [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages in notifications" diadaptasi dari [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0).
 
 ## ⭐ Riwayat bintang
 

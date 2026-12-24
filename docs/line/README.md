@@ -21,6 +21,7 @@ versions in [build-and-versions.md](build-and-versions.md) (see
 | [pay.md](pay.md) | How an external pay URL enters LINE, and the redirect patch. |
 | [resigning.md](resigning.md) | What breaks when LINE is signed with another certificate, and which patches fix or work around it. |
 | [settings-fonts-themes.md](settings-fonts-themes.md) | The patch Settings row, custom fonts and themes on a sub device. |
+| [notifications.md](notifications.md) | How LINE posts and removes a message notification, and the patch that groups the messages of a chat. |
 | [calls.md](calls.md) | Call recording and call ringtones. |
 | [limits-and-dead-ends.md](limits-and-dead-ends.md) | Which limits LINE decides on the phone, the photo pipeline, and the areas that are not patchable. |
 | [premium.md](premium.md) | LYP Premium gating and the Disable LINE Premium patch. |
