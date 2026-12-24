@@ -18,7 +18,26 @@ These are [Morphe](https://github.com/MorpheApp) patches for [LINE](https://line
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;42 patches total
+> **[v5.1.0-dev.2](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
+<details open>
+<summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<br>
+
+**🎯 Supported versions:**
+
+| 5.5.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Bypass signature check](#bypass-signature-check) | Stops the app from closing at start-up on a re-signed (standalone) install. Turn this off for a Root Mount (module) install, which keeps the original signature. |  |
+| [Bypass unofficial check](#bypass-unofficial-check) | Stops the app from showing the "unofficial version" warning when its code is patched. The check runs on both a re-signed install and a Root Mount (module) install. |  |
+| [Disable telemetry](#disable-telemetry) | Stops usage events, crash reports, the device info upload and the search text report. Downloads, purchases and AI features keep working. |  |
+| [Remove ads](#remove-ads) | Removes the banner and full-screen ads. The ad SDKs do not start. |  |
+| [Unlock premium](#unlock-premium) | Unlocks the premium features. The in-app purchase flow is not needed. |  |
+
+</details>
+
 <details open>
 <summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 patches</summary>
 <br>

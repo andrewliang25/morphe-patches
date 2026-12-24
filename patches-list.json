@@ -1,7 +1,170 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "5.1.0-dev.1",
+  "version": "5.1.0-dev.2",
   "patches": [
+    {
+      "name": "Bypass signature check",
+      "description": "Stops the app from closing at start-up on a re-signed (standalone) install. Turn this off for a Root Mount (module) install, which keeps the original signature.",
+      "default": true,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.cerdillac.proccd",
+          "name": "ProCCD",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#748088",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.5.0",
+              "versionCodes": {
+                "ARM64_V8A": 140,
+                "ARMEABI_V7A": 140,
+                "X86_64": 140,
+                "X86": 140
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass unofficial check",
+      "description": "Stops the app from showing the \"unofficial version\" warning when its code is patched. The check runs on both a re-signed install and a Root Mount (module) install.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.cerdillac.proccd",
+          "name": "ProCCD",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#748088",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.5.0",
+              "versionCodes": {
+                "ARM64_V8A": 140,
+                "ARMEABI_V7A": 140,
+                "X86_64": 140,
+                "X86": 140
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable telemetry",
+      "description": "Stops usage events, crash reports, the device info upload and the search text report. Downloads, purchases and AI features keep working.",
+      "default": true,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.cerdillac.proccd",
+          "name": "ProCCD",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#748088",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.5.0",
+              "versionCodes": {
+                "ARM64_V8A": 140,
+                "ARMEABI_V7A": 140,
+                "X86_64": 140,
+                "X86": 140
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove ads",
+      "description": "Removes the banner and full-screen ads. The ad SDKs do not start.",
+      "default": true,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.cerdillac.proccd",
+          "name": "ProCCD",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#748088",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.5.0",
+              "versionCodes": {
+                "ARM64_V8A": 140,
+                "ARMEABI_V7A": 140,
+                "X86_64": 140,
+                "X86": 140
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium",
+      "description": "Unlocks the premium features. The in-app purchase flow is not needed.",
+      "default": true,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.cerdillac.proccd",
+          "name": "ProCCD",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#748088",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "5.5.0",
+              "versionCodes": {
+                "ARM64_V8A": 140,
+                "ARMEABI_V7A": 140,
+                "X86_64": 140,
+                "X86": 140
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "[Ad] Hide ad views",
       "description": "Hides LINE display ads: the LINE Ads banners, the Smart Channel banner in the chat list and Google AdManager ads.",

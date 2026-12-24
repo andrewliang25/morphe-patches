@@ -21,7 +21,26 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 パッチの説明は自動で生成され、翻訳されます。パッチの名前は英語のままです。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;合計 42 件のパッチ
+> **[v5.1.0-dev.2](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;合計 47 件のパッチ
+<details open>
+<summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 件のパッチ</summary>
+<br>
+
+**🎯 対応バージョン:**
+
+| 5.5.0 |
+| :---: |
+
+| 💊&nbsp;パッチ | 📜&nbsp;説明 | ⚙️&nbsp;オプション |
+|----------|----------------|-----------|
+| [Bypass signature check](#bypass-signature-check) | 再署名した(スタンドアロン)インストールで、起動時にアプリが終了しないようにします。元の署名を保つ Root Mount(モジュール)インストールではオフにしてください。 |  |
+| [Bypass unofficial check](#bypass-unofficial-check) | アプリのコードが改変されたときに表示される「非公式バージョン」の警告を止めます。このチェックは、再署名したインストールと Root Mount（モジュール）インストールの両方で実行されます。 |  |
+| [Disable telemetry](#disable-telemetry) | 利用イベント、クラッシュレポート、端末情報、検索テキストの送信を停止します。ダウンロード、購入、AI 機能はそのまま使えます。 |  |
+| [Remove ads](#remove-ads) | バナー広告と全画面広告を削除します。広告 SDK は起動しません。 |  |
+| [Unlock premium](#unlock-premium) | プレミアム機能のロックを解除します。アプリ内課金は不要です。 |  |
+
+</details>
+
 <details open>
 <summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 件のパッチ</summary>
 <br>

@@ -21,7 +21,26 @@ Morphe Manager 套用，產生修改過的 APK。
 修補程式的說明由程式自動產生並翻譯。修補程式的名稱維持英文。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 42 個修補
+> **[v5.1.0-dev.2](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 47 個修補
+<details open>
+<summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 個修補</summary>
+<br>
+
+**🎯 支援版本:**
+
+| 5.5.0 |
+| :---: |
+
+| 💊&nbsp;修補 | 📜&nbsp;說明 | ⚙️&nbsp;選項 |
+|----------|----------------|-----------|
+| [Bypass signature check](#bypass-signature-check) | 防止 App 在重新簽署（獨立安裝）的版本啟動時自動關閉。使用 Root Mount（模組）安裝時請關閉此項，因為它保留原始簽章。 |  |
+| [Bypass unofficial check](#bypass-unofficial-check) | 阻止 App 在程式碼被修改時顯示「非官方版本」警告。此檢查在重新簽署（獨立）安裝與 Root Mount（模組）安裝上皆會執行。 |  |
+| [Disable telemetry](#disable-telemetry) | 停止傳送使用事件、當機報告、裝置資訊與搜尋文字。下載、購買與 AI 功能照常運作。 |  |
+| [Remove ads](#remove-ads) | 移除橫幅廣告與全螢幕廣告。廣告 SDK 不會啟動。 |  |
+| [Unlock premium](#unlock-premium) | 解鎖進階功能，不需要應用程式內購買。 |  |
+
+</details>
+
 <details open>
 <summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 個修補</summary>
 <br>

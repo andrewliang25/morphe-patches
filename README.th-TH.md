@@ -21,7 +21,26 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 คำอธิบายแพตช์สร้างและแปลโดยอัตโนมัติ ชื่อแพตช์ยังเป็นภาษาอังกฤษ
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 42 แพตช์
+> **[v5.1.0-dev.2](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 47 แพตช์
+<details open>
+<summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 แพตช์</summary>
+<br>
+
+**🎯 เวอร์ชันที่รองรับ:**
+
+| 5.5.0 |
+| :---: |
+
+| 💊&nbsp;แพตช์ | 📜&nbsp;คำอธิบาย | ⚙️&nbsp;ตัวเลือก |
+|----------|----------------|-----------|
+| [Bypass signature check](#bypass-signature-check) | ป้องกันไม่ให้แอปปิดตัวเองตอนเริ่มทำงานเมื่อติดตั้งแบบเซ็นใหม่ (standalone) ให้ปิดตัวเลือกนี้เมื่อติดตั้งแบบ Root Mount (โมดูล) ซึ่งใช้ลายเซ็นเดิม |  |
+| [Bypass unofficial check](#bypass-unofficial-check) | หยุดไม่ให้แอปแสดงคำเตือน "เวอร์ชันที่ไม่เป็นทางการ" เมื่อโค้ดถูกแก้ไข การตรวจสอบนี้ทำงานทั้งบนการติดตั้งแบบเซ็นใหม่และการติดตั้งแบบ Root Mount (โมดูล) |  |
+| [Disable telemetry](#disable-telemetry) | หยุดส่งข้อมูลการใช้งาน รายงานข้อขัดข้อง ข้อมูลอุปกรณ์ และข้อความค้นหา การดาวน์โหลด การซื้อ และฟีเจอร์ AI ยังใช้งานได้ตามปกติ |  |
+| [Remove ads](#remove-ads) | ลบโฆษณาแบนเนอร์และโฆษณาเต็มหน้าจอ SDK โฆษณาจะไม่เริ่มทำงาน |  |
+| [Unlock premium](#unlock-premium) | ปลดล็อกฟีเจอร์พรีเมียม ไม่ต้องซื้อในแอป |  |
+
+</details>
+
 <details open>
 <summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 แพตช์</summary>
 <br>

@@ -21,7 +21,26 @@ Morphe Manager untuk membuat APK yang dimodifikasi.
 Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam bahasa Inggris.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 42 patch
+> **[v5.1.0-dev.2](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 47 patch
+<details open>
+<summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 patch</summary>
+<br>
+
+**🎯 Versi yang didukung:**
+
+| 5.5.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Deskripsi | ⚙️&nbsp;Opsi |
+|----------|----------------|-----------|
+| [Bypass signature check](#bypass-signature-check) | Mencegah aplikasi menutup sendiri saat dimulai pada instalasi yang ditandatangani ulang (standalone). Matikan ini untuk instalasi Root Mount (modul), yang memakai tanda tangan asli. |  |
+| [Bypass unofficial check](#bypass-unofficial-check) | Mencegah aplikasi menampilkan peringatan "versi tidak resmi" saat kodenya diubah. Pemeriksaan ini berjalan di instalasi yang ditandatangani ulang maupun instalasi Root Mount (modul). |  |
+| [Disable telemetry](#disable-telemetry) | Menghentikan pengiriman data penggunaan, laporan kerusakan, info perangkat, dan teks pencarian. Unduhan, pembelian, dan fitur AI tetap berfungsi. |  |
+| [Remove ads](#remove-ads) | Menghapus iklan banner dan iklan layar penuh. SDK iklan tidak dijalankan. |  |
+| [Unlock premium](#unlock-premium) | Membuka fitur premium. Pembelian dalam aplikasi tidak diperlukan. |  |
+
+</details>
+
 <details open>
 <summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 patch</summary>
 <br>
