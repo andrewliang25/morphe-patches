@@ -21,9 +21,9 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 パッチの説明は自動で生成され、翻訳されます。パッチの名前は英語のままです。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.0.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;合計 41 件のパッチ
+> **[v5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;合計 42 件のパッチ
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 件のパッチ</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 件のパッチ</summary>
 <br>
 
 **🎯 対応バージョン:**
@@ -49,6 +49,7 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 | [[Chat] Hide tips under messages](#chat-hide-tips-under-messages) | 受信した動画など、一部のメッセージの下に出る「CHECK」のヒントを非表示にします。 |  |
 | [[Chat] Keep chats unread](#chat-keep-chats-unread) | トークを開いても、LINE は既読にせず、既読通知も送りません。「既読にする」は引き続き使えます。 |  |
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | 1:1 とグループのトークで、相手が送信取消したメッセージを残し、時刻の横に赤い「送信取消」ラベルを表示します。オープンチャットは対象外です。 |  |
+| [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | トークの通知に最近の8件のメッセージを表示し、グループではグループの画像の下に各メッセージの送信者も表示します。LINE は最新の1件しか表示しません。スタンプは画像で表示します。通知のボタンはそのまま残ります。通話やその他の通知は変わりません。 |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | グループのメッセージの長押しメニューに「既読」を追加します。メッセージを読んだメンバーを一覧で表示します。 |  |
 | [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | 再署名したビルドで、MicroG-RE を通して「Google で続行」を使えるようにします。Root Mount では不要です。 |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | 再署名したビルドで、生体認証ログインを再び連携できるようにします。Root Mount でのインストールにはこのパッチは不要です。 |  |

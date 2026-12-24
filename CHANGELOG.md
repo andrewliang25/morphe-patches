@@ -1,3 +1,9 @@
+## [5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v5.0.0...v5.1.0-dev.1) (2026-12-24)
+
+### ✨ New Features
+
+* **LINE - Show recent messages in notifications:** show the last messages of a chat in its notification ([#305](https://github.com/andrewliang25/morphe-patches/issues/305)) ([e3186cc](https://github.com/andrewliang25/morphe-patches/commit/e3186cc575139caa509c45793785c9744ac9f146))
+
 ## [5.0.0](https://github.com/andrewliang25/morphe-patches/compare/v4.5.0...v5.0.0) (2026-12-18)
 
 ### ⚠ BREAKING CHANGES

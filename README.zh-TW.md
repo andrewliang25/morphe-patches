@@ -21,9 +21,9 @@ Morphe Manager 套用，產生修改過的 APK。
 修補程式的說明由程式自動產生並翻譯。修補程式的名稱維持英文。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.0.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;共 41 個修補
+> **[v5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 42 個修補
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 個修補</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 個修補</summary>
 <br>
 
 **🎯 支援版本:**
@@ -49,6 +49,7 @@ Morphe Manager 套用，產生修改過的 APK。
 | [[Chat] Hide tips under messages](#chat-hide-tips-under-messages) | 隱藏部分訊息（例如收到的影片）下方的「CHECK」提示。 |  |
 | [[Chat] Keep chats unread](#chat-keep-chats-unread) | 開啟聊天室時，LINE 不會將其標示為已讀，也不會傳送已讀回條。「標示為已讀」仍可使用。 |  |
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | 保留他人在 1對1 與群組聊天中收回的訊息，並在時間旁顯示紅色「已收回」標籤。不含 OpenChat。 |  |
+| [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | 聊天室的通知會顯示最近 8 則訊息，群組中也會在群組頭貼下方顯示每則訊息的傳送者。LINE 原本只顯示最新一則。貼圖會顯示為圖片。通知上的按鈕會保留。通話與其他通知不變。 |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | 在群組訊息的長按選單中新增「已讀者」，列出已讀該訊息的成員。 |  |
 | [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | 在重新簽署的版本上，透過 MicroG-RE 讓「使用 Google 繼續」可用。Root Mount 不需要此修補。 |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | 在重新簽署的版本上，可再次綁定生物辨識登入。Root Mount 安裝不需要此修補。 |  |

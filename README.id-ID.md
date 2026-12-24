@@ -21,9 +21,9 @@ Morphe Manager untuk membuat APK yang dimodifikasi.
 Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam bahasa Inggris.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.0.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;Total 41 patch
+> **[v5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 42 patch
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 patch</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 patch</summary>
 <br>
 
 **🎯 Versi yang didukung:**
@@ -49,6 +49,7 @@ Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam
 | [[Chat] Hide tips under messages](#chat-hide-tips-under-messages) | Menyembunyikan tips "CHECK" di bawah beberapa pesan, seperti video yang diterima. |  |
 | [[Chat] Keep chats unread](#chat-keep-chats-unread) | Saat Anda membuka obrolan, LINE tidak menandainya sudah dibaca dan tidak mengirim tanda baca. "Tandai sudah dibaca" tetap berfungsi. |  |
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | Menyimpan pesan yang dibatalkan orang lain di obrolan 1:1 dan grup, dengan label merah "Dibatalkan" di samping waktu. OpenChat tidak tercakup. |  |
+| [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | Pemberitahuan obrolan menampilkan 8 pesan terakhir, dan di grup juga pengirim setiap pesan, di bawah gambar grup. LINE hanya menampilkan pesan terbaru. Stiker ditampilkan sebagai gambar. Tombol pada pemberitahuan tetap ada. Panggilan dan pemberitahuan lain tidak berubah. |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | Menambahkan "Dibaca oleh" ke menu tekan lama pada pesan di grup. Menu itu mencantumkan anggota yang membaca pesan. |  |
 | [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | Membuat "Lanjutkan dengan Google" berfungsi di build yang ditandatangani ulang, melalui MicroG-RE. Root Mount tidak memerlukannya. |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | Login biometrik dapat ditautkan lagi di build yang ditandatangani ulang. Instalasi Root Mount tidak memerlukan patch ini. |  |

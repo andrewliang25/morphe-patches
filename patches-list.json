@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "5.0.0",
+  "version": "5.1.0-dev.1",
   "patches": [
     {
       "name": "[Ad] Hide ad views",
@@ -866,6 +866,63 @@
     {
       "name": "[Chat] Keep unsent messages",
       "description": "Keeps messages that others unsend in 1:1 and group chats, with a red \"Unsent\" label next to the time. OpenChat is not covered.",
+      "default": true,
+      "dependencies": [
+        "BytecodePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "jp.naver.line.android",
+          "name": "LINE",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#06C755",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "26.19.0",
+              "versionCodes": {
+                "ARM64_V8A": 261900178,
+                "ARMEABI_V7A": 261900178,
+                "X86_64": 261900178,
+                "X86": 261900178
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.19.2",
+              "versionCodes": {
+                "ARM64_V8A": 261920183,
+                "ARMEABI_V7A": 261920183,
+                "X86_64": 261920183,
+                "X86": 261920183
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            },
+            {
+              "version": "26.20.0",
+              "versionCodes": {
+                "ARM64_V8A": 262000117,
+                "ARMEABI_V7A": 262000117,
+                "X86_64": 262000117,
+                "X86": 262000117
+              },
+              "isExperimental": false,
+              "minSdk": 30,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "[Chat] Show recent messages in notifications",
+      "description": "The notification of a chat shows its last 8 messages, and in a group the sender of each one, under the picture of the group. LINE shows only the newest message. A sticker shows as a picture. The buttons of the notification stay. Calls and other notifications do not change.",
       "default": true,
       "dependencies": [
         "BytecodePatch"

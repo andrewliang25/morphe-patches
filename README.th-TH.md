@@ -21,9 +21,9 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 คำอธิบายแพตช์สร้างและแปลโดยอัตโนมัติ ชื่อแพตช์ยังเป็นภาษาอังกฤษ
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.0.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 41 แพตช์
+> **[v5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 42 แพตช์
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 แพตช์</summary>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 แพตช์</summary>
 <br>
 
 **🎯 เวอร์ชันที่รองรับ:**
@@ -49,6 +49,7 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 | [[Chat] Hide tips under messages](#chat-hide-tips-under-messages) | ซ่อนทิปส์ "CHECK" ใต้ข้อความบางรายการ เช่น วิดีโอที่ได้รับ |  |
 | [[Chat] Keep chats unread](#chat-keep-chats-unread) | เมื่อคุณเปิดแชท LINE จะไม่ทำเครื่องหมายว่าอ่านแล้วและไม่ส่งการแจ้งว่าอ่านแล้ว "ทำเครื่องหมายว่าอ่านแล้ว" ยังใช้ได้ |  |
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | เก็บข้อความที่คนอื่นยกเลิกการส่งในแชท 1:1 และแชทกลุ่ม พร้อมป้ายสีแดง "ยกเลิกการส่ง" ข้างเวลา ไม่รวม OpenChat |  |
+| [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | การแจ้งเตือนของแชทจะแสดงข้อความล่าสุด 8 ข้อความ และในกลุ่มจะแสดงผู้ส่งของแต่ละข้อความใต้รูปของกลุ่ม ปกติ LINE แสดงเฉพาะข้อความใหม่ที่สุด สติกเกอร์จะแสดงเป็นรูปภาพ ปุ่มในการแจ้งเตือนยังคงอยู่ การโทรและการแจ้งเตือนอื่นไม่เปลี่ยนแปลง |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | เพิ่ม "อ่านโดย" ในเมนูกดค้างของข้อความในกลุ่ม แสดงรายชื่อสมาชิกที่อ่านข้อความนั้น |  |
 | [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | ทำให้ "ดำเนินการต่อด้วย Google" ใช้ได้บนบิลด์ที่เซ็นชื่อใหม่ ผ่าน MicroG-RE ไม่จำเป็นสำหรับ Root Mount |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | เชื่อมการเข้าสู่ระบบด้วยไบโอเมตริกซ์ได้อีกครั้งบนบิลด์ที่เซ็นชื่อใหม่ การติดตั้งแบบ Root Mount ไม่ต้องใช้แพตช์นี้ |  |
