@@ -7,6 +7,7 @@ ProCCD patches change. Each file covers one area:
 |---|---|
 | [ads.md](ads.md) | AdMob banner and interstitial, the AppLovin mediation adapter |
 | [telemetry.md](telemetry.md) | Firebase Analytics, Crashlytics, Sessions, Lightcone and Tencent reporting |
+| [integrity.md](integrity.md) | The three start-up integrity gates: Java and two native checks |
 
 ## Version
 
@@ -137,6 +138,7 @@ not confirmed it.
 | Disable telemetry | on | Device info upload, search report, PAG beacon, and the internal Firebase cut | [telemetry.md](telemetry.md) |
 | Unlock premium | on | `t0()Z` returns true. The AI request and the AI gateway send the real VIP state. The internal Firebase cut | this file |
 | (internal) Firebase cut | with its parent | `qy.a.c` returns at once. Manifest collection switches | [telemetry.md](telemetry.md) |
+| Bypass unofficial check | on | Overwrites `checkDex` in `libVAV.so` with a pass stub, per ABI. Independent of the signature bypass; the module must also install the patched library | [integrity.md](integrity.md) |
 
 "Bypass signature check" is a separate patch, so a Root Mount install can turn it off. The other
 patches do not depend on it.

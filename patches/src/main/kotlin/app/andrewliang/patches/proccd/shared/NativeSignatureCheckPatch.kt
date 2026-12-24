@@ -12,11 +12,13 @@ import java.io.File
 private const val SYMBOL = "_Z8checkSigP7_JNIEnv"
 private const val LIB_NAME = "libArmArchNewEncrypt.so"
 
+// ELF machine types. Each native stub is picked by machine, so one ABI never gets another's bytes.
+internal const val EM_ARM = 40
+internal const val EM_AARCH64 = 183
+
 // Expected function prologue per machine, and the return-1 stub that replaces it. The stub is the
 // same length, so the file size never changes. The prologue is checked first: a version bump that
 // moves or rewrites the function fails loudly instead of corrupting the library.
-private const val EM_ARM = 40
-private const val EM_AARCH64 = 183
 
 // AArch64: `mov w0, #1` + `ret`.
 private val AARCH64_STUB = byteArrayOf(0x20, 0x00, 0x80.toByte(), 0x52, 0xc0.toByte(), 0x03, 0x5f, 0xd6.toByte())
@@ -39,13 +41,27 @@ internal val nativeSignatureCheckPatch = resourcePatch {
         if (abiDirs.isEmpty()) {
             throw PatchException("No ABI ships $LIB_NAME")
         }
-        abiDirs.forEach { patchLibrary(File(it, LIB_NAME)) }
+        abiDirs.forEach {
+            patchNativeSymbol(
+                File(it, LIB_NAME),
+                SYMBOL,
+                prologues = mapOf(EM_AARCH64 to AARCH64_PROLOGUE, EM_ARM to ARM_PROLOGUE),
+                stubs = mapOf(EM_AARCH64 to AARCH64_STUB, EM_ARM to ARM_STUB),
+            )
+        }
     }
 }
 
-// Overwrite the checkSig prologue in one ELF. Reads .dynsym/.dynstr for the symbol and PT_LOAD to
-// map its virtual address to a file offset; handles 32-bit ARM and 64-bit AArch64, little-endian.
-private fun patchLibrary(lib: File) {
+// Overwrite one exported function's prologue in one ELF with a same-length stub. Reads .dynsym and
+// .dynstr for the symbol and PT_LOAD to map its virtual address to a file offset; handles 32-bit ARM
+// and 64-bit AArch64, little-endian. The caller gives the expected prologue and the stub per machine
+// (EM_ARM, EM_AARCH64); each stub must equal its prologue in length, so the file size never changes.
+internal fun patchNativeSymbol(
+    lib: File,
+    symbol: String,
+    prologues: Map<Int, ByteArray>,
+    stubs: Map<Int, ByteArray>,
+) {
     val d = lib.readBytes()
     if (d.size < 64 || d[0].toInt() != 0x7f || d[1].toInt() != 'E'.code ||
         d[2].toInt() != 'L'.code || d[3].toInt() != 'F'.code
@@ -64,11 +80,10 @@ private fun patchLibrary(lib: File) {
     fun word(o: Int) = if (is64) u64(o) else u32(o)
 
     val machine = u16(18)
-    val (stub, prologue) = when (machine) {
-        EM_AARCH64 -> AARCH64_STUB to AARCH64_PROLOGUE
-        EM_ARM -> ARM_STUB to ARM_PROLOGUE
-        else -> throw PatchException("${lib.name} has an unexpected machine type $machine")
-    }
+    val prologue = prologues[machine]
+        ?: throw PatchException("${lib.name} has an unexpected machine type $machine")
+    val stub = stubs[machine]
+        ?: throw PatchException("${lib.name} has an unexpected machine type $machine")
 
     // Program headers: collect PT_LOAD (vaddr, offset, filesz) to turn a vaddr into a file offset.
     val phoff = word(if (is64) 0x20 else 0x1c).toInt()
@@ -112,7 +127,7 @@ private fun patchLibrary(lib: File) {
     }
     if (dynsym < 0 || dynstr < 0) throw PatchException("${lib.name}: no .dynsym/.dynstr")
 
-    // Walk the symbols for checkSig and read its value (the function address).
+    // Walk the symbols for the target and read its value (the function address).
     val symOff = shOffset(dynsym)
     val symEnt = shEntsize(dynsym)
     val strOff = shOffset(dynstr)
@@ -120,12 +135,12 @@ private fun patchLibrary(lib: File) {
     for (i in 0 until shSize(dynsym) / symEnt) {
         val o = symOff + i * symEnt
         val nameOff = u32(o).toInt()
-        if (cString(strOff, nameOff) == SYMBOL) {
+        if (cString(strOff, nameOff) == symbol) {
             value = if (is64) word(o + 8) else word(o + 4)
             break
         }
     }
-    if (value < 0) throw PatchException("${lib.name}: symbol $SYMBOL not found")
+    if (value < 0) throw PatchException("${lib.name}: symbol $symbol not found")
 
     // Clear the Thumb bit (ARM marks a Thumb function with bit 0 set) and map to a file offset.
     val target = vaddrToOffset(value and 1L.inv())
@@ -133,7 +148,7 @@ private fun patchLibrary(lib: File) {
     // Sanity check: a version bump that changes the prologue fails here, not on the device.
     prologue.forEachIndexed { k, b ->
         if (d[target + k] != b) {
-            throw PatchException("${lib.name}: unexpected $SYMBOL prologue, cannot patch safely")
+            throw PatchException("${lib.name}: unexpected $symbol prologue, cannot patch safely")
         }
     }
     stub.copyInto(d, target)
