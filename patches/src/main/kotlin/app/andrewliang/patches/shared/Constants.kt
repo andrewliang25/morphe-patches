@@ -43,4 +43,24 @@ object Constants {
             ),
         ),
     )
+
+    /**
+     * ProCCD - Digital Film Camera (com.cerdillac.proccd), by Lightcone.
+     *
+     * ProCCD ships as a split app bundle, so it uses [ApkFileType.APKM]. All splits share one
+     * versionCode. Keep targets sorted in ascending version order (oldest to newest).
+     */
+    val COMPATIBILITY_PROCCD = Compatibility(
+        name = "ProCCD",
+        packageName = "com.cerdillac.proccd",
+        apkFileType = ApkFileType.APKM,
+        appIconColor = 0x748088, // ProCCD accent grey.
+        targets = listOf(
+            AppTarget(
+                version = "5.5.0",
+                versionCode = 140,
+                minSdk = 24,
+            ),
+        ),
+    )
 }

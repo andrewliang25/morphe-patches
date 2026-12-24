@@ -79,7 +79,12 @@
   "Removes the LINE TODAY (News) tab from the bottom bar.": "移除底部列的 LINE TODAY（新聞）分頁。",
   "Removes the Shopping tab from the bottom bar, including Discover (逛逛) in Taiwan.": "移除底部列的購物分頁，包括台灣的逛逛。",
   "Removes the OpenChat tab from the bottom bar.": "移除底部列的社群分頁。",
-  "Removes the Wallet (LINE Pay) tab from the bottom bar.": "移除底部列的錢包（LINE Pay）分頁。"
+  "Removes the Wallet (LINE Pay) tab from the bottom bar.": "移除底部列的錢包（LINE Pay）分頁。",
+  "Removes the banner and full-screen ads. The ad SDKs do not start.": "移除橫幅廣告與全螢幕廣告。廣告 SDK 不會啟動。",
+  "Stops usage events, crash reports, the device info upload and the search text report. Downloads, purchases and AI features keep working.": "停止傳送使用事件、當機報告、裝置資訊與搜尋文字。下載、購買與 AI 功能照常運作。",
+  "Unlocks the premium features. The in-app purchase flow is not needed.": "解鎖進階功能，不需要應用程式內購買。",
+  "Stops the app from closing at start-up on a re-signed (standalone) install. Turn this off for a Root Mount (module) install, which keeps the original signature.": "防止 App 在重新簽署（獨立安裝）的版本啟動時自動關閉。使用 Root Mount（模組）安裝時請關閉此項，因為它保留原始簽章。",
+  "Stops the app from showing the \"unofficial version\" warning when its code is patched. The check runs on both a re-signed install and a Root Mount (module) install.": "阻止 App 在程式碼被修改時顯示「非官方版本」警告。此檢查在重新簽署（獨立）安裝與 Root Mount（模組）安裝上皆會執行。"
  },
  "ja-JP": {
   "Hides LINE display ads: the LINE Ads banners, the Smart Channel banner in the chat list and Google AdManager ads.": "LINE のディスプレイ広告を非表示にします。LINE Ads バナー、トーク一覧の Smart Channel バナー、Google AdManager 広告が対象です。",
@@ -123,7 +128,12 @@
   "Removes the LINE TODAY (News) tab from the bottom bar.": "下部バーから LINE TODAY(ニュース)タブを削除します。",
   "Removes the Shopping tab from the bottom bar, including Discover (逛逛) in Taiwan.": "下部バーからショッピングタブを削除します。台湾の逛逛(Discover)も含みます。",
   "Removes the OpenChat tab from the bottom bar.": "下部バーからオープンチャットタブを削除します。",
-  "Removes the Wallet (LINE Pay) tab from the bottom bar.": "下部バーからウォレット(LINE Pay)タブを削除します。"
+  "Removes the Wallet (LINE Pay) tab from the bottom bar.": "下部バーからウォレット(LINE Pay)タブを削除します。",
+  "Removes the banner and full-screen ads. The ad SDKs do not start.": "バナー広告と全画面広告を削除します。広告 SDK は起動しません。",
+  "Stops usage events, crash reports, the device info upload and the search text report. Downloads, purchases and AI features keep working.": "利用イベント、クラッシュレポート、端末情報、検索テキストの送信を停止します。ダウンロード、購入、AI 機能はそのまま使えます。",
+  "Unlocks the premium features. The in-app purchase flow is not needed.": "プレミアム機能のロックを解除します。アプリ内課金は不要です。",
+  "Stops the app from closing at start-up on a re-signed (standalone) install. Turn this off for a Root Mount (module) install, which keeps the original signature.": "再署名した(スタンドアロン)インストールで、起動時にアプリが終了しないようにします。元の署名を保つ Root Mount(モジュール)インストールではオフにしてください。",
+  "Stops the app from showing the \"unofficial version\" warning when its code is patched. The check runs on both a re-signed install and a Root Mount (module) install.": "アプリのコードが改変されたときに表示される「非公式バージョン」の警告を止めます。このチェックは、再署名したインストールと Root Mount（モジュール）インストールの両方で実行されます。"
  },
  "th-TH": {
   "Hides LINE display ads: the LINE Ads banners, the Smart Channel banner in the chat list and Google AdManager ads.": "ซ่อนโฆษณาแบบแสดงผลของ LINE ได้แก่ แบนเนอร์ LINE Ads แบนเนอร์ Smart Channel ในรายการแชท และโฆษณา Google AdManager",
@@ -167,7 +177,12 @@
   "Removes the LINE TODAY (News) tab from the bottom bar.": "ลบแท็บ LINE TODAY (ข่าว) ออกจากแถบด้านล่าง",
   "Removes the Shopping tab from the bottom bar, including Discover (逛逛) in Taiwan.": "ลบแท็บช้อปปิ้งออกจากแถบด้านล่าง รวมถึง Discover (逛逛) ในไต้หวัน",
   "Removes the OpenChat tab from the bottom bar.": "ลบแท็บโอเพนแชทออกจากแถบด้านล่าง",
-  "Removes the Wallet (LINE Pay) tab from the bottom bar.": "ลบแท็บกระเป๋าเงิน (LINE Pay) ออกจากแถบด้านล่าง"
+  "Removes the Wallet (LINE Pay) tab from the bottom bar.": "ลบแท็บกระเป๋าเงิน (LINE Pay) ออกจากแถบด้านล่าง",
+  "Removes the banner and full-screen ads. The ad SDKs do not start.": "ลบโฆษณาแบนเนอร์และโฆษณาเต็มหน้าจอ SDK โฆษณาจะไม่เริ่มทำงาน",
+  "Stops usage events, crash reports, the device info upload and the search text report. Downloads, purchases and AI features keep working.": "หยุดส่งข้อมูลการใช้งาน รายงานข้อขัดข้อง ข้อมูลอุปกรณ์ และข้อความค้นหา การดาวน์โหลด การซื้อ และฟีเจอร์ AI ยังใช้งานได้ตามปกติ",
+  "Unlocks the premium features. The in-app purchase flow is not needed.": "ปลดล็อกฟีเจอร์พรีเมียม ไม่ต้องซื้อในแอป",
+  "Stops the app from closing at start-up on a re-signed (standalone) install. Turn this off for a Root Mount (module) install, which keeps the original signature.": "ป้องกันไม่ให้แอปปิดตัวเองตอนเริ่มทำงานเมื่อติดตั้งแบบเซ็นใหม่ (standalone) ให้ปิดตัวเลือกนี้เมื่อติดตั้งแบบ Root Mount (โมดูล) ซึ่งใช้ลายเซ็นเดิม",
+  "Stops the app from showing the \"unofficial version\" warning when its code is patched. The check runs on both a re-signed install and a Root Mount (module) install.": "หยุดไม่ให้แอปแสดงคำเตือน \"เวอร์ชันที่ไม่เป็นทางการ\" เมื่อโค้ดถูกแก้ไข การตรวจสอบนี้ทำงานทั้งบนการติดตั้งแบบเซ็นใหม่และการติดตั้งแบบ Root Mount (โมดูล)"
  },
  "id-ID": {
   "Hides LINE display ads: the LINE Ads banners, the Smart Channel banner in the chat list and Google AdManager ads.": "Menyembunyikan iklan tampilan LINE: banner LINE Ads, banner Smart Channel di daftar obrolan, dan iklan Google AdManager.",
@@ -211,6 +226,11 @@
   "Removes the LINE TODAY (News) tab from the bottom bar.": "Menghapus tab LINE TODAY (Berita) dari bilah bawah.",
   "Removes the Shopping tab from the bottom bar, including Discover (逛逛) in Taiwan.": "Menghapus tab Belanja dari bilah bawah, termasuk Discover (逛逛) di Taiwan.",
   "Removes the OpenChat tab from the bottom bar.": "Menghapus tab OpenChat dari bilah bawah.",
-  "Removes the Wallet (LINE Pay) tab from the bottom bar.": "Menghapus tab Dompet (LINE Pay) dari bilah bawah."
+  "Removes the Wallet (LINE Pay) tab from the bottom bar.": "Menghapus tab Dompet (LINE Pay) dari bilah bawah.",
+  "Removes the banner and full-screen ads. The ad SDKs do not start.": "Menghapus iklan banner dan iklan layar penuh. SDK iklan tidak dijalankan.",
+  "Stops usage events, crash reports, the device info upload and the search text report. Downloads, purchases and AI features keep working.": "Menghentikan pengiriman data penggunaan, laporan kerusakan, info perangkat, dan teks pencarian. Unduhan, pembelian, dan fitur AI tetap berfungsi.",
+  "Unlocks the premium features. The in-app purchase flow is not needed.": "Membuka fitur premium. Pembelian dalam aplikasi tidak diperlukan.",
+  "Stops the app from closing at start-up on a re-signed (standalone) install. Turn this off for a Root Mount (module) install, which keeps the original signature.": "Mencegah aplikasi menutup sendiri saat dimulai pada instalasi yang ditandatangani ulang (standalone). Matikan ini untuk instalasi Root Mount (modul), yang memakai tanda tangan asli.",
+  "Stops the app from showing the \"unofficial version\" warning when its code is patched. The check runs on both a re-signed install and a Root Mount (module) install.": "Mencegah aplikasi menampilkan peringatan \"versi tidak resmi\" saat kodenya diubah. Pemeriksaan ini berjalan di instalasi yang ditandatangani ulang maupun instalasi Root Mount (modul)."
  }
 }
