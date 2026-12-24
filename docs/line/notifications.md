@@ -167,3 +167,4 @@ The switch "Show stickers in notifications" turns off the download and the pictu
 - On Android 11, a group notification has no name of the group.
 - An animated sticker shows as a still picture. A sticker with custom text shows without that text.
 - A photo has no picture in the notification, because LINE gives no address for it.
+- An emoji sent alone shows as LINE's text ("sent a sticker."), because LINE gives no sticker id for it.
