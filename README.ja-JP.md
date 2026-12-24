@@ -147,7 +147,7 @@ MicroG-RE でも解決しません。
 
 - [@f870103](https://github.com/f870103) — テスト用の LINE アカウントを貸してくれ、LINE Pay アプリのリダイレクト URL を見つけてくれました。
 - [@uta-a](https://github.com/uta-a) — Google ログインの修正、公式 MicroG-RE の証明書チェック、「Hide Agent i buttons」の一部の Agent i 項目、および「Show who read messages」は [linimal](https://github.com/uta-a/linimal) のアイデアに基づいています。
-- [@Sidepeekapp](https://github.com/Sidepeekapp) — 「Show recent messages by chat in notifications」は [Sidepeek](https://github.com/Sidepeekapp/Sidepeek)（GPL-3.0）を基にしています。
+- [@Sidepeekapp](https://github.com/Sidepeekapp) — 「Show recent messages in notifications」は [Sidepeek](https://github.com/Sidepeekapp/Sidepeek)（GPL-3.0）を基にしています。
 
 ## ⭐ スター履歴
 

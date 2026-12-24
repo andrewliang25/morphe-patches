@@ -96,10 +96,10 @@ final class LineStrings {
                 "在群組訊息的長按選單中加入「已讀」。",
                 "เพิ่ม \"อ่านแล้ว\" ในเมนูที่แสดงเมื่อแตะค้างที่ข้อความในกลุ่ม",
                 "Menambahkan \"Dibaca oleh\" ke menu ketuk dan tahan pada pesan di grup.");
-        put("Show recent messages by chat in notifications", "通知にトークごとの最近のメッセージを表示",
-                "在通知中依聊天室顯示最近的訊息",
-                "แสดงข้อความล่าสุดตามแชทในการแจ้งเตือน",
-                "Tampilkan pesan terbaru per obrolan di pemberitahuan");
+        put("Show recent messages in notifications", "通知に最近のメッセージを表示",
+                "在通知中顯示最近的訊息",
+                "แสดงข้อความล่าสุดในการแจ้งเตือน",
+                "Tampilkan pesan terbaru di pemberitahuan");
         put("Shows the last messages of a chat in its notification, with the sender of each.",
                 "トークの最近のメッセージを、送信者の名前と一緒に通知に表示します。",
                 "在通知中顯示該聊天室最近的訊息和各則訊息的傳送者。",

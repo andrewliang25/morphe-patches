@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * "[Notification] Show recent messages by chat in notifications": the notification of a chat shows
+ * "[Chat] Show recent messages in notifications": the notification of a chat shows
  * its last messages, and not only the newest one.
  *
  * <p>LINE posts each message with the tag {@link #MESSAGE_TAG} and an id for each chat, so a new

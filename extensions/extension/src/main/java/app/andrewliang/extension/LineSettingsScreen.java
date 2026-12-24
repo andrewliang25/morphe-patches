@@ -157,7 +157,7 @@ final class LineSettingsScreen {
             }
             if (LineSettings.groupNotificationsIncluded()) {
                 content.addView(toggle(activity, LineSettings.GROUP_NOTIFICATIONS,
-                        "Show recent messages by chat in notifications",
+                        "Show recent messages in notifications",
                         "Shows the last messages of a chat in its notification, with the sender of each.", null));
                 content.addView(toggle(activity, LineSettings.NOTIFICATION_STICKERS, "Show stickers in notifications",
                         "Needs the switch above. Downloads the picture of each sticker from LINE.", null));

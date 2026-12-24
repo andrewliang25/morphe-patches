@@ -145,7 +145,7 @@ If LINE says that the official release is not trusted, turn off **Check MicroG-R
 
 - [@f870103](https://github.com/f870103) — lent a LINE account for tests, and found the redirect URL of the LINE Pay app.
 - [@uta-a](https://github.com/uta-a) — the Google login fix, the official MicroG-RE certificate check, some Agent i entries of "Hide Agent i buttons" and "Show who read messages" take their idea from [linimal](https://github.com/uta-a/linimal).
-- [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages by chat in notifications" is adapted from [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0).
+- [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages in notifications" is adapted from [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0).
 
 ## ⭐ Star history
 
