@@ -1,3 +1,19 @@
+## [5.1.0-dev.2](https://github.com/andrewliang25/morphe-patches/compare/v5.1.0-dev.1...v5.1.0-dev.2) (2026-12-24)
+
+### ✨ New Features
+
+* **ProCCD - Bypass signature check:** let a re-signed install start ([44ab33f](https://github.com/andrewliang25/morphe-patches/commit/44ab33fb40f0f90f80cc540312aa863c097893c3))
+* **ProCCD - Bypass unofficial check:** stop the native dex check from exiting the app ([b697aa2](https://github.com/andrewliang25/morphe-patches/commit/b697aa24d9223fead2a9053dc23f8ed2f9bb5378))
+* **ProCCD - Disable telemetry:** stop usage and crash reports ([bb0d3e1](https://github.com/andrewliang25/morphe-patches/commit/bb0d3e17c55b4bac9bf6feba001d6b63b84086e7))
+* **ProCCD - Remove ads:** remove banner and full-screen ads ([86f22ee](https://github.com/andrewliang25/morphe-patches/commit/86f22eea2e595684800c07c5793a9f39288c162b))
+* **ProCCD - Unlock premium:** unlock the premium features ([efe1018](https://github.com/andrewliang25/morphe-patches/commit/efe101898cc5654794dc24222020648ea234e1c5))
+
+## [5.1.0-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v5.0.0...v5.1.0-dev.1) (2026-12-24)
+
+### ✨ New Features
+
+* **LINE - Show recent messages in notifications:** show the last messages of a chat in its notification ([#305](https://github.com/andrewliang25/morphe-patches/issues/305)) ([e3186cc](https://github.com/andrewliang25/morphe-patches/commit/e3186cc575139caa509c45793785c9744ac9f146))
+
 ## [5.0.0](https://github.com/andrewliang25/morphe-patches/compare/v4.5.0...v5.0.0) (2026-12-18)
 
 ### ⚠ BREAKING CHANGES

@@ -21,9 +21,28 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 パッチの説明は自動で生成され、翻訳されます。パッチの名前は英語のままです。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.0.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;合計 41 件のパッチ
+> **[v5.1.0-dev.2](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;合計 47 件のパッチ
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 件のパッチ</summary>
+<summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 件のパッチ</summary>
+<br>
+
+**🎯 対応バージョン:**
+
+| 5.5.0 |
+| :---: |
+
+| 💊&nbsp;パッチ | 📜&nbsp;説明 | ⚙️&nbsp;オプション |
+|----------|----------------|-----------|
+| [Bypass signature check](#bypass-signature-check) | 再署名した(スタンドアロン)インストールで、起動時にアプリが終了しないようにします。元の署名を保つ Root Mount(モジュール)インストールではオフにしてください。 |  |
+| [Bypass unofficial check](#bypass-unofficial-check) | アプリのコードが改変されたときに表示される「非公式バージョン」の警告を止めます。このチェックは、再署名したインストールと Root Mount（モジュール）インストールの両方で実行されます。 |  |
+| [Disable telemetry](#disable-telemetry) | 利用イベント、クラッシュレポート、端末情報、検索テキストの送信を停止します。ダウンロード、購入、AI 機能はそのまま使えます。 |  |
+| [Remove ads](#remove-ads) | バナー広告と全画面広告を削除します。広告 SDK は起動しません。 |  |
+| [Unlock premium](#unlock-premium) | プレミアム機能のロックを解除します。アプリ内課金は不要です。 |  |
+
+</details>
+
+<details open>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 件のパッチ</summary>
 <br>
 
 **🎯 対応バージョン:**
@@ -49,6 +68,7 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 | [[Chat] Hide tips under messages](#chat-hide-tips-under-messages) | 受信した動画など、一部のメッセージの下に出る「CHECK」のヒントを非表示にします。 |  |
 | [[Chat] Keep chats unread](#chat-keep-chats-unread) | トークを開いても、LINE は既読にせず、既読通知も送りません。「既読にする」は引き続き使えます。 |  |
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | 1:1 とグループのトークで、相手が送信取消したメッセージを残し、時刻の横に赤い「送信取消」ラベルを表示します。オープンチャットは対象外です。 |  |
+| [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | トークの通知に最近の8件のメッセージを表示し、グループではグループの画像の下に各メッセージの送信者も表示します。LINE は最新の1件しか表示しません。スタンプは画像で表示します。通知のボタンはそのまま残ります。通話やその他の通知は変わりません。 |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | グループのメッセージの長押しメニューに「既読」を追加します。メッセージを読んだメンバーを一覧で表示します。 |  |
 | [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | 再署名したビルドで、MicroG-RE を通して「Google で続行」を使えるようにします。Root Mount では不要です。 |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | 再署名したビルドで、生体認証ログインを再び連携できるようにします。Root Mount でのインストールにはこのパッチは不要です。 |  |
@@ -147,6 +167,7 @@ MicroG-RE でも解決しません。
 
 - [@f870103](https://github.com/f870103) — テスト用の LINE アカウントを貸してくれ、LINE Pay アプリのリダイレクト URL を見つけてくれました。
 - [@uta-a](https://github.com/uta-a) — Google ログインの修正、公式 MicroG-RE の証明書チェック、「Hide Agent i buttons」の一部の Agent i 項目、および「Show who read messages」は [linimal](https://github.com/uta-a/linimal) のアイデアに基づいています。
+- [@Sidepeekapp](https://github.com/Sidepeekapp) — 「Show recent messages in notifications」は [Sidepeek](https://github.com/Sidepeekapp/Sidepeek)（GPL-3.0）を基にしています。
 
 ## ⭐ スター履歴
 

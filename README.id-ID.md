@@ -21,9 +21,28 @@ Morphe Manager untuk membuat APK yang dimodifikasi.
 Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam bahasa Inggris.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.0.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.0.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;Total 41 patch
+> **[v5.1.0-dev.2](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 47 patch
 <details open>
-<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;41 patch</summary>
+<summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 patch</summary>
+<br>
+
+**🎯 Versi yang didukung:**
+
+| 5.5.0 |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Deskripsi | ⚙️&nbsp;Opsi |
+|----------|----------------|-----------|
+| [Bypass signature check](#bypass-signature-check) | Mencegah aplikasi menutup sendiri saat dimulai pada instalasi yang ditandatangani ulang (standalone). Matikan ini untuk instalasi Root Mount (modul), yang memakai tanda tangan asli. |  |
+| [Bypass unofficial check](#bypass-unofficial-check) | Mencegah aplikasi menampilkan peringatan "versi tidak resmi" saat kodenya diubah. Pemeriksaan ini berjalan di instalasi yang ditandatangani ulang maupun instalasi Root Mount (modul). |  |
+| [Disable telemetry](#disable-telemetry) | Menghentikan pengiriman data penggunaan, laporan kerusakan, info perangkat, dan teks pencarian. Unduhan, pembelian, dan fitur AI tetap berfungsi. |  |
+| [Remove ads](#remove-ads) | Menghapus iklan banner dan iklan layar penuh. SDK iklan tidak dijalankan. |  |
+| [Unlock premium](#unlock-premium) | Membuka fitur premium. Pembelian dalam aplikasi tidak diperlukan. |  |
+
+</details>
+
+<details open>
+<summary>📦 LINE&nbsp;&nbsp;•&nbsp;&nbsp;42 patch</summary>
 <br>
 
 **🎯 Versi yang didukung:**
@@ -49,6 +68,7 @@ Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam
 | [[Chat] Hide tips under messages](#chat-hide-tips-under-messages) | Menyembunyikan tips "CHECK" di bawah beberapa pesan, seperti video yang diterima. |  |
 | [[Chat] Keep chats unread](#chat-keep-chats-unread) | Saat Anda membuka obrolan, LINE tidak menandainya sudah dibaca dan tidak mengirim tanda baca. "Tandai sudah dibaca" tetap berfungsi. |  |
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | Menyimpan pesan yang dibatalkan orang lain di obrolan 1:1 dan grup, dengan label merah "Dibatalkan" di samping waktu. OpenChat tidak tercakup. |  |
+| [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | Pemberitahuan obrolan menampilkan 8 pesan terakhir, dan di grup juga pengirim setiap pesan, di bawah gambar grup. LINE hanya menampilkan pesan terbaru. Stiker ditampilkan sebagai gambar. Tombol pada pemberitahuan tetap ada. Panggilan dan pemberitahuan lain tidak berubah. |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | Menambahkan "Dibaca oleh" ke menu tekan lama pada pesan di grup. Menu itu mencantumkan anggota yang membaca pesan. |  |
 | [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | Membuat "Lanjutkan dengan Google" berfungsi di build yang ditandatangani ulang, melalui MicroG-RE. Root Mount tidak memerlukannya. |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | Login biometrik dapat ditautkan lagi di build yang ditandatangani ulang. Instalasi Root Mount tidak memerlukan patch ini. |  |
@@ -150,6 +170,7 @@ Jika LINE mengatakan rilis resmi tidak tepercaya, matikan **Periksa sertifikat M
 
 - [@f870103](https://github.com/f870103) — meminjamkan akun LINE untuk pengujian, dan menemukan URL pengalihan aplikasi LINE Pay.
 - [@uta-a](https://github.com/uta-a) — perbaikan login Google, pemeriksaan sertifikat MicroG-RE resmi, beberapa entri Agent i di "Hide Agent i buttons", dan "Show who read messages" mengambil ide dari [linimal](https://github.com/uta-a/linimal).
+- [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages in notifications" diadaptasi dari [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0).
 
 ## ⭐ Riwayat bintang
 
