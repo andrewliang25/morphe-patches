@@ -69,7 +69,7 @@ public final class LocationMaps {
             // process, which is where the renderer has to run. IGNORE_SECURITY is required
             // because the two apps are signed with different certificates.
             Context microG = context.createPackageContext(
-                MicrogRe.PACKAGE,
+                MicrogRe.packageName(),
                 Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY
             );
 

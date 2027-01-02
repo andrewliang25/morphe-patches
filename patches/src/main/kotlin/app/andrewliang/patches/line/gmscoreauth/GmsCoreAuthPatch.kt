@@ -27,8 +27,8 @@ import org.w3c.dom.Node
 /** Play Services' own package, returned by the shared GMS client base class. */
 internal const val GMS_PACKAGE = "com.google.android.gms"
 
-/** GmsCore's package: upstream GmsCore's `basePackageName` is `app.revanced`. */
-private const val MICROG_PACKAGE = "app.revanced.android.gms"
+/** MicroG-RE's packages: 8.0.0 and later, then 7.x. `MicrogRe` picks one at run time. */
+private val MICROG_PACKAGES = listOf("app.morphe.android.gms", "app.revanced.android.gms")
 
 private const val MICROG_RE_CLASS = "Lapp/andrewliang/extension/MicrogRe;"
 
@@ -45,7 +45,7 @@ internal const val GMS_AUTH_SERVICE_ACTION = "com.google.android.gms.auth.servic
 
 /**
  * Meta-data GmsCore reads to override the certificate it reports for a package. Generic — no
- * allow-list — so GmsCore needs no fork.
+ * allow-list — so GmsCore needs no fork. MicroG-RE 8.x still reads this 7.x key.
  *
  * Only reached while LINE keeps its own package name: GmsCore spoofs the caller's *name* first and
  * looks the certificate up under the spoofed name, so renaming the package (as the YouTube/Photos
@@ -76,20 +76,47 @@ internal val microgReCertSwitchPatch = bytecodePatch {
     }
 }
 
+private fun Node.hasChild(tag: String, name: String) =
+    (0 until childNodes.length)
+        .map { childNodes.item(it) }
+        .any { it is Element && it.tagName == tag && it.getAttribute("android:name") == name }
+
+/**
+ * Package visibility for MicroG-RE, shared by the three MicroG-RE patches. LINE is `targetSdk 30+`,
+ * so without these entries every lookup fails as "package not found". MicroG-RE needs no entry for
+ * LINE: 7.x targets SDK 29, and 8.x holds `QUERY_ALL_PACKAGES`.
+ */
+internal val microgReVisibilityPatch = resourcePatch {
+    execute {
+        document("AndroidManifest.xml").use { document ->
+            val manifest = document.getElementsByTagName("manifest").item(0)
+
+            val queries = (0 until manifest.childNodes.length)
+                .map { manifest.childNodes.item(it) }
+                .firstOrNull { it is Element && it.tagName == "queries" }
+                ?: manifest.appendChild(document.createElement("queries"))
+
+            MICROG_PACKAGES.filterNot { queries.hasChild("package", it) }.forEach { name ->
+                queries.appendChild(
+                    document.createElement("package").apply {
+                        setAttribute("android:name", name)
+                    },
+                )
+            }
+        }
+    }
+}
+
 /**
  * Manifest half: package visibility for GmsCore, and the certificate override it reads back.
  * Nameless, so it stays an internal dependency rather than a separate entry in the Manager list.
  */
 internal val gmsCoreAuthManifestPatch = resourcePatch {
+    dependsOn(microgReVisibilityPatch)
+
     execute {
         document("AndroidManifest.xml").use { document ->
-            val manifest = document.getElementsByTagName("manifest").item(0)
             val application = document.getElementsByTagName("application").item(0)
-
-            fun Node.hasChild(tag: String, name: String) =
-                (0 until childNodes.length)
-                    .map { childNodes.item(it) }
-                    .any { it is Element && it.tagName == tag && it.getAttribute("android:name") == name }
 
             // Applying twice must not leave two entries — PackageSpoofUtils reads whichever the
             // platform returns first, making the effective value ambiguous.
@@ -98,22 +125,6 @@ internal val gmsCoreAuthManifestPatch = resourcePatch {
                     document.createElement("meta-data").apply {
                         setAttribute("android:name", META_SPOOFED_SIGNATURE)
                         setAttribute("android:value", LINE_ORIGINAL_CERT_SHA1)
-                    },
-                )
-            }
-
-            // Without this, LINE (targetSdk 30+) cannot see GmsCore at all: every lookup fails as
-            // "package not found" long before the auth logic runs. GmsCore targets SDK 29, so it is
-            // exempt from the same filtering and can still read the meta-data above.
-            val queries = (0 until manifest.childNodes.length)
-                .map { manifest.childNodes.item(it) }
-                .firstOrNull { it is Element && it.tagName == "queries" }
-                ?: manifest.appendChild(document.createElement("queries"))
-
-            if (!queries.hasChild("package", MICROG_PACKAGE)) {
-                queries.appendChild(
-                    document.createElement("package").apply {
-                        setAttribute("android:name", MICROG_PACKAGE)
                     },
                 )
             }
@@ -247,9 +258,9 @@ val gmsCoreAuthPatch = bytecodePatch(
         // ...and it binds the token service by explicit ComponentName, not by action — which is how
         // the request still reached real Play Services with every action redirected.
         //
-        // Only the PACKAGE half moves. MicroG-RE ships applicationId `app.revanced.android.gms` but
+        // Only the PACKAGE half moves. MicroG-RE has its own applicationId but
         // keeps namespace `com.google.android.gms`, so its `<service android:name=".auth.GetToken">`
-        // really is the class `com.google.android.gms.auth.GetToken` inside the app.revanced
+        // really is the class `com.google.android.gms.auth.GetToken` inside MicroG-RE's
         // package. Rewriting the class name too binds a component that does not exist, and LINE
         // reports a generic access failure with nothing in the log.
         AuthUtilConstantsFingerprint.fromExtension(3, "authPackage")

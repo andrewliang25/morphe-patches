@@ -151,13 +151,14 @@ QR code.
 ### LINE: Google sign-in, chat backup and maps need the official MicroG-RE
 
 **What:** *Restore Google login*, *Restore chat backup sign-in* and *Restore location maps* do
-nothing when another app uses MicroG-RE's package name (`app.revanced.android.gms`), for example
-the old ReVanced GmsCore.
+nothing when another app uses a MicroG-RE package name (`app.morphe.android.gms` for 8.0 and later,
+`app.revanced.android.gms` for 7.x), for example the old ReVanced GmsCore.
 
 **Why:** These patches send Google tokens to MicroG-RE, and maps run its code inside LINE. So they
 use it only when its signing certificate is the one of the official release.
 
 **Workaround:** install MicroG-RE from its [official releases](https://github.com/MorpheApp/MicroG-RE/releases).
+Open it once before you use LINE.
 If LINE says that the official release is not trusted, turn off **Check MicroG-RE certificate** in
 **Andrew's Patch Setting**. Do this only with the official release installed.
 

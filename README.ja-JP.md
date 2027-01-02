@@ -153,13 +153,13 @@ MicroG-RE でも解決しません。
 
 ### LINE：Google ログイン、トークのバックアップ、地図には公式の MicroG-RE が必要
 
-**内容：**別のアプリが MicroG-RE のパッケージ名（`app.revanced.android.gms`）を使っている場合（例：古い ReVanced GmsCore）、
+**内容：**別のアプリが MicroG-RE のパッケージ名（8.0 以降は `app.morphe.android.gms`、7.x は `app.revanced.android.gms`）を使っている場合（例：古い ReVanced GmsCore）、
 「Restore Google login」「Restore chat backup sign-in」「Restore location maps」は動作しません。
 
 **原因：**これらのパッチは Google のトークンを MicroG-RE に送り、地図では MicroG-RE のコードを LINE の中で実行します。
 そのため、署名証明書が公式リリースと同じ場合にだけ使います。
 
-**回避策：**MicroG-RE を[公式リリース](https://github.com/MorpheApp/MicroG-RE/releases)からインストールしてください。
+**回避策：**MicroG-RE を[公式リリース](https://github.com/MorpheApp/MicroG-RE/releases)からインストールしてください。インストール後、LINE を使う前に一度開いてください。
 公式リリースが信頼できないと LINE に表示される場合は、**Andrew's Patch Setting** の **MicroG-RE の証明書を確認** をオフにしてください。公式リリースをインストールしているときだけ、
 オフにしてください。
 

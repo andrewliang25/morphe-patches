@@ -27,11 +27,9 @@ public final class GoogleLogin {
     private GoogleLogin() {}
 
     private static final String GMS_PACKAGE = "com.google.android.gms";
-    private static final String GMS_SIGN_IN_ACTION =
-            "com.google.android.gms.auth.api.identity.service.signin.START";
-    /** MicroG-RE serves the same service under its own package prefix. */
-    private static final String MICROG_SIGN_IN_ACTION =
-            "app.revanced.android.gms.auth.api.identity.service.signin.START";
+    /** MicroG-RE serves the same service, with its own package at the start of the action. */
+    private static final String SIGN_IN_ACTION_SUFFIX =
+            ".auth.api.identity.service.signin.START";
     /** The type of the "Sign in with Google" credential option. */
     private static final String GOOGLE_ID_TOKEN_TYPE =
             "com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL";
@@ -88,12 +86,12 @@ public final class GoogleLogin {
         } catch (Throwable ignored) {
             return GMS_PACKAGE;
         }
-        return routed ? MicrogRe.PACKAGE : GMS_PACKAGE;
+        return routed ? MicrogRe.packageName() : GMS_PACKAGE;
     }
 
     /** The service action the Sign-In client binds to. */
     public static String signInAction(Object client) {
-        return isRouted(client) ? MICROG_SIGN_IN_ACTION : GMS_SIGN_IN_ACTION;
+        return (isRouted(client) ? MicrogRe.packageName() : GMS_PACKAGE) + SIGN_IN_ACTION_SUFFIX;
     }
 
     /**

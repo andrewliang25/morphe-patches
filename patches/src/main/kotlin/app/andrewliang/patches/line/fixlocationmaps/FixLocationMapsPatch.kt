@@ -1,55 +1,14 @@
 package app.andrewliang.patches.line.fixlocationmaps
 
 import app.andrewliang.patches.line.gmscoreauth.microgReCertSwitchPatch
+import app.andrewliang.patches.line.gmscoreauth.microgReVisibilityPatch
 import app.andrewliang.patches.shared.Constants.COMPATIBILITY_LINE
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.smali.ExternalLabel
-import org.w3c.dom.Element
-import org.w3c.dom.Node
-
-/** MicroG-RE's package. Its namespace stays `com.google.android.gms`. */
-private const val MICROG_PACKAGE = "app.revanced.android.gms"
 
 private const val EXTENSION_CLASS = "Lapp/andrewliang/extension/LocationMaps;"
-
-/**
- * Manifest half: package visibility for MicroG-RE.
- *
- * LINE is `targetSdk 30+`, so without this `createPackageContext` cannot even see MicroG-RE and
- * fails as "package not found". Nameless, so it stays an internal dependency rather than a
- * separate entry in the Manager list.
- *
- * "[Fix] Restore chat backup sign-in via MicroG-RE" adds the same entry, so the check before appending is what
- * keeps the two patches from producing a duplicate when both are enabled.
- */
-private val fixLocationMapsManifestPatch = resourcePatch {
-    execute {
-        document("AndroidManifest.xml").use { document ->
-            val manifest = document.getElementsByTagName("manifest").item(0)
-
-            fun Node.hasChild(tag: String, name: String) =
-                (0 until childNodes.length)
-                    .map { childNodes.item(it) }
-                    .any { it is Element && it.tagName == tag && it.getAttribute("android:name") == name }
-
-            val queries = (0 until manifest.childNodes.length)
-                .map { manifest.childNodes.item(it) }
-                .firstOrNull { it is Element && it.tagName == "queries" }
-                ?: manifest.appendChild(document.createElement("queries"))
-
-            if (!queries.hasChild("package", MICROG_PACKAGE)) {
-                queries.appendChild(
-                    document.createElement("package").apply {
-                        setAttribute("android:name", MICROG_PACKAGE)
-                    },
-                )
-            }
-        }
-    }
-}
 
 @Suppress("unused")
 val fixLocationMapsPatch = bytecodePatch(
@@ -60,7 +19,7 @@ val fixLocationMapsPatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_LINE)
 
-    dependsOn(fixLocationMapsManifestPatch, microgReCertSwitchPatch)
+    dependsOn(microgReVisibilityPatch, microgReCertSwitchPatch)
 
     extendWith("extensions/extension.mpe")
 

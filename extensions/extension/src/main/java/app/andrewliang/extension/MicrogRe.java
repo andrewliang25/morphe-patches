@@ -13,14 +13,14 @@ import java.security.MessageDigest;
 /**
  * Decides whether LINE can hand work to MicroG-RE.
  *
- * <p>Any app can use the package name {@code app.revanced.android.gms}. The patches give that app
- * Google tokens and, for maps, run its code inside LINE's process. So they use it only when it is
- * signed with the key of the official MicroG-RE releases. Get the value again with
+ * <p>Any app can use a MicroG-RE package name. The patches give that app Google tokens and, for
+ * maps, run its code inside LINE's process. So they use it only when it is signed with the key of
+ * the official MicroG-RE releases. Get the value again with
  * {@code apksigner verify --print-certs} on a release APK from github.com/MorpheApp/MicroG-RE.
  *
  * <p>When MicroG-RE is missing or not trusted, every backup sign-in value goes back to LINE's
  * stock value, so LINE runs as if the patch were off. Do not mix the two sets: Play Services
- * throws a SecurityException for an {@code app.revanced} account, and LINE does not catch it.
+ * throws a SecurityException for a MicroG-RE account, and LINE does not catch it.
  */
 public final class MicrogRe {
 
@@ -28,10 +28,22 @@ public final class MicrogRe {
 
     private static final String TAG = "AndrewMicrogRe";
 
-    public static final String PACKAGE = "app.revanced.android.gms";
+    /**
+     * The base names of MicroG-RE, in the order to try them: 8.0.0 and later, then 7.x. The base
+     * name is also the account type, and the package and the actions start with it.
+     */
+    private static final String[] BASE_NAMES = {"app.morphe", "app.revanced"};
+    private static final String PACKAGE_SUFFIX = ".android.gms";
+
+    /**
+     * The base name in use. It stays the same until LINE closes, because LINE reads some values
+     * only once, and values of two MicroG-RE versions must not mix.
+     */
+    private static String baseName;
+
     private static final String GMS_PACKAGE = "com.google.android.gms";
 
-    /** SHA-256 of the official MicroG-RE signing certificate (same from 6.1.4 to 7.5.0). */
+    /** SHA-256 of the official MicroG-RE signing certificate (same from 6.1.4 to 8.0.1). */
     private static final String CERT_SHA256 =
             "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7";
 
@@ -47,39 +59,52 @@ public final class MicrogRe {
     /**
      * True when the official MicroG-RE is installed. False when the package is missing, is signed
      * with another key, or on any error. The first two cases log and show their own message.
-     * With the "Check MicroG-RE certificate" switch off, any app with the package name is trusted.
+     * With the "Check MicroG-RE certificate" switch off, any app with a package name of MicroG-RE
+     * is trusted.
      */
-    public static boolean isTrusted() {
+    public static synchronized boolean isTrusted() {
         try {
             Context context = currentApplication();
             if (context == null) return false;
             PackageManager packageManager = context.getPackageManager();
-            PackageInfo info;
-            try {
-                info = packageManager.getPackageInfo(PACKAGE, PackageManager.GET_SIGNING_CERTIFICATES);
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.i(TAG, "MicroG-RE is not installed.");
-                tell(context, NOT_INSTALLED);
-                return false;
+            boolean installed = false;
+            for (String base : baseName != null ? new String[] {baseName} : BASE_NAMES) {
+                String name = base + PACKAGE_SUFFIX;
+                PackageInfo info;
+                try {
+                    info = packageManager.getPackageInfo(name, PackageManager.GET_SIGNING_CERTIFICATES);
+                } catch (PackageManager.NameNotFoundException e) {
+                    continue;
+                }
+                installed = true;
+                if (isAccepted(packageManager, name, info)) {
+                    baseName = base;
+                    return true;
+                }
             }
-            if (!LineSettings.checkMicrogCert()) {
-                Log.i(TAG, "The certificate check is off. Using " + PACKAGE + " without it.");
-                return true;
-            }
-            byte[] official = hexToBytes(CERT_SHA256);
-            if (!packageManager.hasSigningCertificate(PACKAGE, official, PackageManager.CERT_INPUT_SHA256)
-                    && !hasOfficialCert(info.signingInfo, official)) {
-                Log.w(TAG, PACKAGE + " is installed, but its certificate is not the one of the"
-                        + " official MicroG-RE release. Install MicroG-RE from"
-                        + " github.com/MorpheApp/MicroG-RE.");
-                tell(context, NOT_TRUSTED);
-                return false;
-            }
-            return true;
+            if (!installed) Log.i(TAG, "MicroG-RE is not installed.");
+            tell(context, installed ? NOT_TRUSTED : NOT_INSTALLED);
+            return false;
         } catch (Throwable t) {
             Log.w(TAG, "Could not check MicroG-RE.", t);
             return false;
         }
+    }
+
+    private static boolean isAccepted(PackageManager packageManager, String name, PackageInfo info)
+            throws Exception {
+        if (!LineSettings.checkMicrogCert()) {
+            Log.i(TAG, "The certificate check is off. Using " + name + " without it.");
+            return true;
+        }
+        byte[] official = hexToBytes(CERT_SHA256);
+        if (packageManager.hasSigningCertificate(name, official, PackageManager.CERT_INPUT_SHA256)
+                || hasOfficialCert(name, info.signingInfo, official)) {
+            return true;
+        }
+        Log.w(TAG, name + " is installed, but its certificate is not the one of the official"
+                + " MicroG-RE release. Install MicroG-RE from github.com/MorpheApp/MicroG-RE.");
+        return false;
     }
 
     /**
@@ -91,12 +116,13 @@ public final class MicrogRe {
      * finds MicroG-RE through {@code getPackageInfo}. Do not check this first: on a phone with
      * signature spoofing, {@code getPackageInfo} gives the fake Google certificate of MicroG-RE.
      */
-    private static boolean hasOfficialCert(SigningInfo signingInfo, byte[] official) throws Exception {
+    private static boolean hasOfficialCert(String name, SigningInfo signingInfo, byte[] official)
+            throws Exception {
         Signature[] signers = signingInfo == null ? null
                 : signingInfo.hasMultipleSigners() ? signingInfo.getApkContentsSigners()
                 : signingInfo.getSigningCertificateHistory();
         if (signers == null || signers.length == 0) {
-            Log.w(TAG, "Android gave no certificate for " + PACKAGE + ".");
+            Log.w(TAG, "Android gave no certificate for " + name + ".");
             return false;
         }
         for (Signature signer : signers) {
@@ -106,14 +132,19 @@ public final class MicrogRe {
         return false;
     }
 
+    /** The package of the MicroG-RE in use. Call it only after {@link #isTrusted} returned true. */
+    static synchronized String packageName() {
+        return baseName + PACKAGE_SUFFIX;
+    }
+
     /** The package of the backup account picker and the token service. */
     public static String authPackage() {
-        return isTrusted() ? PACKAGE : GMS_PACKAGE;
+        return isTrusted() ? packageName() : GMS_PACKAGE;
     }
 
     /** The account type of the backup account. */
-    public static String accountType() {
-        return isTrusted() ? "app.revanced" : "com.google";
+    public static synchronized String accountType() {
+        return isTrusted() ? baseName : "com.google";
     }
 
     /** The action of the backup account picker. */

@@ -223,14 +223,14 @@ colz: [8] Unknown error [status=UNREGISTERED_ON_API_CONSOLE].
 The earlier verdict ("not patchable") missed a second provider. LINE also carries androidx.credentials'
 Play Services provider (`CredentialProviderPlayServicesImpl`), which runs in LINE's process and is
 used before Android 14. Its legacy branch uses the Identity Sign-In client, and MicroG-RE publishes
-that service as `app.revanced.android.gms.auth.api.identity.service.signin.START`. The approach comes
+that service as `<MicroG-RE package>.auth.api.identity.service.signin.START`. The approach comes
 from the Linimal bundle (uta-a/linimal, ADR 0004). The patch changes three sites (26.16.0 names):
 
 | Site | Edit |
 |---|---|
 | Provider choice `t7.a0.a(a0, Object)` (TV and car feature strings) | For a request whose options are all `TYPE_GOOGLE_ID_TOKEN_CREDENTIAL`, return the Play Services provider from `t7.a0.b()` (built from `CREDENTIAL_PROVIDER_KEY`). |
 | `CredentialProviderPlayServicesImpl.onGetCredential` | The `isAvailableOnDevice(252400000)` result goes through a hook that returns false for that request, so the provider takes the Sign-In client branch. The hook also arms the redirect for 60 seconds. |
-| Sign-In client `ds.n` (action getter holds `…identity.service.signin.START`) | A new `E()` override, and `D()` and `F()`, ask the extension. The first connection after the arm binds to `app.revanced.android.gms` with MicroG-RE's action and no dynamic lookup. Dynamic lookup ignores the package and returns Play Services. |
+| Sign-In client `ds.n` (action getter holds `…identity.service.signin.START`) | A new `E()` override, and `D()` and `F()`, ask the extension. The first connection after the arm binds to the MicroG-RE package with MicroG-RE's action and no dynamic lookup. Dynamic lookup ignores the package and returns Play Services. |
 
 Passkey and password requests, and every other GMS client, keep their original values. Without
 the official MicroG-RE every hook returns the original value. The certificate comes from the manifest entry of
@@ -282,9 +282,9 @@ a search for `""` matched nothing.
 **Site 5 is the trap worth remembering.** `getToken` resolves no service by action at all —
 `vk.g.<clinit>` builds an explicit `ComponentName("com.google.android.gms",
 "com.google.android.gms.auth.GetToken")`, and an explicit bind ignores every action redirect. Move
-**only the package half**: MicroG-RE ships `applicationId app.revanced.android.gms` but keeps
+**only the package half**: MicroG-RE has its own `applicationId` but keeps
 `namespace com.google.android.gms`, so its `<service android:name=".auth.GetToken">` really is the
-class `com.google.android.gms.auth.GetToken` inside the `app.revanced` package. Rewriting the class
+class `com.google.android.gms.auth.GetToken` inside MicroG-RE's package. Rewriting the class
 name too binds a component that does not exist — LINE shows a generic access error with **nothing in
 the log**, because no service starts.
 
@@ -296,15 +296,45 @@ other surface that can be moved, by its own opt-in patch and through a different
 Also required and easy to forget: a `<queries>` entry for GmsCore (LINE is `targetSdk 30+`, so without
 it every lookup fails as "package not found"), and **not** renaming LINE's package (below).
 
+### MicroG-RE package names
+
+MicroG-RE 8.0.0 (2026-12-25) changed `basePackageName`, so the two versions install side by side:
+
+| | 7.x | 8.0.0 and later |
+|---|---|---|
+| Package | `app.revanced.android.gms` | `app.morphe.android.gms` |
+| Account type | `app.revanced` | `app.morphe` |
+| Service actions | `app.revanced.android.gms.*` | `app.morphe.android.gms.*` |
+
+The certificate, the class names (`GetToken`, `CreatorImpl`) and the `app.revanced…SPOOFED_*`
+meta-data keys work in both. `MicrogRe` tries 8.x first, then 7.x, and keeps its choice until LINE
+closes. `microgReVisibilityPatch` adds a `<queries>` entry for each package.
+
+Device test (LINE 26.20.0, Xiaomi, Android 17, 2027-01-02):
+
+| Installed | Backup | Account picker | Google sign-in screen | Location map |
+|---|---|---|---|---|
+| 7.6.0 | Works | Works | Not tested | Not tested |
+| 7.6.0 and 8.0.2 | Works through 8.0.2 | Opened by 8.0.2 | Opened by 8.0.2 | Loaded from 8.0.2 |
+| 8.0.2 | Works through 8.0.2 | Opened by 8.0.2 | Opened by 8.0.2 | Loaded from 8.0.2 |
+
+- On its first start, 8.0.2 copies the Google accounts of 7.x. Before that start, the backup failed
+  with "An unknown error occurred" and the process of 8.0.2 did not start. So the user must open
+  MicroG-RE once after the install. The cause is not known.
+- With only 8.0.2, the first two backups failed and the next two worked with the same cached token.
+  LINE did not call `clearToken`, so Google did not reject the token with a 401. The cause is not
+  known.
+- Not tested: no MicroG-RE installed, and a completed Google sign-in.
+
 ### Only the official MicroG-RE
 
-Any app can use the package name `app.revanced.android.gms`. The three MicroG-RE routes give that
+Any app can use a MicroG-RE package name. The three MicroG-RE routes give that
 app Google tokens (`fixgooglelogin`, `gmscoreauth`), and `fixlocationmaps` runs its code inside
 LINE's process. So all three use it only when `MicrogRe.isTrusted()` finds the certificate of the
 official release. That check uses `PackageManager.hasSigningCertificate` with SHA-256
 `0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7`, and falls back to the
 certificates from `getPackageInfo(…, GET_SIGNING_CERTIFICATES)`. The value is the same in
-releases 6.1.4, 7.0.0 and 7.5.0 of `MorpheApp/MicroG-RE`. Get it again with
+releases 6.1.4, 7.0.0, 7.5.0 and 8.0.1 of `MorpheApp/MicroG-RE`. Get it again with
 `apksigner verify --print-certs microg-<version>.apk`.
 
 - `gmscoreauth` gets every MicroG-RE value from `MicrogRe`: the package (picker `setPackage`, the
@@ -335,7 +365,7 @@ releases 6.1.4, 7.0.0 and 7.5.0 of `MorpheApp/MicroG-RE`. Get it again with
   applies after LINE closes, because the `<clinit>` sites and `LocationMaps` decide once per process.
 - ReVanced GmsCore (certificate `d732e405…ff3488`) never worked with `fixgooglelogin` or
   `gmscoreauth`: it answers only the `com.google.android.gms.*` actions, and these patches call the
-  `app.revanced.android.gms.*` actions of MicroG-RE. Checked on the 0.3.13.2 APK, not on a device.
+  actions that start with MicroG-RE's own package. Checked on the 0.3.13.2 APK, not on a device.
 
 ### Redirecting one GMS client without redirecting all of them
 
@@ -468,7 +498,7 @@ return-object v0
 ```
 
 The extension returns MicroG-RE's context via
-`createPackageContext("app.revanced.android.gms", CONTEXT_INCLUDE_CODE | CONTEXT_IGNORE_SECURITY)`,
+`createPackageContext(<MicroG-RE package>, CONTEXT_INCLUDE_CODE | CONTEXT_IGNORE_SECURITY)`,
 or `null` when MicroG-RE is absent — and then the branch falls into the original body and LINE keeps
 using Play Services. **So the patch is a no-op without MicroG-RE**, never a new failure.
 
@@ -530,7 +560,7 @@ with OpenFreeMap ones. That user must turn the patch off.
 | Renderer creator loader | `fo/p.c(Context, eo/d$a)` | Loads `…maps.internal.CreatorImpl` by name. |
 | Renderer preference enum | `eo/d$a` (`LEGACY`) | Left unpinned by the fingerprint on purpose. |
 | Anchors (stable) | `com.google.android.gms.maps_legacy_dynamite`, `…maps_core_dynamite`, `…maps_dynamite`, `Unable to load maps module, maps container context is null` | These belong to Google's bundled Maps client, not to LINE, so they survive LINE's obfuscation. |
-| MicroG-RE package | `app.revanced.android.gms` | Namespace stays `com.google.android.gms`. |
+| MicroG-RE package | `app.morphe.android.gms` (8.x), `app.revanced.android.gms` (7.x) | Namespace stays `com.google.android.gms`. |
 
 **Not yet device-confirmed.** Verified statically only: the fingerprint resolves against 26.14.0,
 the four injected instructions sit at index 0 with the branch bound to the original first

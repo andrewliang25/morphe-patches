@@ -156,13 +156,15 @@ atau dengan kode QR.
 ### LINE: masuk dengan Google, cadangan chat, dan peta memerlukan MicroG-RE resmi
 
 **Masalah:** *Restore Google login*, *Restore chat backup sign-in*, dan *Restore location maps*
-tidak berfungsi jika aplikasi lain memakai nama paket MicroG-RE (`app.revanced.android.gms`),
+tidak berfungsi jika aplikasi lain memakai nama paket MicroG-RE (`app.morphe.android.gms` untuk 8.0 ke atas,
+`app.revanced.android.gms` untuk 7.x),
 misalnya ReVanced GmsCore lama.
 
 **Penyebab:** Patch ini mengirim token Google ke MicroG-RE, dan peta menjalankan kodenya di dalam
 LINE. Jadi patch hanya memakainya jika sertifikat tanda tangannya sama dengan rilis resmi.
 
 **Solusi sementara:** pasang MicroG-RE dari [rilis resminya](https://github.com/MorpheApp/MicroG-RE/releases).
+Setelah dipasang, buka aplikasi itu sekali sebelum memakai LINE.
 Jika LINE mengatakan rilis resmi tidak tepercaya, matikan **Periksa sertifikat MicroG-RE** di
 **Andrew's Patch Setting**. Lakukan ini hanya jika rilis resmi sudah terpasang.
 

@@ -154,12 +154,12 @@ QR code
 ### LINE: การเข้าสู่ระบบ Google, การสำรองแชท และแผนที่ ต้องใช้ MicroG-RE ทางการ
 
 **ปัญหา:** *Restore Google login*, *Restore chat backup sign-in* และ *Restore location maps* จะไม่ทำงาน
-เมื่อแอปอื่นใช้ชื่อแพ็กเกจของ MicroG-RE (`app.revanced.android.gms`) เช่น ReVanced GmsCore รุ่นเก่า
+เมื่อแอปอื่นใช้ชื่อแพ็กเกจของ MicroG-RE (`app.morphe.android.gms` สำหรับ 8.0 ขึ้นไป, `app.revanced.android.gms` สำหรับ 7.x) เช่น ReVanced GmsCore รุ่นเก่า
 
 **สาเหตุ:** แพตช์เหล่านี้ส่งโทเค็นของ Google ไปให้ MicroG-RE และแผนที่จะรันโค้ดของมันใน LINE
 จึงใช้งานเฉพาะเมื่อใบรับรองการเซ็นตรงกับรุ่นทางการเท่านั้น
 
-**วิธีแก้ชั่วคราว:** ติดตั้ง MicroG-RE จาก[รุ่นทางการ](https://github.com/MorpheApp/MicroG-RE/releases)
+**วิธีแก้ชั่วคราว:** ติดตั้ง MicroG-RE จาก[รุ่นทางการ](https://github.com/MorpheApp/MicroG-RE/releases) หลังติดตั้ง ให้เปิดแอปนี้หนึ่งครั้งก่อนใช้ LINE
 ถ้า LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ ให้ปิด **ตรวจสอบใบรับรองของ MicroG-RE** ใน **Andrew's Patch Setting** ทำเช่นนี้เฉพาะเมื่อติดตั้งรุ่นทางการแล้วเท่านั้น
 
 ## 🙏 ขอขอบคุณ
