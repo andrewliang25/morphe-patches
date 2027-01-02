@@ -20,10 +20,3 @@ updates:
       # gradle-semantic-release-plugin supports semantic-release 24 and 25 only
       - dependency-name: "semantic-release"
         update-types: ["version-update:semver-major"]
-
-  - package-ecosystem: gradle
-    labels: []
-    directory: /
-    target-branch: dev
-    schedule:
-      interval: monthly
