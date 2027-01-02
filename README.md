@@ -18,7 +18,7 @@ These are [Morphe](https://github.com/MorpheApp) patches for [LINE](https://line
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
+> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -67,10 +67,10 @@ These are [Morphe](https://github.com/MorpheApp) patches for [LINE](https://line
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | Keeps messages that others unsend in 1:1 and group chats, with a red "Unsent" label next to the time. OpenChat is not covered. |  |
 | [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | The notification of a chat shows its last 8 messages, and in a group the sender of each one, under the picture of the group. LINE shows only the newest message. A sticker shows as a picture. The buttons of the notification stay. Calls and other notifications do not change. |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | Adds "Read by" to the long-press menu of a message in groups. It lists the members who read the message. |  |
-| [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | Makes "Continue with Google" work on a re-signed build, through MicroG-RE. Root Mount does not need it. |  |
+| [[Fix] Restore Google login via Morphe MicroG](#fix-restore-google-login-via-morphe-microg) | Makes "Continue with Google" work on a re-signed build, through Morphe MicroG. Root Mount does not need it. |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | Biometric login can be linked again on a re-signed build. A Root Mount install does not need this patch. |  |
-| [[Fix] Restore chat backup sign-in via MicroG-RE](#fix-restore-chat-backup-sign-in-via-microg-re) | Makes Google Drive chat backup and restore work on a re-signed build, through MicroG-RE. Root Mount does not need it. |  |
-| [[Fix] Restore location maps via MicroG-RE](#fix-restore-location-maps-via-microg-re) | Shows maps again on a re-signed build, with OpenFreeMap tiles. It needs MicroG-RE 7.0.0 or later. Root Mount does not need it. |  |
+| [[Fix] Restore chat backup sign-in via Morphe MicroG](#fix-restore-chat-backup-sign-in-via-morphe-microg) | Makes Google Drive chat backup and restore work on a re-signed build, through Morphe MicroG. Root Mount does not need it. |  |
+| [[Fix] Restore location maps via Morphe MicroG](#fix-restore-location-maps-via-morphe-microg) | Shows maps again on a re-signed build, with OpenFreeMap tiles. It needs Morphe MicroG 7.0.0 or later. Root Mount does not need it. |  |
 | [[Fix] Restore push notifications](#fix-restore-push-notifications) | When LINE is fully closed, push notifications work again on a re-signed build. LINE also gets its Firebase Remote Config again. A Root Mount install does not need this patch. |  |
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | Adds "Andrew's Patch Setting" to LINE Settings, below "Profile". There you can turn some patches on or off without patching again, and see the credits and licenses. |  |
 | [[General] Block analytics](#general-block-analytics) | Stops LINE from sending usage events to its analytics service, such as the screens you open and the buttons you tap. Crash reports are not changed. |  |
@@ -143,28 +143,29 @@ patches do not touch payment code, because that risks a ban.
 ([#256](https://github.com/andrewliang25/morphe-patches/issues/256)).
 
 **Why:** Google Play Services allows passkeys only for LINE's original signature. A patch cannot
-change this, and MicroG-RE does not help.
+change this, and Morphe MicroG does not help.
 
 **Workaround:** use a **Root Mount** install, or sign in with your phone number and password or a
 QR code.
 
-### LINE: Google sign-in, chat backup and maps need the official MicroG-RE
+### LINE: Google sign-in, chat backup and maps need the official Morphe MicroG
 
 **What:** *Restore Google login*, *Restore chat backup sign-in* and *Restore location maps* do
-nothing when another app uses MicroG-RE's package name (`app.revanced.android.gms`), for example
-the old ReVanced GmsCore.
+nothing when another app uses a Morphe MicroG package name (`app.morphe.android.gms` for 8.0 and later,
+`app.revanced.android.gms` for 7.x), for example the old ReVanced GmsCore.
 
-**Why:** These patches send Google tokens to MicroG-RE, and maps run its code inside LINE. So they
+**Why:** These patches send Google tokens to Morphe MicroG, and maps run its code inside LINE. So they
 use it only when its signing certificate is the one of the official release.
 
-**Workaround:** install MicroG-RE from its [official releases](https://github.com/MorpheApp/MicroG-RE/releases).
-If LINE says that the official release is not trusted, turn off **Check MicroG-RE certificate** in
+**Workaround:** install Morphe MicroG (named MicroG-RE before 8.0) from its [official releases](https://github.com/MorpheApp/morphe-microg/releases).
+Open it once before you use LINE.
+If LINE says that the official release is not trusted, turn off **Check Morphe MicroG certificate** in
 **Andrew's Patch Setting**. Do this only with the official release installed.
 
 ## 🙏 Special thanks
 
 - [@f870103](https://github.com/f870103) — lent a LINE account for tests, and found the redirect URL of the LINE Pay app.
-- [@uta-a](https://github.com/uta-a) — the Google login fix, the official MicroG-RE certificate check, some Agent i entries of "Hide Agent i buttons" and "Show who read messages" take their idea from [linimal](https://github.com/uta-a/linimal).
+- [@uta-a](https://github.com/uta-a) — the Google login fix, the official Morphe MicroG certificate check, some Agent i entries of "Hide Agent i buttons" and "Show who read messages" take their idea from [linimal](https://github.com/uta-a/linimal).
 - [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages in notifications" is adapted from [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0).
 
 ## ⭐ Star history

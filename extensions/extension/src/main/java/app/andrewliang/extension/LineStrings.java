@@ -8,7 +8,7 @@ import java.util.Map;
 
 /**
  * The Japanese, Traditional Chinese, Thai and Indonesian text of {@link LineSettingsScreen} and of
- * the {@link MicrogRe} messages, keyed by the English text. The settings words follow LINE's own
+ * the {@link MorpheMicrog} messages, keyed by the English text. The settings words follow LINE's own
  * ja, zh-rTW, th and in strings.
  *
  * <p>The language is the locale of the Activity. LINE applies its own Language setting to that
@@ -57,17 +57,17 @@ final class LineStrings {
                 "ไม่มีแพตช์ในบิลด์นี้ที่มีสวิตช์",
                 "Tidak ada patch di build ini yang punya sakelar.");
 
-        put(MicrogRe.NOT_INSTALLED,
-                "MicroG-RE がインストールされていません。",
-                "尚未安裝 MicroG-RE。",
-                "ยังไม่ได้ติดตั้ง MicroG-RE",
-                "MicroG-RE belum terpasang.");
+        put(MorpheMicrog.NOT_INSTALLED,
+                "Morphe MicroG がインストールされていません。",
+                "尚未安裝 Morphe MicroG。",
+                "ยังไม่ได้ติดตั้ง Morphe MicroG",
+                "Morphe MicroG belum terpasang.");
 
-        put(MicrogRe.NOT_TRUSTED,
-                "この MicroG-RE は信頼できません。GitHub から公式リリースをインストールしてください。",
-                "無法信任這個 MicroG-RE。請從 GitHub 安裝官方版本。",
-                "MicroG-RE นี้ไม่น่าเชื่อถือ ติดตั้งรุ่นทางการจาก GitHub",
-                "MicroG-RE ini tidak tepercaya. Pasang rilis resminya dari GitHub.");
+        put(MorpheMicrog.NOT_TRUSTED,
+                "この Morphe MicroG は信頼できません。GitHub から公式リリースをインストールしてください。",
+                "無法信任這個 Morphe MicroG。請從 GitHub 安裝官方版本。",
+                "Morphe MicroG นี้ไม่น่าเชื่อถือ ติดตั้งรุ่นทางการจาก GitHub",
+                "Morphe MicroG ini tidak tepercaya. Pasang rilis resminya dari GitHub.");
 
         put("Chats", "トーク", "聊天",
                 "แชท",
@@ -241,19 +241,19 @@ final class LineStrings {
                 "หยุดไม่ให้ LINE ส่งข้อมูลการใช้งาน เช่น หน้าจอที่คุณเปิดและปุ่มที่คุณแตะ",
                 "Mencegah LINE mengirim data penggunaan, seperti layar yang Anda buka dan tombol yang Anda ketuk.");
 
-        put("Open LINE again to apply your MicroG-RE change.",
-                "LINE をもう一度開くと、MicroG-RE の変更が反映されます。",
-                "重新開啟 LINE 後，MicroG-RE 的變更才會生效。",
-                "เปิด LINE อีกครั้งเพื่อใช้การเปลี่ยนแปลง MicroG-RE",
-                "Buka LINE lagi untuk menerapkan perubahan MicroG-RE.");
-        put("Check MicroG-RE certificate", "MicroG-RE の証明書を確認", "檢查 MicroG-RE 憑證",
-                "ตรวจสอบใบรับรองของ MicroG-RE",
-                "Periksa sertifikat MicroG-RE");
-        put("Uses MicroG-RE only when it is the official release. Turn this off only if LINE says that the official release is not trusted.",
-                "公式リリースの MicroG-RE だけを使います。公式リリースが信頼できないと表示されるときだけ、オフにしてください。",
-                "只在 MicroG-RE 是官方版本時使用。只有在 LINE 顯示官方版本無法信任時，才關閉這個選項。",
-                "ใช้ MicroG-RE เฉพาะเมื่อเป็นรุ่นทางการ ปิดตัวเลือกนี้เฉพาะเมื่อ LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ",
-                "Hanya memakai MicroG-RE jika itu rilis resmi. Matikan ini hanya jika LINE mengatakan rilis resmi tidak tepercaya.");
+        put("Open LINE again to apply your Morphe MicroG change.",
+                "LINE をもう一度開くと、Morphe MicroG の変更が反映されます。",
+                "重新開啟 LINE 後，Morphe MicroG 的變更才會生效。",
+                "เปิด LINE อีกครั้งเพื่อใช้การเปลี่ยนแปลง Morphe MicroG",
+                "Buka LINE lagi untuk menerapkan perubahan Morphe MicroG.");
+        put("Check Morphe MicroG certificate", "Morphe MicroG の証明書を確認", "檢查 Morphe MicroG 憑證",
+                "ตรวจสอบใบรับรองของ Morphe MicroG",
+                "Periksa sertifikat Morphe MicroG");
+        put("Uses Morphe MicroG only when it is the official release. Turn this off only if LINE says that the official release is not trusted.",
+                "公式リリースの Morphe MicroG だけを使います。公式リリースが信頼できないと表示されるときだけ、オフにしてください。",
+                "只在 Morphe MicroG 是官方版本時使用。只有在 LINE 顯示官方版本無法信任時，才關閉這個選項。",
+                "ใช้ Morphe MicroG เฉพาะเมื่อเป็นรุ่นทางการ ปิดตัวเลือกนี้เฉพาะเมื่อ LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ",
+                "Hanya memakai Morphe MicroG jika itu rilis resmi. Matikan ini hanya jika LINE mengatakan rilis resmi tidak tepercaya.");
 
         put("Calls", "通話", "通話",
                 "โทร",

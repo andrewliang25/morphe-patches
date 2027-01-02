@@ -1,3 +1,10 @@
+## [5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/compare/v5.1.0...v5.1.1-dev.1) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* **LINE:** rename MicroG-RE to Morphe MicroG ([4ddea2a](https://github.com/andrewliang25/morphe-patches/commit/4ddea2acf360bb86b618eb8d0ffa14685f2fdd87))
+* **LINE:** support MicroG 8.0 and later ([430165d](https://github.com/andrewliang25/morphe-patches/commit/430165d0c9c4d18032d5f2c07a7247efce85068d)), closes [#310](https://github.com/andrewliang25/morphe-patches/issues/310) [#314](https://github.com/andrewliang25/morphe-patches/issues/314)
+
 ## [5.1.0](https://github.com/andrewliang25/morphe-patches/compare/v5.0.0...v5.1.0) (2026-12-24)
 
 ### ✨ New Features

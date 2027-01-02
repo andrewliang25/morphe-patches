@@ -21,7 +21,7 @@ Morphe Manager 套用，產生修改過的 APK。
 修補程式的說明由程式自動產生並翻譯。修補程式的名稱維持英文。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;共 47 個修補
+> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 47 個修補
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 個修補</summary>
 <br>
@@ -70,10 +70,10 @@ Morphe Manager 套用，產生修改過的 APK。
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | 保留他人在 1對1 與群組聊天中收回的訊息，並在時間旁顯示紅色「已收回」標籤。不含 OpenChat。 |  |
 | [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | 聊天室的通知會顯示最近 8 則訊息，群組中也會在群組頭貼下方顯示每則訊息的傳送者。LINE 原本只顯示最新一則。貼圖會顯示為圖片。通知上的按鈕會保留。通話與其他通知不變。 |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | 在群組訊息的長按選單中新增「已讀者」，列出已讀該訊息的成員。 |  |
-| [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | 在重新簽署的版本上，透過 MicroG-RE 讓「使用 Google 繼續」可用。Root Mount 不需要此修補。 |  |
+| [[Fix] Restore Google login via Morphe MicroG](#fix-restore-google-login-via-morphe-microg) | 在重新簽署的版本上，透過 Morphe MicroG 讓「使用 Google 繼續」可用。Root Mount 不需要此修補。 |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | 在重新簽署的版本上，可再次綁定生物辨識登入。Root Mount 安裝不需要此修補。 |  |
-| [[Fix] Restore chat backup sign-in via MicroG-RE](#fix-restore-chat-backup-sign-in-via-microg-re) | 在重新簽署的版本上，透過 MicroG-RE 讓 Google 雲端硬碟聊天備份與還原可用。Root Mount 不需要此修補。 |  |
-| [[Fix] Restore location maps via MicroG-RE](#fix-restore-location-maps-via-microg-re) | 在重新簽署的版本上，以 OpenFreeMap 圖磚重新顯示地圖。需要 MicroG-RE 7.0.0 或更新版本。Root Mount 不需要此修補。 |  |
+| [[Fix] Restore chat backup sign-in via Morphe MicroG](#fix-restore-chat-backup-sign-in-via-morphe-microg) | 在重新簽署的版本上，透過 Morphe MicroG 讓 Google 雲端硬碟聊天備份與還原可用。Root Mount 不需要此修補。 |  |
+| [[Fix] Restore location maps via Morphe MicroG](#fix-restore-location-maps-via-morphe-microg) | 在重新簽署的版本上，以 OpenFreeMap 圖磚重新顯示地圖。需要 Morphe MicroG 7.0.0 或更新版本。Root Mount 不需要此修補。 |  |
 | [[Fix] Restore push notifications](#fix-restore-push-notifications) | LINE 完全關閉時，在重新簽署的版本上推播通知會再次運作，LINE 也能重新取得 Firebase Remote Config。Root Mount 安裝不需要此修補。 |  |
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | 在 LINE「設定」中、「個人檔案」下方新增「Andrew's Patch Setting」。你可以在此開關部分修補，無需重新修補，也能查看感謝名單與授權。 |  |
 | [[General] Block analytics](#general-block-analytics) | 阻止 LINE 向分析服務傳送使用事件，例如你開啟的畫面與點擊的按鈕。當機報告不變。 |  |
@@ -141,24 +141,24 @@ Morphe Manager 套用，產生修改過的 APK。
 **狀況：**在套用修補程式的（Standard）版本上，無法用通行金鑰登入，也無法建立通行金鑰
 （[#256](https://github.com/andrewliang25/morphe-patches/issues/256)）。
 
-**原因：**Google Play 服務只允許 LINE 原本的簽署使用通行金鑰。修補程式無法改變這一點，MicroG-RE 也沒有幫助。
+**原因：**Google Play 服務只允許 LINE 原本的簽署使用通行金鑰。修補程式無法改變這一點，Morphe MicroG 也沒有幫助。
 
 **替代方法：**改用 **Root Mount** 安裝，或用電話號碼和密碼、QR 碼登入。
 
-### LINE：Google 登入、聊天備份和地圖需要官方的 MicroG-RE
+### LINE：Google 登入、聊天備份和地圖需要官方的 Morphe MicroG
 
-**狀況：**如果其他應用程式使用 MicroG-RE 的套件名稱（`app.revanced.android.gms`），例如舊的 ReVanced GmsCore，
+**狀況：**如果其他應用程式使用 Morphe MicroG 的套件名稱（8.0 以上是 `app.morphe.android.gms`，7.x 是 `app.revanced.android.gms`），例如舊的 ReVanced GmsCore，
 「Restore Google login」、「Restore chat backup sign-in」和「Restore location maps」不會有作用。
 
-**原因：**這些修補程式會把 Google 權杖送給 MicroG-RE，地圖也會在 LINE 裡執行它的程式碼。所以只有簽署憑證和官方版本相同時才會使用它。
+**原因：**這些修補程式會把 Google 權杖送給 Morphe MicroG，地圖也會在 LINE 裡執行它的程式碼。所以只有簽署憑證和官方版本相同時才會使用它。
 
-**替代方法：**從 MicroG-RE 的[官方版本](https://github.com/MorpheApp/MicroG-RE/releases)安裝。
-如果 LINE 顯示官方版本無法信任，請在 **Andrew's Patch Setting** 中關閉 **檢查 MicroG-RE 憑證**。請只在已安裝官方版本時這樣做。
+**替代方法：**從 Morphe MicroG（8.0 之前名為 MicroG-RE）的[官方版本](https://github.com/MorpheApp/morphe-microg/releases)安裝。安裝後請先開啟一次，再使用 LINE。
+如果 LINE 顯示官方版本無法信任，請在 **Andrew's Patch Setting** 中關閉 **檢查 Morphe MicroG 憑證**。請只在已安裝官方版本時這樣做。
 
 ## 🙏 特別感謝
 
 - [@f870103](https://github.com/f870103) — 借出 LINE 帳號供測試，並找到 LINE Pay 應用程式的轉址網址。
-- [@uta-a](https://github.com/uta-a) — Google 登入修正、官方 MicroG-RE 憑證檢查、「Hide Agent i buttons」中部分 Agent i 項目，以及「Show who read messages」的構想來自 [linimal](https://github.com/uta-a/linimal)。
+- [@uta-a](https://github.com/uta-a) — Google 登入修正、官方 Morphe MicroG 憑證檢查、「Hide Agent i buttons」中部分 Agent i 項目，以及「Show who read messages」的構想來自 [linimal](https://github.com/uta-a/linimal)。
 - [@Sidepeekapp](https://github.com/Sidepeekapp) — 「Show recent messages in notifications」改寫自 [Sidepeek](https://github.com/Sidepeekapp/Sidepeek)（GPL-3.0）。
 
 ## ⭐ Star 歷史

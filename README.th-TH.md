@@ -21,7 +21,7 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 คำอธิบายแพตช์สร้างและแปลโดยอัตโนมัติ ชื่อแพตช์ยังเป็นภาษาอังกฤษ
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 47 แพตช์
+> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 47 แพตช์
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 แพตช์</summary>
 <br>
@@ -70,10 +70,10 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | เก็บข้อความที่คนอื่นยกเลิกการส่งในแชท 1:1 และแชทกลุ่ม พร้อมป้ายสีแดง "ยกเลิกการส่ง" ข้างเวลา ไม่รวม OpenChat |  |
 | [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | การแจ้งเตือนของแชทจะแสดงข้อความล่าสุด 8 ข้อความ และในกลุ่มจะแสดงผู้ส่งของแต่ละข้อความใต้รูปของกลุ่ม ปกติ LINE แสดงเฉพาะข้อความใหม่ที่สุด สติกเกอร์จะแสดงเป็นรูปภาพ ปุ่มในการแจ้งเตือนยังคงอยู่ การโทรและการแจ้งเตือนอื่นไม่เปลี่ยนแปลง |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | เพิ่ม "อ่านโดย" ในเมนูกดค้างของข้อความในกลุ่ม แสดงรายชื่อสมาชิกที่อ่านข้อความนั้น |  |
-| [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | ทำให้ "ดำเนินการต่อด้วย Google" ใช้ได้บนบิลด์ที่เซ็นชื่อใหม่ ผ่าน MicroG-RE ไม่จำเป็นสำหรับ Root Mount |  |
+| [[Fix] Restore Google login via Morphe MicroG](#fix-restore-google-login-via-morphe-microg) | ทำให้ "ดำเนินการต่อด้วย Google" ใช้ได้บนบิลด์ที่เซ็นชื่อใหม่ ผ่าน Morphe MicroG ไม่จำเป็นสำหรับ Root Mount |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | เชื่อมการเข้าสู่ระบบด้วยไบโอเมตริกซ์ได้อีกครั้งบนบิลด์ที่เซ็นชื่อใหม่ การติดตั้งแบบ Root Mount ไม่ต้องใช้แพตช์นี้ |  |
-| [[Fix] Restore chat backup sign-in via MicroG-RE](#fix-restore-chat-backup-sign-in-via-microg-re) | ทำให้การสำรองและกู้คืนแชทบน Google Drive ใช้ได้บนบิลด์ที่เซ็นชื่อใหม่ ผ่าน MicroG-RE ไม่จำเป็นสำหรับ Root Mount |  |
-| [[Fix] Restore location maps via MicroG-RE](#fix-restore-location-maps-via-microg-re) | แสดงแผนที่อีกครั้งบนบิลด์ที่เซ็นชื่อใหม่ ด้วยแผนที่ OpenFreeMap ต้องใช้ MicroG-RE 7.0.0 ขึ้นไป ไม่จำเป็นสำหรับ Root Mount |  |
+| [[Fix] Restore chat backup sign-in via Morphe MicroG](#fix-restore-chat-backup-sign-in-via-morphe-microg) | ทำให้การสำรองและกู้คืนแชทบน Google Drive ใช้ได้บนบิลด์ที่เซ็นชื่อใหม่ ผ่าน Morphe MicroG ไม่จำเป็นสำหรับ Root Mount |  |
+| [[Fix] Restore location maps via Morphe MicroG](#fix-restore-location-maps-via-morphe-microg) | แสดงแผนที่อีกครั้งบนบิลด์ที่เซ็นชื่อใหม่ ด้วยแผนที่ OpenFreeMap ต้องใช้ Morphe MicroG 7.0.0 ขึ้นไป ไม่จำเป็นสำหรับ Root Mount |  |
 | [[Fix] Restore push notifications](#fix-restore-push-notifications) | เมื่อปิด LINE สนิท การแจ้งเตือนแบบพุชจะกลับมาทำงานบนบิลด์ที่เซ็นชื่อใหม่ และ LINE จะได้รับ Firebase Remote Config อีกครั้ง การติดตั้งแบบ Root Mount ไม่ต้องใช้แพตช์นี้ |  |
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | เพิ่ม "Andrew's Patch Setting" ในการตั้งค่า LINE ใต้ "โปรไฟล์" ที่นี่คุณเปิดหรือปิดบางแพตช์ได้โดยไม่ต้องแพตช์ใหม่ และดูเครดิตกับสัญญาอนุญาต |  |
 | [[General] Block analytics](#general-block-analytics) | หยุด LINE ไม่ให้ส่งเหตุการณ์การใช้งาน เช่น หน้าจอที่คุณเปิดและปุ่มที่คุณแตะ ไปยังบริการวิเคราะห์ รายงานข้อขัดข้องไม่เปลี่ยนแปลง |  |
@@ -146,26 +146,26 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 ([#256](https://github.com/andrewliang25/morphe-patches/issues/256))
 
 **สาเหตุ:** บริการ Google Play อนุญาต passkey เฉพาะลายเซ็นดั้งเดิมของ LINE เท่านั้น แพตช์เปลี่ยนส่วนนี้ไม่ได้
-และ MicroG-RE ก็ช่วยไม่ได้
+และ Morphe MicroG ก็ช่วยไม่ได้
 
 **วิธีแก้ชั่วคราว:** ติดตั้งแบบ **Root Mount** หรือเข้าสู่ระบบด้วยหมายเลขโทรศัพท์และรหัสผ่าน หรือด้วย
 QR code
 
-### LINE: การเข้าสู่ระบบ Google, การสำรองแชท และแผนที่ ต้องใช้ MicroG-RE ทางการ
+### LINE: การเข้าสู่ระบบ Google, การสำรองแชท และแผนที่ ต้องใช้ Morphe MicroG ทางการ
 
 **ปัญหา:** *Restore Google login*, *Restore chat backup sign-in* และ *Restore location maps* จะไม่ทำงาน
-เมื่อแอปอื่นใช้ชื่อแพ็กเกจของ MicroG-RE (`app.revanced.android.gms`) เช่น ReVanced GmsCore รุ่นเก่า
+เมื่อแอปอื่นใช้ชื่อแพ็กเกจของ Morphe MicroG (`app.morphe.android.gms` สำหรับ 8.0 ขึ้นไป, `app.revanced.android.gms` สำหรับ 7.x) เช่น ReVanced GmsCore รุ่นเก่า
 
-**สาเหตุ:** แพตช์เหล่านี้ส่งโทเค็นของ Google ไปให้ MicroG-RE และแผนที่จะรันโค้ดของมันใน LINE
+**สาเหตุ:** แพตช์เหล่านี้ส่งโทเค็นของ Google ไปให้ Morphe MicroG และแผนที่จะรันโค้ดของมันใน LINE
 จึงใช้งานเฉพาะเมื่อใบรับรองการเซ็นตรงกับรุ่นทางการเท่านั้น
 
-**วิธีแก้ชั่วคราว:** ติดตั้ง MicroG-RE จาก[รุ่นทางการ](https://github.com/MorpheApp/MicroG-RE/releases)
-ถ้า LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ ให้ปิด **ตรวจสอบใบรับรองของ MicroG-RE** ใน **Andrew's Patch Setting** ทำเช่นนี้เฉพาะเมื่อติดตั้งรุ่นทางการแล้วเท่านั้น
+**วิธีแก้ชั่วคราว:** ติดตั้ง Morphe MicroG (ก่อน 8.0 ใช้ชื่อ MicroG-RE) จาก[รุ่นทางการ](https://github.com/MorpheApp/morphe-microg/releases) หลังติดตั้ง ให้เปิดแอปนี้หนึ่งครั้งก่อนใช้ LINE
+ถ้า LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ ให้ปิด **ตรวจสอบใบรับรองของ Morphe MicroG** ใน **Andrew's Patch Setting** ทำเช่นนี้เฉพาะเมื่อติดตั้งรุ่นทางการแล้วเท่านั้น
 
 ## 🙏 ขอขอบคุณ
 
 - [@f870103](https://github.com/f870103) — ให้ยืมบัญชี LINE สำหรับทดสอบ และค้นพบ URL สำหรับเปลี่ยนเส้นทางไปยังแอป LINE Pay
-- [@uta-a](https://github.com/uta-a) — การแก้ไขการเข้าสู่ระบบด้วย Google, การตรวจใบรับรองของ MicroG-RE ทางการ, รายการ Agent i บางส่วนของ "Hide Agent i buttons" และ "Show who read messages" ได้แนวคิดมาจาก [linimal](https://github.com/uta-a/linimal)
+- [@uta-a](https://github.com/uta-a) — การแก้ไขการเข้าสู่ระบบด้วย Google, การตรวจใบรับรองของ Morphe MicroG ทางการ, รายการ Agent i บางส่วนของ "Hide Agent i buttons" และ "Show who read messages" ได้แนวคิดมาจาก [linimal](https://github.com/uta-a/linimal)
 - [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages in notifications" ดัดแปลงจาก [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0)
 
 ## ⭐ ประวัติการติดดาว

@@ -1,7 +1,7 @@
 package app.andrewliang.patches.line.fixgooglelogin
 
 import app.andrewliang.patches.line.gmscoreauth.gmsCoreAuthManifestPatch
-import app.andrewliang.patches.line.gmscoreauth.microgReCertSwitchPatch
+import app.andrewliang.patches.line.gmscoreauth.morpheMicrogCertSwitchPatch
 import app.andrewliang.patches.shared.Constants.COMPATIBILITY_LINE
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
@@ -28,7 +28,7 @@ private const val STRING = "Ljava/lang/String;"
 
 /**
  * Restores "Continue with Google" (log in, re-verify, restore an account) on a re-signed build,
- * through MicroG-RE.
+ * through Morphe MicroG.
  *
  * On Android 14 and later, androidx.credentials sends the Google ID token request to the system
  * Credential Manager, and Play Services checks LINE's real certificate in its own process. No value
@@ -37,21 +37,21 @@ private const val STRING = "Ljava/lang/String;"
  *
  * 1. picks that provider instead of the system Credential Manager,
  * 2. makes the provider use its Identity Sign-In client instead of the newer Identity Credentials API,
- * 3. binds that one Sign-In connection to MicroG-RE, which reports LINE's original certificate (the
+ * 3. binds that one Sign-In connection to Morphe MicroG, which reports LINE's original certificate (the
  *    manifest entry that the backup patch adds).
  *
- * Passkeys, passwords and every other Play Services client stay unchanged. Without MicroG-RE every
+ * Passkeys, passwords and every other Play Services client stay unchanged. Without Morphe MicroG every
  * hook returns LINE's original value.
  */
 @Suppress("unused")
 val fixGoogleLoginPatch = bytecodePatch(
-    name = "[Fix] Restore Google login via MicroG-RE",
-    description = "Makes \"Continue with Google\" work on a re-signed build, through MicroG-RE. " +
+    name = "[Fix] Restore Google login via Morphe MicroG",
+    description = "Makes \"Continue with Google\" work on a re-signed build, through Morphe MicroG. " +
         "Root Mount does not need it.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LINE)
-    dependsOn(gmsCoreAuthManifestPatch, microgReCertSwitchPatch)
+    dependsOn(gmsCoreAuthManifestPatch, morpheMicrogCertSwitchPatch)
     extendWith("extensions/extension.mpe")
 
     execute {

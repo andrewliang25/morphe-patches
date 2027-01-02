@@ -21,7 +21,7 @@ Morphe Manager untuk membuat APK yang dimodifikasi.
 Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam bahasa Inggris.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;Total 47 patch
+> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 47 patch
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 patch</summary>
 <br>
@@ -70,10 +70,10 @@ Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | Menyimpan pesan yang dibatalkan orang lain di obrolan 1:1 dan grup, dengan label merah "Dibatalkan" di samping waktu. OpenChat tidak tercakup. |  |
 | [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | Pemberitahuan obrolan menampilkan 8 pesan terakhir, dan di grup juga pengirim setiap pesan, di bawah gambar grup. LINE hanya menampilkan pesan terbaru. Stiker ditampilkan sebagai gambar. Tombol pada pemberitahuan tetap ada. Panggilan dan pemberitahuan lain tidak berubah. |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | Menambahkan "Dibaca oleh" ke menu tekan lama pada pesan di grup. Menu itu mencantumkan anggota yang membaca pesan. |  |
-| [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | Membuat "Lanjutkan dengan Google" berfungsi di build yang ditandatangani ulang, melalui MicroG-RE. Root Mount tidak memerlukannya. |  |
+| [[Fix] Restore Google login via Morphe MicroG](#fix-restore-google-login-via-morphe-microg) | Membuat "Lanjutkan dengan Google" berfungsi di build yang ditandatangani ulang, melalui Morphe MicroG. Root Mount tidak memerlukannya. |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | Login biometrik dapat ditautkan lagi di build yang ditandatangani ulang. Instalasi Root Mount tidak memerlukan patch ini. |  |
-| [[Fix] Restore chat backup sign-in via MicroG-RE](#fix-restore-chat-backup-sign-in-via-microg-re) | Membuat pencadangan dan pemulihan obrolan Google Drive berfungsi di build yang ditandatangani ulang, melalui MicroG-RE. Root Mount tidak memerlukannya. |  |
-| [[Fix] Restore location maps via MicroG-RE](#fix-restore-location-maps-via-microg-re) | Menampilkan peta lagi di build yang ditandatangani ulang, dengan ubin OpenFreeMap. Memerlukan MicroG-RE 7.0.0 atau lebih baru. Root Mount tidak memerlukannya. |  |
+| [[Fix] Restore chat backup sign-in via Morphe MicroG](#fix-restore-chat-backup-sign-in-via-morphe-microg) | Membuat pencadangan dan pemulihan obrolan Google Drive berfungsi di build yang ditandatangani ulang, melalui Morphe MicroG. Root Mount tidak memerlukannya. |  |
+| [[Fix] Restore location maps via Morphe MicroG](#fix-restore-location-maps-via-morphe-microg) | Menampilkan peta lagi di build yang ditandatangani ulang, dengan ubin OpenFreeMap. Memerlukan Morphe MicroG 7.0.0 atau lebih baru. Root Mount tidak memerlukannya. |  |
 | [[Fix] Restore push notifications](#fix-restore-push-notifications) | Saat LINE ditutup sepenuhnya, notifikasi push berfungsi lagi di build yang ditandatangani ulang. LINE juga mendapat Firebase Remote Config lagi. Instalasi Root Mount tidak memerlukan patch ini. |  |
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | Menambahkan "Andrew's Patch Setting" ke Pengaturan LINE, di bawah "Profil". Di sana Anda dapat menyalakan atau mematikan beberapa patch tanpa patch ulang, serta melihat kredit dan lisensi. |  |
 | [[General] Block analytics](#general-block-analytics) | Menghentikan LINE mengirim peristiwa penggunaan ke layanan analitik, seperti layar yang Anda buka dan tombol yang Anda ketuk. Laporan crash tidak berubah. |  |
@@ -148,28 +148,30 @@ diblokir.
 passkey ([#256](https://github.com/andrewliang25/morphe-patches/issues/256)).
 
 **Penyebab:** Layanan Google Play hanya mengizinkan passkey untuk tanda tangan asli LINE. Patch tidak
-bisa mengubah ini, dan MicroG-RE tidak membantu.
+bisa mengubah ini, dan Morphe MicroG tidak membantu.
 
 **Solusi sementara:** pasang dengan **Root Mount**, atau masuk dengan nomor telepon dan kata sandi,
 atau dengan kode QR.
 
-### LINE: masuk dengan Google, cadangan chat, dan peta memerlukan MicroG-RE resmi
+### LINE: masuk dengan Google, cadangan chat, dan peta memerlukan Morphe MicroG resmi
 
 **Masalah:** *Restore Google login*, *Restore chat backup sign-in*, dan *Restore location maps*
-tidak berfungsi jika aplikasi lain memakai nama paket MicroG-RE (`app.revanced.android.gms`),
+tidak berfungsi jika aplikasi lain memakai nama paket Morphe MicroG (`app.morphe.android.gms` untuk 8.0 ke atas,
+`app.revanced.android.gms` untuk 7.x),
 misalnya ReVanced GmsCore lama.
 
-**Penyebab:** Patch ini mengirim token Google ke MicroG-RE, dan peta menjalankan kodenya di dalam
+**Penyebab:** Patch ini mengirim token Google ke Morphe MicroG, dan peta menjalankan kodenya di dalam
 LINE. Jadi patch hanya memakainya jika sertifikat tanda tangannya sama dengan rilis resmi.
 
-**Solusi sementara:** pasang MicroG-RE dari [rilis resminya](https://github.com/MorpheApp/MicroG-RE/releases).
-Jika LINE mengatakan rilis resmi tidak tepercaya, matikan **Periksa sertifikat MicroG-RE** di
+**Solusi sementara:** pasang Morphe MicroG (bernama MicroG-RE sebelum 8.0) dari [rilis resminya](https://github.com/MorpheApp/morphe-microg/releases).
+Setelah dipasang, buka aplikasi itu sekali sebelum memakai LINE.
+Jika LINE mengatakan rilis resmi tidak tepercaya, matikan **Periksa sertifikat Morphe MicroG** di
 **Andrew's Patch Setting**. Lakukan ini hanya jika rilis resmi sudah terpasang.
 
 ## 🙏 Terima kasih
 
 - [@f870103](https://github.com/f870103) — meminjamkan akun LINE untuk pengujian, dan menemukan URL pengalihan aplikasi LINE Pay.
-- [@uta-a](https://github.com/uta-a) — perbaikan login Google, pemeriksaan sertifikat MicroG-RE resmi, beberapa entri Agent i di "Hide Agent i buttons", dan "Show who read messages" mengambil ide dari [linimal](https://github.com/uta-a/linimal).
+- [@uta-a](https://github.com/uta-a) — perbaikan login Google, pemeriksaan sertifikat Morphe MicroG resmi, beberapa entri Agent i di "Hide Agent i buttons", dan "Show who read messages" mengambil ide dari [linimal](https://github.com/uta-a/linimal).
 - [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages in notifications" diadaptasi dari [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0).
 
 ## ⭐ Riwayat bintang
