@@ -112,19 +112,19 @@ own process for the first-party FIDO2 flow (the biometric device link). Every ca
 asks `Fido2.getApiClient(Context, true)`, which gives LINE's own `LineFidoApiClient`. The Credential
 Manager passkey path does not run that code.
 
-MicroG-RE does not help either, so do not send passkey calls to it. Its release notes list passkey
-support from 7.1.0 (MicroG-RE PR #230), but its FIDO code makes the same asset-links check as Play
+Morphe MicroG does not help either, so do not send passkey calls to it. Its release notes list passkey
+support from 7.1.0 (Morphe MicroG PR #230), but its FIDO code makes the same asset-links check as Play
 Services. `RequestHandling.kt` (`getAllFacetIdCandidates`) reads the caller's real installed
 certificate with `PackageManager.getSignatures`, and `checkIsValid` then compares it with
-`line.me/.well-known/assetlinks.json`. A re-signed LINE fails there. MicroG-RE's signature spoofing
+`line.me/.well-known/assetlinks.json`. A re-signed LINE fails there. Morphe MicroG's signature spoofing
 (the `SPOOFED_PACKAGE_SIGNATURE` manifest metadata, `PackageSpoofUtils`) applies only to
 `PackageUtils.firstSignatureDigest`, which the GMS API calls use. The FIDO check does not use it. This
 is by design. If an app can claim another certificate, any app can use your `line.me` passkey.
-The routes through MicroG-RE (`fixgooglelogin`, `gmscoreauth`) work because MicroG-RE skips a check
+The routes through Morphe MicroG (`fixgooglelogin`, `gmscoreauth`) work because Morphe MicroG skips a check
 that Play Services makes. For passkeys it makes the same check, so it gives nothing that Play
-Services does not. Checked against the MicroG-RE source (2026-11-24), not on a device.
+Services does not. Checked against the Morphe MicroG source (2026-11-24), not on a device.
 
-MicroG-RE also cannot give LINE the passkeys that Google syncs. It keeps passkeys only on the
+Morphe MicroG also cannot give LINE the passkeys that Google syncs. It keeps passkeys only on the
 phone. `ScreenLockCredentialStore` makes each private key in the AndroidKeyStore, and that key
 cannot leave the phone. The credential ID goes into the local `fido.db` database
 (`Database.insertKnownRegistration`). For a sign-in, `PasswordAndPasskeyService` lists only the
@@ -134,17 +134,17 @@ cannot leave the phone. The credential ID goes into the local `fido.db` database
 The `folsom` code (`KeyRetrievalService`, `LocalKeyManager`) does reach Google for the
 `gpm_passkeys` security domain. But it only gets the Google Password Manager encryption key for the
 app that asks for it. It does not download or use synced passkeys, and it gives none to other apps.
-So a signature-spoofing fork of MicroG-RE can only make new passkeys that stay on one phone. Checked
-against the MicroG-RE source (commit `ab96213`, 2026-11-21), not on a device.
+So a signature-spoofing fork of Morphe MicroG can only make new passkeys that stay on one phone. Checked
+against the Morphe MicroG source (commit `ab96213`, 2026-11-21), not on a device.
 
-Google Password Manager is part of Play Services, not a service that MicroG-RE can call. To use
-synced passkeys, MicroG-RE must rebuild passkey sync itself, and it has no sync code today.
+Google Password Manager is part of Play Services, not a service that Morphe MicroG can call. To use
+synced passkeys, Morphe MicroG must rebuild passkey sync itself, and it has no sync code today.
 Chromium contains the Chrome desktop client for synced passkeys, so a rebuild has a public model.
 
 A rebuild is still a large job. Google can change or block its servers at any time. Chrome desktop
 also seems to enroll each device with a Google server (the "enclave") with the Google Password
 Manager PIN. This is from memory and not read in the Chromium source. A rebuild also does not fix
-a re-signed LINE, because MicroG-RE must still make the asset-links check above. Not investigated
+a re-signed LINE, because Morphe MicroG must still make the asset-links check above. Not investigated
 further (2026-11-24).
 
 Workarounds: sign in with phone number and password, or with the QR code from a signed-in device.
@@ -193,7 +193,7 @@ belongs to before touching anything — conflating them cost a round of wrong co
 | LINE code | `jl0.t.a(...)` → `kl0.i` (`TYPE_GOOGLE_ID_TOKEN_CREDENTIAL`) | `ix4.a0.b(Context, Object)` |
 | Mechanism | `androidx.credentials.CredentialManager` | `AccountPicker.newChooseAccountIntent` + `GoogleAuthUtil` |
 | Who chooses the provider | **the system** (framework enumerates registered credential providers) | **LINE**, via a hardcoded `setPackage` |
-| Patchable | **Yes** — `fixgooglelogin`, MicroG-RE sign-in screen device-confirmed 2026-11-14 | **Yes** — `gmscoreauth`, device-confirmed working 2026-08-12 |
+| Patchable | **Yes** — `fixgooglelogin`, Morphe MicroG sign-in screen device-confirmed 2026-11-14 | **Yes** — `gmscoreauth`, device-confirmed working 2026-08-12 |
 
 Both fail on a re-signed build for the same underlying reason: an Android OAuth client is keyed to
 **(package name, signing certificate)**, so re-signing means no client matches and Google refuses
@@ -207,7 +207,7 @@ identity login (it also carries `apple_login_code_result_key`), shared by Google
 ### Path 1 through the system Credential Manager (stock)
 
 On Android 14 and later, androidx.credentials asks the platform for a credential. `system_server`
-enumerates registered providers and picks Google's `…credman.service.GoogleIdService`. MicroG-RE does
+enumerates registered providers and picks Google's `…credman.service.GoogleIdService`. Morphe MicroG does
 not implement `android.service.credentials.CredentialProviderService`, so it cannot be offered as a
 provider there. Device log:
 
@@ -222,23 +222,23 @@ colz: [8] Unknown error [status=UNREGISTERED_ON_API_CONSOLE].
 
 The earlier verdict ("not patchable") missed a second provider. LINE also carries androidx.credentials'
 Play Services provider (`CredentialProviderPlayServicesImpl`), which runs in LINE's process and is
-used before Android 14. Its legacy branch uses the Identity Sign-In client, and MicroG-RE publishes
-that service as `app.revanced.android.gms.auth.api.identity.service.signin.START`. The approach comes
+used before Android 14. Its legacy branch uses the Identity Sign-In client, and Morphe MicroG publishes
+that service as `<Morphe MicroG package>.auth.api.identity.service.signin.START`. The approach comes
 from the Linimal bundle (uta-a/linimal, ADR 0004). The patch changes three sites (26.16.0 names):
 
 | Site | Edit |
 |---|---|
 | Provider choice `t7.a0.a(a0, Object)` (TV and car feature strings) | For a request whose options are all `TYPE_GOOGLE_ID_TOKEN_CREDENTIAL`, return the Play Services provider from `t7.a0.b()` (built from `CREDENTIAL_PROVIDER_KEY`). |
 | `CredentialProviderPlayServicesImpl.onGetCredential` | The `isAvailableOnDevice(252400000)` result goes through a hook that returns false for that request, so the provider takes the Sign-In client branch. The hook also arms the redirect for 60 seconds. |
-| Sign-In client `ds.n` (action getter holds `…identity.service.signin.START`) | A new `E()` override, and `D()` and `F()`, ask the extension. The first connection after the arm binds to `app.revanced.android.gms` with MicroG-RE's action and no dynamic lookup. Dynamic lookup ignores the package and returns Play Services. |
+| Sign-In client `ds.n` (action getter holds `…identity.service.signin.START`) | A new `E()` override, and `D()` and `F()`, ask the extension. The first connection after the arm binds to the Morphe MicroG package with Morphe MicroG's action and no dynamic lookup. Dynamic lookup ignores the package and returns Play Services. |
 
 Passkey and password requests, and every other GMS client, keep their original values. Without
-the official MicroG-RE every hook returns the original value. The certificate comes from the manifest entry of
+the official Morphe MicroG every hook returns the original value. The certificate comes from the manifest entry of
 `gmscoreauth`, so the patch depends on that manifest patch. The client names are `an.n` (26.14.0),
 `es.n` (26.15.1) and `ds.n` (26.16.0).
 
-**Verification (26.16.0, Android SDK 37, MicroG-RE 7.2.1, 2026-11-14).** Settings ▸ Account ▸ Google ▸
-Link opened MicroG-RE's `AssistedSignInActivity` and then `AuthSignInActivity` ("Choose an account
+**Verification (26.16.0, Android SDK 37, Morphe MicroG 7.2.1, 2026-11-14).** Settings ▸ Account ▸ Google ▸
+Link opened Morphe MicroG's `AssistedSignInActivity` and then `AuthSignInActivity` ("Choose an account
 to continue to LINE"). The log showed `clientPackageName:jp.naver.line.android`,
 `idTokenRequested=true` and LINE's server client ID `4586549225-quhf8ev7…`. The Play Services
 sign-in screen did not open. Back returned to Account settings with no crash. The account was not
@@ -252,7 +252,7 @@ the account-selection tap — the obfuscated names (`ix4.a0`, `aq.a`, `kl0.i`, `
 
 ### Path 2 is patchable — what `gmscoreauth` does
 
-Device-confirmed end to end (LINE 26.11.0 + MicroG-RE 6.1.4, Android 16): GmsCore's picker, a
+Device-confirmed end to end (LINE 26.11.0 + Morphe MicroG 6.1.4, Android 16): GmsCore's picker, a
 granted `drive.appdata` token, and a completed chat-history restore.
 
 The backup flow needs exactly two things from Play Services — an account **name** and a token for it
@@ -282,9 +282,9 @@ a search for `""` matched nothing.
 **Site 5 is the trap worth remembering.** `getToken` resolves no service by action at all —
 `vk.g.<clinit>` builds an explicit `ComponentName("com.google.android.gms",
 "com.google.android.gms.auth.GetToken")`, and an explicit bind ignores every action redirect. Move
-**only the package half**: MicroG-RE ships `applicationId app.revanced.android.gms` but keeps
+**only the package half**: Morphe MicroG has its own `applicationId` but keeps
 `namespace com.google.android.gms`, so its `<service android:name=".auth.GetToken">` really is the
-class `com.google.android.gms.auth.GetToken` inside the `app.revanced` package. Rewriting the class
+class `com.google.android.gms.auth.GetToken` inside Morphe MicroG's package. Rewriting the class
 name too binds a component that does not exist — LINE shows a generic access error with **nothing in
 the log**, because no service starts.
 
@@ -296,46 +296,81 @@ other surface that can be moved, by its own opt-in patch and through a different
 Also required and easy to forget: a `<queries>` entry for GmsCore (LINE is `targetSdk 30+`, so without
 it every lookup fails as "package not found"), and **not** renaming LINE's package (below).
 
-### Only the official MicroG-RE
+### Morphe MicroG package names
 
-Any app can use the package name `app.revanced.android.gms`. The three MicroG-RE routes give that
+Morphe MicroG was named MicroG-RE before 8.0.0. These docs use the new name for every version.
+
+Version 8.0.0 (2026-12-25) changed `basePackageName`, so the two versions install side by side:
+
+| | 7.x | 8.0.0 and later |
+|---|---|---|
+| Package | `app.revanced.android.gms` | `app.morphe.android.gms` |
+| Account type | `app.revanced` | `app.morphe` |
+| Service actions | `app.revanced.android.gms.*` | `app.morphe.android.gms.*` |
+
+The certificate, the class names (`GetToken`, `CreatorImpl`) and the `app.revanced…SPOOFED_*`
+meta-data keys work in both. `MorpheMicrog` tries 8.x first, then 7.x, and keeps its choice until LINE
+closes. `morpheMicrogVisibilityPatch` adds a `<queries>` entry for each package.
+
+Device test (LINE 26.20.0, Xiaomi, Android 17, 2027-01-02):
+
+| Installed | Backup | Account picker | Google sign-in screen | Location map |
+|---|---|---|---|---|
+| 7.6.0 | Works | Works | Not tested | Not tested |
+| 7.6.0 and 8.0.2 | Works through 8.0.2 | Opened by 8.0.2 | Opened by 8.0.2 | Loaded from 8.0.2 |
+| 8.0.2 | Works through 8.0.2 | Opened by 8.0.2 | Opened by 8.0.2 | Loaded from 8.0.2 |
+
+- On its first start, 8.0.2 copies the Google accounts of 7.x. Before that start, the backup failed
+  with "An unknown error occurred" and the process of 8.0.2 did not start. So the user must open
+  Morphe MicroG once after the install. The cause is not known.
+- With only 8.0.2, the first two backups failed and the next two worked with the same cached token.
+  LINE did not call `clearToken`, so Google did not reject the token with a 401. The cause is not
+  known.
+- The maintainer linked and unlinked a Google account with 8.0.2, so a completed Google sign-in works.
+- With no Morphe MicroG, LINE uses Play Services and does not crash. The backup shows "An unknown
+  error occurred" and the message "Morphe MicroG is not installed.". The account picker and the
+  Google sign-in screen come from Play Services, and the map is an empty grid.
+
+### Only the official Morphe MicroG
+
+Any app can use a Morphe MicroG package name. The three Morphe MicroG routes give that
 app Google tokens (`fixgooglelogin`, `gmscoreauth`), and `fixlocationmaps` runs its code inside
-LINE's process. So all three use it only when `MicrogRe.isTrusted()` finds the certificate of the
+LINE's process. So all three use it only when `MorpheMicrog.isTrusted()` finds the certificate of the
 official release. That check uses `PackageManager.hasSigningCertificate` with SHA-256
 `0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7`, and falls back to the
 certificates from `getPackageInfo(…, GET_SIGNING_CERTIFICATES)`. The value is the same in
-releases 6.1.4, 7.0.0 and 7.5.0 of `MorpheApp/MicroG-RE`. Get it again with
+releases 6.1.4, 7.0.0, 7.5.0 and 8.0.1 of `MorpheApp/morphe-microg`. Get it again with
 `apksigner verify --print-certs microg-<version>.apk`.
 
-- `gmscoreauth` gets every MicroG-RE value from `MicrogRe`: the package (picker `setPackage`, the
+- `gmscoreauth` gets every Morphe MicroG value from `MorpheMicrog`: the package (picker `setPackage`, the
   `GetToken` `ComponentName` in `<clinit>`, the auth client `E()` override), the account type and
-  both actions. When MicroG-RE is missing or not trusted, each getter returns LINE's stock value, so
+  both actions. When Morphe MicroG is missing or not trusted, each getter returns LINE's stock value, so
   backup behaves as on an unpatched re-signed build ("An unknown error occurred"). Do not mix the
   two sets of values. With only the package moved back, Play Services threw
   `SecurityException: … accounts of type: app.revanced`, and LINE crashed (device-observed).
 - Each getter adds one instruction. Inside one method, edit the highest match index first.
 - The `<clinit>` sites decide once per process.
-- A toast tells the user why: "MicroG-RE is not installed." or "MicroG-RE is not trusted. Install
+- A toast tells the user why: "Morphe MicroG is not installed." or "Morphe MicroG is not trusted. Install
   the official release from GitHub." The same text shows at most once in 5 seconds. The log (tag
-  `AndrewMicrogRe`) has the same two cases.
+  `AndrewMicrog`) has the same two cases.
 - Check `hasSigningCertificate` first, and `getPackageInfo` only as the fallback. Each one fails in
   one case:
   - In an app clone (Samsung Dual Messenger, issue #295), the clone runs as another Android user.
-    `getPackageInfo` still finds the MicroG-RE of the main user, but `hasSigningCertificate` returns
-    false, because MicroG-RE is not installed for the clone's user. With the fallback, the clone
+    `getPackageInfo` still finds the Morphe MicroG of the main user, but `hasSigningCertificate` returns
+    false, because Morphe MicroG is not installed for the clone's user. With the fallback, the clone
     trusts the official release, and maps and Google sign-in work (confirmed by the reporter on a
     Galaxy S24 Ultra, v4.5.0-dev.1). `isTrusted()` logs nothing when a check passes, so the log does
     not show which check passed.
   - On a phone with signature spoofing (LSPosed, or a microG ROM), `getPackageInfo` gives the fake
-    Google certificate that MicroG-RE declares (`fake-signature`, SHA-256 `f0fd6c5b…60db83`).
+    Google certificate that Morphe MicroG declares (`fake-signature`, SHA-256 `f0fd6c5b…60db83`).
     `hasSigningCertificate` still gives the real one (device-observed on Xiaomi, Android 17).
-- The "Check MicroG-RE certificate" switch (`LineSettings.checkMicrogCert`, on by default) is the
+- The "Check Morphe MicroG certificate" switch (`LineSettings.checkMicrogCert`, on by default) is the
   fallback if a clone still fails the check. Off, `isTrusted()` still needs the package, but skips the
-  certificate. The three patches share it through the nameless `microgReCertSwitchPatch`. A change
+  certificate. The three patches share it through the nameless `morpheMicrogCertSwitchPatch`. A change
   applies after LINE closes, because the `<clinit>` sites and `LocationMaps` decide once per process.
 - ReVanced GmsCore (certificate `d732e405…ff3488`) never worked with `fixgooglelogin` or
   `gmscoreauth`: it answers only the `com.google.android.gms.*` actions, and these patches call the
-  `app.revanced.android.gms.*` actions of MicroG-RE. Checked on the 0.3.13.2 APK, not on a device.
+  actions that start with Morphe MicroG's own package. Checked on the 0.3.13.2 APK, not on a device.
 
 ### Redirecting one GMS client without redirecting all of them
 
@@ -389,7 +424,7 @@ needs the same certificate UPPERCASE because LINE's `rl.h.b` uppercases for `X-A
 | Auth service client | `com.google.android.gms.internal.auth.d` | `D()` → `com.google.android.gms.auth.service.START`. Inherits `E()`. |
 | GMS client base | `kl.d` | `E()` = service package, `public` not `final`. **Do not rewrite its literal.** |
 | Credential Manager path | `jl0.t` → `kl0.i`; wrapper `u7.*` | Path 1. The system provider cannot be intercepted, but `fixgooglelogin` moves the request to LINE's own Play Services provider (see above). |
-| Classic sign-in (unused) | `al.g`, `SignInHubActivity`, `gm.n` | Present in the APK but referenced only from inside the GMS library — **no LINE code path uses them**, so there is no legacy route to force. `al.g.j()`'s `GOOGLE_SIGN_IN` intent is in-app (`setClass(SignInHubActivity)`) and must not be redirected. The Identity Sign-In client (`gm.n` in 26.11.0, `ds.n` in 26.16.0) is reachable through the Play Services provider of androidx.credentials, and MicroG-RE 7.2.1 does publish `app.revanced.android.gms.auth.api.identity.service.signin.START`: see "Path 1 is patchable". |
+| Classic sign-in (unused) | `al.g`, `SignInHubActivity`, `gm.n` | Present in the APK but referenced only from inside the GMS library — **no LINE code path uses them**, so there is no legacy route to force. `al.g.j()`'s `GOOGLE_SIGN_IN` intent is in-app (`setClass(SignInHubActivity)`) and must not be redirected. The Identity Sign-In client (`gm.n` in 26.11.0, `ds.n` in 26.16.0) is reachable through the Play Services provider of androidx.credentials, and Morphe MicroG 7.2.1 does publish `app.revanced.android.gms.auth.api.identity.service.signin.START`: see "Path 1 is patchable". |
 
 If anyone ports the shared `gmsCoreSupportPatch` from morphe-patches, note two fingerprints it
 hard-requires do **not** resolve against LINE: `GooglePlayUtilityFingerprint` (needs a
@@ -399,7 +434,7 @@ needed anyway — real Play Services is installed, so the "GMS missing" checks n
 
 ---
 
-## Location maps & the "[Fix] Restore location maps via MicroG-RE" patch
+## Location maps & the "[Fix] Restore location maps via Morphe MicroG" patch
 
 Reported as issue #92 ("share location doesn't work"). On a re-signed build every map draws as an
 empty grid. The current location is still found and can still be sent, and only the map is blank.
@@ -452,7 +487,7 @@ types only. Tiles and coordinates are independent paths, so one can fail while t
 
 ### What the patch does
 
-MicroG-RE added a Maps renderer **for exactly this redirect** (its PR #187; PR #219 then put all
+Morphe MicroG added a Maps renderer **for exactly this redirect** (its PR #187; PR #219 then put all
 three renderers in one APK, selectable at runtime, and added a keyless **OpenFreeMap** fallback).
 Its `CreatorImpl` keeps the legacy fully-qualified name on purpose, because clients look it up by
 that name inside MicroG's classloader. The renderer validates no key and no signature.
@@ -467,14 +502,14 @@ if-eqz v0, :original     # ExternalLabel bound to the original first instruction
 return-object v0
 ```
 
-The extension returns MicroG-RE's context via
-`createPackageContext("app.revanced.android.gms", CONTEXT_INCLUDE_CODE | CONTEXT_IGNORE_SECURITY)`,
-or `null` when MicroG-RE is absent — and then the branch falls into the original body and LINE keeps
-using Play Services. **So the patch is a no-op without MicroG-RE**, never a new failure.
+The extension returns Morphe MicroG's context via
+`createPackageContext(<Morphe MicroG package>, CONTEXT_INCLUDE_CODE | CONTEXT_IGNORE_SECURITY)`,
+or `null` when Morphe MicroG is absent — and then the branch falls into the original body and LINE keeps
+using Play Services. **So the patch is a no-op without Morphe MicroG**, never a new failure.
 
 Four things that made this safe, and are worth keeping:
 
-- **The package alone is not enough — load the class.** MicroG-RE only got a Maps renderer in
+- **The package alone is not enough — load the class.** Morphe MicroG only got a Maps renderer in
   **7.0.0** (2026-09-01). An older build has the package but no `CreatorImpl`, and then
   `createPackageContext` succeeds while `fo/p.c`'s `loadClass` throws `ClassNotFoundException`,
   hits `:catch_2` and returns the `const/4 v0, 0x0` it set at the top — **null**. `fo/p.a` then
@@ -491,15 +526,15 @@ Four things that made this safe, and are worth keeping:
   `createPackageContext` and log a stack trace.
 - **`DynamiteModule` is left alone.** Its own `"com.google.android.gms"` literal
   (`DynamiteModule.smali:1887` and `:2599`) is shared by every dynamite consumer — ads, vision,
-  ML Kit barcode/OCR/face, TFLite. Rewriting it would send all of them to MicroG-RE. Same trap as
+  ML Kit barcode/OCR/face, TFLite. Rewriting it would send all of them to Morphe MicroG. Same trap as
   `kl.d.E()` for the GMS clients: redirect the one call site, not the shared resolver.
 
 **Real Play Services must still be installed.** `fo/p.b` is not the first gate. `fo/p.a` — the
 entry point all three `eo/*` callers use — first runs `am/j.e(Context, 0xcc77c0)` (Play Services
 13.4) and throws `am.g` (`GooglePlayServicesNotAvailableException`) before `b` is ever reached.
-`am/j.e` looks for the literal package `com.google.android.gms`, which MicroG-RE does not claim. So
-on a de-Googled device that has only MicroG-RE, this patch does nothing and the map stays blank —
-silently, because `eo/d` catches `am.g`. The patch needs **both** real Play Services and MicroG-RE
+`am/j.e` looks for the literal package `com.google.android.gms`, which Morphe MicroG does not claim. So
+on a de-Googled device that has only Morphe MicroG, this patch does nothing and the map stays blank —
+silently, because `eo/d` catches `am.g`. The patch needs **both** real Play Services and Morphe MicroG
 7.0.0+.
 
 **One LINE fallback is neutered, deliberately.** `fo/p.a`'s `:catch_1` handles
@@ -508,7 +543,7 @@ the legacy renderer. The patched `b` ignores `p1` and returns the extension's ow
 that retry gets the same MicroG renderer. If MicroG's MapLibre native library ever fails to load,
 there is no second chance. Accepted: the alternative is a reset hook for a case no device has shown.
 
-**A risk that turned out to be already handled.** MicroG-RE declares a `ModuleDescriptor` for
+**A risk that turned out to be already handled.** Morphe MicroG declares a `ModuleDescriptor` for
 `maps_dynamite` only, while modern clients prefer `maps_core_dynamite`. LINE's own body already
 catches that failure and retries `maps_dynamite`, then falls back to `getRemoteContext` — so even a
 plain package redirect would have worked. Bypassing `DynamiteModule` avoids the question entirely.
@@ -517,9 +552,9 @@ plain package redirect would have worked. Bypassing `DynamiteModule` avoids the 
 there is no satellite view, and Street View is stubbed. Upstream microG rates this renderer "mostly"
 complete with minor glitches.
 
-The patch is `default = true`. It only does something when MicroG-RE is installed, so most users
+The patch is `default = true`. It only does something when Morphe MicroG is installed, so most users
 either get a working map or no change at all. **One group loses something:** a Root Mount user who
-installed MicroG-RE for chat backup already has working Google tiles, and this patch replaces them
+installed Morphe MicroG for chat backup already has working Google tiles, and this patch replaces them
 with OpenFreeMap ones. That user must turn the patch off.
 
 ### Values that drift on a version bump
@@ -530,16 +565,16 @@ with OpenFreeMap ones. That user must turn the patch off.
 | Renderer creator loader | `fo/p.c(Context, eo/d$a)` | Loads `…maps.internal.CreatorImpl` by name. |
 | Renderer preference enum | `eo/d$a` (`LEGACY`) | Left unpinned by the fingerprint on purpose. |
 | Anchors (stable) | `com.google.android.gms.maps_legacy_dynamite`, `…maps_core_dynamite`, `…maps_dynamite`, `Unable to load maps module, maps container context is null` | These belong to Google's bundled Maps client, not to LINE, so they survive LINE's obfuscation. |
-| MicroG-RE package | `app.revanced.android.gms` | Namespace stays `com.google.android.gms`. |
+| Morphe MicroG package | `app.morphe.android.gms` (8.x), `app.revanced.android.gms` (7.x) | Namespace stays `com.google.android.gms`. |
 
 **Not yet device-confirmed.** Verified statically only: the fingerprint resolves against 26.14.0,
 the four injected instructions sit at index 0 with the branch bound to the original first
 instruction, both `.catch` ranges rebase correctly, and a whole-APK offset sweep (648,591 methods,
-14 dex files) is clean. Still to check on a device with MicroG-RE 7.1.0 installed:
+14 dex files) is clean. Still to check on a device with Morphe MicroG 7.1.0 installed:
 
 1. All four visible surfaces draw tiles, and the picker pans and repositions its pin.
 2. `logcat -s "Google Android Maps SDK"` no longer prints `Ensure that the following Android Key
-   exists`, and `logcat -s AndrewLineMaps` prints "Loading maps from MicroG-RE."
+   exists`, and `logcat -s AndrewLineMaps` prints "Loading maps from Morphe MicroG."
 3. **QR / barcode scanning still works** — this is what proves leaving `DynamiteModule` alone kept
    ML Kit on real Play Services. The most important regression check.
-4. Without MicroG-RE installed, the build behaves exactly as an unpatched one (blank map, no crash).
+4. Without Morphe MicroG installed, the build behaves exactly as an unpatched one (blank map, no crash).

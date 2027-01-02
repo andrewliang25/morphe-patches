@@ -245,11 +245,11 @@ final class LineSettingsScreen {
             }
             if (LineSettings.checkMicrogCertIncluded()) {
                 // Backup sign-in and maps decide once for each process.
-                View close = row(activity, "Close LINE", "Open LINE again to apply your MicroG-RE change.", true);
+                View close = row(activity, "Close LINE", "Open LINE again to apply your Morphe MicroG change.", true);
                 close.setVisibility(View.GONE);
                 close.setOnClickListener(v -> CustomFontPicker.exit(activity));
-                content.addView(toggle(activity, LineSettings.CHECK_MICROG_CERT, "Check MicroG-RE certificate",
-                        "Uses MicroG-RE only when it is the official release. Turn this off only if LINE says "
+                content.addView(toggle(activity, LineSettings.CHECK_MICROG_CERT, "Check Morphe MicroG certificate",
+                        "Uses Morphe MicroG only when it is the official release. Turn this off only if LINE says "
                                 + "that the official release is not trusted.",
                         () -> close.setVisibility(View.VISIBLE)));
                 content.addView(close);

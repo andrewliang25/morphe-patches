@@ -146,26 +146,26 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 ([#256](https://github.com/andrewliang25/morphe-patches/issues/256))
 
 **สาเหตุ:** บริการ Google Play อนุญาต passkey เฉพาะลายเซ็นดั้งเดิมของ LINE เท่านั้น แพตช์เปลี่ยนส่วนนี้ไม่ได้
-และ MicroG-RE ก็ช่วยไม่ได้
+และ Morphe MicroG ก็ช่วยไม่ได้
 
 **วิธีแก้ชั่วคราว:** ติดตั้งแบบ **Root Mount** หรือเข้าสู่ระบบด้วยหมายเลขโทรศัพท์และรหัสผ่าน หรือด้วย
 QR code
 
-### LINE: การเข้าสู่ระบบ Google, การสำรองแชท และแผนที่ ต้องใช้ MicroG-RE ทางการ
+### LINE: การเข้าสู่ระบบ Google, การสำรองแชท และแผนที่ ต้องใช้ Morphe MicroG ทางการ
 
 **ปัญหา:** *Restore Google login*, *Restore chat backup sign-in* และ *Restore location maps* จะไม่ทำงาน
-เมื่อแอปอื่นใช้ชื่อแพ็กเกจของ MicroG-RE (`app.revanced.android.gms`) เช่น ReVanced GmsCore รุ่นเก่า
+เมื่อแอปอื่นใช้ชื่อแพ็กเกจของ Morphe MicroG (`app.morphe.android.gms` สำหรับ 8.0 ขึ้นไป, `app.revanced.android.gms` สำหรับ 7.x) เช่น ReVanced GmsCore รุ่นเก่า
 
-**สาเหตุ:** แพตช์เหล่านี้ส่งโทเค็นของ Google ไปให้ MicroG-RE และแผนที่จะรันโค้ดของมันใน LINE
+**สาเหตุ:** แพตช์เหล่านี้ส่งโทเค็นของ Google ไปให้ Morphe MicroG และแผนที่จะรันโค้ดของมันใน LINE
 จึงใช้งานเฉพาะเมื่อใบรับรองการเซ็นตรงกับรุ่นทางการเท่านั้น
 
-**วิธีแก้ชั่วคราว:** ติดตั้ง MicroG-RE จาก[รุ่นทางการ](https://github.com/MorpheApp/MicroG-RE/releases)
-ถ้า LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ ให้ปิด **ตรวจสอบใบรับรองของ MicroG-RE** ใน **Andrew's Patch Setting** ทำเช่นนี้เฉพาะเมื่อติดตั้งรุ่นทางการแล้วเท่านั้น
+**วิธีแก้ชั่วคราว:** ติดตั้ง Morphe MicroG (ก่อน 8.0 ใช้ชื่อ MicroG-RE) จาก[รุ่นทางการ](https://github.com/MorpheApp/morphe-microg/releases) หลังติดตั้ง ให้เปิดแอปนี้หนึ่งครั้งก่อนใช้ LINE
+ถ้า LINE แจ้งว่ารุ่นทางการไม่น่าเชื่อถือ ให้ปิด **ตรวจสอบใบรับรองของ Morphe MicroG** ใน **Andrew's Patch Setting** ทำเช่นนี้เฉพาะเมื่อติดตั้งรุ่นทางการแล้วเท่านั้น
 
 ## 🙏 ขอขอบคุณ
 
 - [@f870103](https://github.com/f870103) — ให้ยืมบัญชี LINE สำหรับทดสอบ และค้นพบ URL สำหรับเปลี่ยนเส้นทางไปยังแอป LINE Pay
-- [@uta-a](https://github.com/uta-a) — การแก้ไขการเข้าสู่ระบบด้วย Google, การตรวจใบรับรองของ MicroG-RE ทางการ, รายการ Agent i บางส่วนของ "Hide Agent i buttons" และ "Show who read messages" ได้แนวคิดมาจาก [linimal](https://github.com/uta-a/linimal)
+- [@uta-a](https://github.com/uta-a) — การแก้ไขการเข้าสู่ระบบด้วย Google, การตรวจใบรับรองของ Morphe MicroG ทางการ, รายการ Agent i บางส่วนของ "Hide Agent i buttons" และ "Show who read messages" ได้แนวคิดมาจาก [linimal](https://github.com/uta-a/linimal)
 - [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages in notifications" ดัดแปลงจาก [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0)
 
 ## ⭐ ประวัติการติดดาว

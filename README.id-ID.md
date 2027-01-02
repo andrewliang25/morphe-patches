@@ -148,28 +148,30 @@ diblokir.
 passkey ([#256](https://github.com/andrewliang25/morphe-patches/issues/256)).
 
 **Penyebab:** Layanan Google Play hanya mengizinkan passkey untuk tanda tangan asli LINE. Patch tidak
-bisa mengubah ini, dan MicroG-RE tidak membantu.
+bisa mengubah ini, dan Morphe MicroG tidak membantu.
 
 **Solusi sementara:** pasang dengan **Root Mount**, atau masuk dengan nomor telepon dan kata sandi,
 atau dengan kode QR.
 
-### LINE: masuk dengan Google, cadangan chat, dan peta memerlukan MicroG-RE resmi
+### LINE: masuk dengan Google, cadangan chat, dan peta memerlukan Morphe MicroG resmi
 
 **Masalah:** *Restore Google login*, *Restore chat backup sign-in*, dan *Restore location maps*
-tidak berfungsi jika aplikasi lain memakai nama paket MicroG-RE (`app.revanced.android.gms`),
+tidak berfungsi jika aplikasi lain memakai nama paket Morphe MicroG (`app.morphe.android.gms` untuk 8.0 ke atas,
+`app.revanced.android.gms` untuk 7.x),
 misalnya ReVanced GmsCore lama.
 
-**Penyebab:** Patch ini mengirim token Google ke MicroG-RE, dan peta menjalankan kodenya di dalam
+**Penyebab:** Patch ini mengirim token Google ke Morphe MicroG, dan peta menjalankan kodenya di dalam
 LINE. Jadi patch hanya memakainya jika sertifikat tanda tangannya sama dengan rilis resmi.
 
-**Solusi sementara:** pasang MicroG-RE dari [rilis resminya](https://github.com/MorpheApp/MicroG-RE/releases).
-Jika LINE mengatakan rilis resmi tidak tepercaya, matikan **Periksa sertifikat MicroG-RE** di
+**Solusi sementara:** pasang Morphe MicroG (bernama MicroG-RE sebelum 8.0) dari [rilis resminya](https://github.com/MorpheApp/morphe-microg/releases).
+Setelah dipasang, buka aplikasi itu sekali sebelum memakai LINE.
+Jika LINE mengatakan rilis resmi tidak tepercaya, matikan **Periksa sertifikat Morphe MicroG** di
 **Andrew's Patch Setting**. Lakukan ini hanya jika rilis resmi sudah terpasang.
 
 ## 🙏 Terima kasih
 
 - [@f870103](https://github.com/f870103) — meminjamkan akun LINE untuk pengujian, dan menemukan URL pengalihan aplikasi LINE Pay.
-- [@uta-a](https://github.com/uta-a) — perbaikan login Google, pemeriksaan sertifikat MicroG-RE resmi, beberapa entri Agent i di "Hide Agent i buttons", dan "Show who read messages" mengambil ide dari [linimal](https://github.com/uta-a/linimal).
+- [@uta-a](https://github.com/uta-a) — perbaikan login Google, pemeriksaan sertifikat Morphe MicroG resmi, beberapa entri Agent i di "Hide Agent i buttons", dan "Show who read messages" mengambil ide dari [linimal](https://github.com/uta-a/linimal).
 - [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages in notifications" diadaptasi dari [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0).
 
 ## ⭐ Riwayat bintang

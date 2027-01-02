@@ -141,24 +141,24 @@ Morphe Manager 套用，產生修改過的 APK。
 **狀況：**在套用修補程式的（Standard）版本上，無法用通行金鑰登入，也無法建立通行金鑰
 （[#256](https://github.com/andrewliang25/morphe-patches/issues/256)）。
 
-**原因：**Google Play 服務只允許 LINE 原本的簽署使用通行金鑰。修補程式無法改變這一點，MicroG-RE 也沒有幫助。
+**原因：**Google Play 服務只允許 LINE 原本的簽署使用通行金鑰。修補程式無法改變這一點，Morphe MicroG 也沒有幫助。
 
 **替代方法：**改用 **Root Mount** 安裝，或用電話號碼和密碼、QR 碼登入。
 
-### LINE：Google 登入、聊天備份和地圖需要官方的 MicroG-RE
+### LINE：Google 登入、聊天備份和地圖需要官方的 Morphe MicroG
 
-**狀況：**如果其他應用程式使用 MicroG-RE 的套件名稱（`app.revanced.android.gms`），例如舊的 ReVanced GmsCore，
+**狀況：**如果其他應用程式使用 Morphe MicroG 的套件名稱（8.0 以上是 `app.morphe.android.gms`，7.x 是 `app.revanced.android.gms`），例如舊的 ReVanced GmsCore，
 「Restore Google login」、「Restore chat backup sign-in」和「Restore location maps」不會有作用。
 
-**原因：**這些修補程式會把 Google 權杖送給 MicroG-RE，地圖也會在 LINE 裡執行它的程式碼。所以只有簽署憑證和官方版本相同時才會使用它。
+**原因：**這些修補程式會把 Google 權杖送給 Morphe MicroG，地圖也會在 LINE 裡執行它的程式碼。所以只有簽署憑證和官方版本相同時才會使用它。
 
-**替代方法：**從 MicroG-RE 的[官方版本](https://github.com/MorpheApp/MicroG-RE/releases)安裝。
-如果 LINE 顯示官方版本無法信任，請在 **Andrew's Patch Setting** 中關閉 **檢查 MicroG-RE 憑證**。請只在已安裝官方版本時這樣做。
+**替代方法：**從 Morphe MicroG（8.0 之前名為 MicroG-RE）的[官方版本](https://github.com/MorpheApp/morphe-microg/releases)安裝。安裝後請先開啟一次，再使用 LINE。
+如果 LINE 顯示官方版本無法信任，請在 **Andrew's Patch Setting** 中關閉 **檢查 Morphe MicroG 憑證**。請只在已安裝官方版本時這樣做。
 
 ## 🙏 特別感謝
 
 - [@f870103](https://github.com/f870103) — 借出 LINE 帳號供測試，並找到 LINE Pay 應用程式的轉址網址。
-- [@uta-a](https://github.com/uta-a) — Google 登入修正、官方 MicroG-RE 憑證檢查、「Hide Agent i buttons」中部分 Agent i 項目，以及「Show who read messages」的構想來自 [linimal](https://github.com/uta-a/linimal)。
+- [@uta-a](https://github.com/uta-a) — Google 登入修正、官方 Morphe MicroG 憑證檢查、「Hide Agent i buttons」中部分 Agent i 項目，以及「Show who read messages」的構想來自 [linimal](https://github.com/uta-a/linimal)。
 - [@Sidepeekapp](https://github.com/Sidepeekapp) — 「Show recent messages in notifications」改寫自 [Sidepeek](https://github.com/Sidepeekapp/Sidepeek)（GPL-3.0）。
 
 ## ⭐ Star 歷史

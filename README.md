@@ -143,28 +143,29 @@ patches do not touch payment code, because that risks a ban.
 ([#256](https://github.com/andrewliang25/morphe-patches/issues/256)).
 
 **Why:** Google Play Services allows passkeys only for LINE's original signature. A patch cannot
-change this, and MicroG-RE does not help.
+change this, and Morphe MicroG does not help.
 
 **Workaround:** use a **Root Mount** install, or sign in with your phone number and password or a
 QR code.
 
-### LINE: Google sign-in, chat backup and maps need the official MicroG-RE
+### LINE: Google sign-in, chat backup and maps need the official Morphe MicroG
 
 **What:** *Restore Google login*, *Restore chat backup sign-in* and *Restore location maps* do
-nothing when another app uses MicroG-RE's package name (`app.revanced.android.gms`), for example
-the old ReVanced GmsCore.
+nothing when another app uses a Morphe MicroG package name (`app.morphe.android.gms` for 8.0 and later,
+`app.revanced.android.gms` for 7.x), for example the old ReVanced GmsCore.
 
-**Why:** These patches send Google tokens to MicroG-RE, and maps run its code inside LINE. So they
+**Why:** These patches send Google tokens to Morphe MicroG, and maps run its code inside LINE. So they
 use it only when its signing certificate is the one of the official release.
 
-**Workaround:** install MicroG-RE from its [official releases](https://github.com/MorpheApp/MicroG-RE/releases).
-If LINE says that the official release is not trusted, turn off **Check MicroG-RE certificate** in
+**Workaround:** install Morphe MicroG (named MicroG-RE before 8.0) from its [official releases](https://github.com/MorpheApp/morphe-microg/releases).
+Open it once before you use LINE.
+If LINE says that the official release is not trusted, turn off **Check Morphe MicroG certificate** in
 **Andrew's Patch Setting**. Do this only with the official release installed.
 
 ## 🙏 Special thanks
 
 - [@f870103](https://github.com/f870103) — lent a LINE account for tests, and found the redirect URL of the LINE Pay app.
-- [@uta-a](https://github.com/uta-a) — the Google login fix, the official MicroG-RE certificate check, some Agent i entries of "Hide Agent i buttons" and "Show who read messages" take their idea from [linimal](https://github.com/uta-a/linimal).
+- [@uta-a](https://github.com/uta-a) — the Google login fix, the official Morphe MicroG certificate check, some Agent i entries of "Hide Agent i buttons" and "Show who read messages" take their idea from [linimal](https://github.com/uta-a/linimal).
 - [@Sidepeekapp](https://github.com/Sidepeekapp) — "Show recent messages in notifications" is adapted from [Sidepeek](https://github.com/Sidepeekapp/Sidepeek) (GPL-3.0).
 
 ## ⭐ Star history

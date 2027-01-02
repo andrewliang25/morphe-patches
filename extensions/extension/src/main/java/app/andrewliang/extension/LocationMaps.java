@@ -4,7 +4,7 @@ import android.content.Context;
 import android.util.Log;
 
 /**
- * Helper for the "[Fix] Restore location maps via MicroG-RE" patch.
+ * Helper for the "[Fix] Restore location maps via Morphe MicroG" patch.
  *
  * <p>LINE draws every map through the Google Maps Android SDK v2 <i>thin client</i>. The renderer
  * itself is not in LINE's APK: LINE asks {@code DynamiteModule} for
@@ -17,11 +17,11 @@ import android.util.Log;
  *
  * <p>Nothing in LINE's own bytecode reports that certificate, so it cannot be corrected the way
  * "[Fix] Restore push notifications" rewrites the {@code X-Android-Cert} header. Instead this returns
- * MicroG-RE's {@link Context}, whose bundled MapLibre/VTM renderer validates no key and no
- * signature. MicroG-RE added Maps support for exactly this redirect.
+ * Morphe MicroG's {@link Context}, whose bundled MapLibre/VTM renderer validates no key and no
+ * signature. Morphe MicroG added Maps support for exactly this redirect.
  *
- * <p>Returns {@code null} when the official MicroG-RE is not installed, which makes the patch a no-op: LINE
- * falls through to its original body and keeps talking to real Play Services. Only the maps module
+ * <p>Returns {@code null} when the official Morphe MicroG is not installed, which makes the patch a
+ * no-op: LINE falls through to its original body and keeps talking to real Play Services. Only the maps module
  * context is redirected — {@code DynamiteModule} itself is untouched, so ads, ML Kit and TFLite
  * still load from Play Services.
  */
@@ -32,8 +32,8 @@ public final class LocationMaps {
     private static final String TAG = "AndrewLineMaps";
 
     /**
-     * The class LINE loads by name out of the module context. MicroG-RE keeps this exact name on
-     * purpose. It is also the test for whether a given MicroG-RE build has a Maps renderer at all.
+     * The class LINE loads by name out of the module context. Morphe MicroG keeps this exact name on
+     * purpose. It is also the test for whether a given Morphe MicroG build has a Maps renderer at all.
      */
     private static final String CREATOR_CLASS = "com.google.android.gms.maps.internal.CreatorImpl";
 
@@ -49,7 +49,7 @@ public final class LocationMaps {
     private static boolean tried;
 
     /**
-     * MicroG-RE's context, with its code loaded, or {@code null} when it cannot draw a map.
+     * Morphe MicroG's context, with its code loaded, or {@code null} when it cannot draw a map.
      *
      * @param context any LINE context; only used to reach the package manager.
      */
@@ -59,34 +59,34 @@ public final class LocationMaps {
         tried = true;
 
         // The code of this package runs inside LINE, so it must be the official build.
-        if (!MicrogRe.isTrusted()) {
+        if (!MorpheMicrog.isTrusted()) {
             Log.i(TAG, "Leaving maps on Play Services.");
             return null;
         }
 
         try {
-            // CONTEXT_INCLUDE_CODE loads MicroG-RE's classes and native libraries into LINE's
+            // CONTEXT_INCLUDE_CODE loads Morphe MicroG's classes and native libraries into LINE's
             // process, which is where the renderer has to run. IGNORE_SECURITY is required
             // because the two apps are signed with different certificates.
             Context microG = context.createPackageContext(
-                MicrogRe.PACKAGE,
+                MorpheMicrog.packageName(),
                 Context.CONTEXT_INCLUDE_CODE | Context.CONTEXT_IGNORE_SECURITY
             );
 
-            // MicroG-RE only got a Maps renderer in 7.0.0. An older build has the package but not
+            // Morphe MicroG only got a Maps renderer in 7.0.0. An older build has the package but not
             // the class, and the package alone is not enough: LINE's loader would take this
             // context, fail to load the class, return null, and then crash on the null renderer.
             // Load the class here instead, so an older build falls back to Play Services.
             microG.getClassLoader().loadClass(CREATOR_CLASS);
 
             cached = microG;
-            Log.i(TAG, "Loading maps from MicroG-RE.");
+            Log.i(TAG, "Loading maps from Morphe MicroG.");
         } catch (Throwable t) {
-            // NameNotFoundException: MicroG-RE is not installed, or LINE cannot see it because the
-            // manifest <queries> entry is missing. ClassNotFoundException: MicroG-RE is older than
+            // NameNotFoundException: Morphe MicroG is not installed, or LINE cannot see it because the
+            // manifest <queries> entry is missing. ClassNotFoundException: Morphe MicroG is older than
             // 7.0.0. Either way, leave the map to Play Services rather than break it further.
             cached = null;
-            Log.w(TAG, "MicroG-RE maps unavailable; leaving maps on Play Services.", t);
+            Log.w(TAG, "Morphe MicroG maps unavailable; leaving maps on Play Services.", t);
         }
 
         return cached;

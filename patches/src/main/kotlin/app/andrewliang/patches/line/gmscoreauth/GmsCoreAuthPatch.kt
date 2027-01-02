@@ -27,10 +27,10 @@ import org.w3c.dom.Node
 /** Play Services' own package, returned by the shared GMS client base class. */
 internal const val GMS_PACKAGE = "com.google.android.gms"
 
-/** GmsCore's package: upstream GmsCore's `basePackageName` is `app.revanced`. */
-private const val MICROG_PACKAGE = "app.revanced.android.gms"
+/** Morphe MicroG's packages: 8.0.0 and later, then 7.x. `MorpheMicrog` picks one at run time. */
+private val MICROG_PACKAGES = listOf("app.morphe.android.gms", "app.revanced.android.gms")
 
-private const val MICROG_RE_CLASS = "Lapp/andrewliang/extension/MicrogRe;"
+private const val MORPHE_MICROG_CLASS = "Lapp/andrewliang/extension/MorpheMicrog;"
 
 internal const val GOOGLE_ACCOUNT_TYPE = "com.google"
 
@@ -45,7 +45,7 @@ internal const val GMS_AUTH_SERVICE_ACTION = "com.google.android.gms.auth.servic
 
 /**
  * Meta-data GmsCore reads to override the certificate it reports for a package. Generic — no
- * allow-list — so GmsCore needs no fork.
+ * allow-list — so GmsCore needs no fork. Morphe MicroG 8.x still reads this 7.x key.
  *
  * Only reached while LINE keeps its own package name: GmsCore spoofs the caller's *name* first and
  * looks the certificate up under the spoofed name, so renaming the package (as the YouTube/Photos
@@ -65,14 +65,45 @@ private const val META_SPOOFED_SIGNATURE = "app.revanced.android.gms.SPOOFED_PAC
 private const val LINE_ORIGINAL_CERT_SHA1 = "89396dc419292473972813922867e6973d6f5c50"
 
 /**
- * Shows the "Check MicroG-RE certificate" switch. The three MicroG-RE patches share the switch, so
+ * Shows the "Check Morphe MicroG certificate" switch. The three Morphe MicroG patches share the switch, so
  * they depend on this nameless patch, which marks it only once.
  */
-internal val microgReCertSwitchPatch = bytecodePatch {
+internal val morpheMicrogCertSwitchPatch = bytecodePatch {
     dependsOn(lineSettingsExtensionPatch)
 
     execute {
         markLineSettingIncluded("checkMicrogCert")
+    }
+}
+
+private fun Node.hasChild(tag: String, name: String) =
+    (0 until childNodes.length)
+        .map { childNodes.item(it) }
+        .any { it is Element && it.tagName == tag && it.getAttribute("android:name") == name }
+
+/**
+ * Package visibility for Morphe MicroG, shared by the three Morphe MicroG patches. LINE is `targetSdk 30+`,
+ * so without these entries every lookup fails as "package not found". Morphe MicroG needs no entry for
+ * LINE: 7.x targets SDK 29, and 8.x holds `QUERY_ALL_PACKAGES`.
+ */
+internal val morpheMicrogVisibilityPatch = resourcePatch {
+    execute {
+        document("AndroidManifest.xml").use { document ->
+            val manifest = document.getElementsByTagName("manifest").item(0)
+
+            val queries = (0 until manifest.childNodes.length)
+                .map { manifest.childNodes.item(it) }
+                .firstOrNull { it is Element && it.tagName == "queries" }
+                ?: manifest.appendChild(document.createElement("queries"))
+
+            MICROG_PACKAGES.filterNot { queries.hasChild("package", it) }.forEach { name ->
+                queries.appendChild(
+                    document.createElement("package").apply {
+                        setAttribute("android:name", name)
+                    },
+                )
+            }
+        }
     }
 }
 
@@ -81,15 +112,11 @@ internal val microgReCertSwitchPatch = bytecodePatch {
  * Nameless, so it stays an internal dependency rather than a separate entry in the Manager list.
  */
 internal val gmsCoreAuthManifestPatch = resourcePatch {
+    dependsOn(morpheMicrogVisibilityPatch)
+
     execute {
         document("AndroidManifest.xml").use { document ->
-            val manifest = document.getElementsByTagName("manifest").item(0)
             val application = document.getElementsByTagName("application").item(0)
-
-            fun Node.hasChild(tag: String, name: String) =
-                (0 until childNodes.length)
-                    .map { childNodes.item(it) }
-                    .any { it is Element && it.tagName == tag && it.getAttribute("android:name") == name }
 
             // Applying twice must not leave two entries — PackageSpoofUtils reads whichever the
             // platform returns first, making the effective value ambiguous.
@@ -98,22 +125,6 @@ internal val gmsCoreAuthManifestPatch = resourcePatch {
                     document.createElement("meta-data").apply {
                         setAttribute("android:name", META_SPOOFED_SIGNATURE)
                         setAttribute("android:value", LINE_ORIGINAL_CERT_SHA1)
-                    },
-                )
-            }
-
-            // Without this, LINE (targetSdk 30+) cannot see GmsCore at all: every lookup fails as
-            // "package not found" long before the auth logic runs. GmsCore targets SDK 29, so it is
-            // exempt from the same filtering and can still read the meta-data above.
-            val queries = (0 until manifest.childNodes.length)
-                .map { manifest.childNodes.item(it) }
-                .firstOrNull { it is Element && it.tagName == "queries" }
-                ?: manifest.appendChild(document.createElement("queries"))
-
-            if (!queries.hasChild("package", MICROG_PACKAGE)) {
-                queries.appendChild(
-                    document.createElement("package").apply {
-                        setAttribute("android:name", MICROG_PACKAGE)
                     },
                 )
             }
@@ -141,31 +152,31 @@ internal val gmsCoreAuthManifestPatch = resourcePatch {
  * **Does NOT fix Google account login/linking**, which goes through
  * `androidx.credentials.CredentialManager`. The separate `fixgooglelogin` patch handles that path.
  *
- * Requires the official MicroG-RE installed, signed in, with device registration enabled. Every
- * MicroG-RE value comes from `MicrogRe`. Without the official MicroG-RE, each value is LINE's stock
- * value, so backup behaves as on an unpatched re-signed build.
+ * Requires the official Morphe MicroG installed, signed in, with device registration enabled. Every
+ * Morphe MicroG value comes from `MorpheMicrog`. Without the official Morphe MicroG,
+ * each value is LINE's stock value, so backup behaves as on an unpatched re-signed build.
  *
- * Device-confirmed end to end (LINE 26.11.0 + MicroG-RE 6.1.4, Android 16): picker, token grant and
+ * Device-confirmed end to end (LINE 26.11.0 + Morphe MicroG 6.1.4, Android 16): picker, token grant and
  * a completed chat-history restore. Full investigation in `docs/line/resigning.md`.
  */
 @Suppress("unused")
 val gmsCoreAuthPatch = bytecodePatch(
-    name = "[Fix] Restore chat backup sign-in via MicroG-RE",
+    name = "[Fix] Restore chat backup sign-in via Morphe MicroG",
     description = "Makes Google Drive chat backup and restore work on a re-signed build, " +
-        "through MicroG-RE. Root Mount does not need it.",
+        "through Morphe MicroG. Root Mount does not need it.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LINE)
 
-    dependsOn(gmsCoreAuthManifestPatch, microgReCertSwitchPatch)
+    dependsOn(gmsCoreAuthManifestPatch, morpheMicrogCertSwitchPatch)
 
     extendWith("extensions/extension.mpe")
 
     execute {
         /**
-         * Replace the string literal a fingerprint match loads with the value of a `MicrogRe`
-         * getter, in the same register. The getter gives the MicroG-RE value when the official
-         * MicroG-RE is installed, and LINE's stock value otherwise.
+         * Replace the string literal a fingerprint match loads with the value of a `MorpheMicrog`
+         * getter, in the same register. The getter gives the Morphe MicroG value when the official
+         * Morphe MicroG is installed, and LINE's stock value otherwise.
          *
          * Each call adds one instruction, so later matches in the same method move down. Call the
          * highest match index first.
@@ -175,7 +186,7 @@ val gmsCoreAuthPatch = bytecodePatch(
             val register = (match.instruction as OneRegisterInstruction).registerA
             method.replaceInstruction(
                 match.index,
-                "invoke-static { }, $MICROG_RE_CLASS->$getter()Ljava/lang/String;",
+                "invoke-static { }, $MORPHE_MICROG_CLASS->$getter()Ljava/lang/String;",
             )
             method.addInstruction(match.index + 1, "move-result-object v$register")
         }
@@ -225,7 +236,7 @@ val gmsCoreAuthPatch = bytecodePatch(
                     move-result v0
                     if-eqz v0, :clear
                     new-instance v0, Landroid/accounts/Account;
-                    invoke-static { }, $MICROG_RE_CLASS->accountType()Ljava/lang/String;
+                    invoke-static { }, $MORPHE_MICROG_CLASS->accountType()Ljava/lang/String;
                     move-result-object v1
                     invoke-direct { v0, p1, v1 }, Landroid/accounts/Account;-><init>(Ljava/lang/String;Ljava/lang/String;)V
                     iput-object v0, p0, ${accountField.definingClass}->${accountField.name}:${accountField.type}
@@ -247,9 +258,9 @@ val gmsCoreAuthPatch = bytecodePatch(
         // ...and it binds the token service by explicit ComponentName, not by action — which is how
         // the request still reached real Play Services with every action redirected.
         //
-        // Only the PACKAGE half moves. MicroG-RE ships applicationId `app.revanced.android.gms` but
+        // Only the PACKAGE half moves. Morphe MicroG has its own applicationId but
         // keeps namespace `com.google.android.gms`, so its `<service android:name=".auth.GetToken">`
-        // really is the class `com.google.android.gms.auth.GetToken` inside the app.revanced
+        // really is the class `com.google.android.gms.auth.GetToken` inside Morphe MicroG's
         // package. Rewriting the class name too binds a component that does not exist, and LINE
         // reports a generic access failure with nothing in the log.
         AuthUtilConstantsFingerprint.fromExtension(3, "authPackage")
@@ -322,7 +333,7 @@ val gmsCoreAuthPatch = bytecodePatch(
         servicePackage.addInstructions(
             0,
             """
-                invoke-static { }, $MICROG_RE_CLASS->authPackage()Ljava/lang/String;
+                invoke-static { }, $MORPHE_MICROG_CLASS->authPackage()Ljava/lang/String;
                 move-result-object v0
                 return-object v0
             """,
