@@ -21,7 +21,7 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 パッチの説明は自動で生成され、翻訳されます。パッチの名前は英語のままです。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;合計 47 件のパッチ
+> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;合計 47 件のパッチ
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 件のパッチ</summary>
 <br>
@@ -70,10 +70,10 @@ Morphe Manager でパッチを適用すると、改変した APK をビルドで
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | 1:1 とグループのトークで、相手が送信取消したメッセージを残し、時刻の横に赤い「送信取消」ラベルを表示します。オープンチャットは対象外です。 |  |
 | [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | トークの通知に最近の8件のメッセージを表示し、グループではグループの画像の下に各メッセージの送信者も表示します。LINE は最新の1件しか表示しません。スタンプは画像で表示します。通知のボタンはそのまま残ります。通話やその他の通知は変わりません。 |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | グループのメッセージの長押しメニューに「既読」を追加します。メッセージを読んだメンバーを一覧で表示します。 |  |
-| [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | 再署名したビルドで、MicroG-RE を通して「Google で続行」を使えるようにします。Root Mount では不要です。 |  |
+| [[Fix] Restore Google login via Morphe MicroG](#fix-restore-google-login-via-morphe-microg) | 再署名したビルドで、Morphe MicroG を通して「Google で続行」を使えるようにします。Root Mount では不要です。 |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | 再署名したビルドで、生体認証ログインを再び連携できるようにします。Root Mount でのインストールにはこのパッチは不要です。 |  |
-| [[Fix] Restore chat backup sign-in via MicroG-RE](#fix-restore-chat-backup-sign-in-via-microg-re) | 再署名したビルドで、MicroG-RE を通して Google ドライブのトークバックアップと復元を使えるようにします。Root Mount では不要です。 |  |
-| [[Fix] Restore location maps via MicroG-RE](#fix-restore-location-maps-via-microg-re) | 再署名したビルドで、OpenFreeMap のタイルを使って地図を再び表示します。MicroG-RE 7.0.0 以降が必要です。Root Mount では不要です。 |  |
+| [[Fix] Restore chat backup sign-in via Morphe MicroG](#fix-restore-chat-backup-sign-in-via-morphe-microg) | 再署名したビルドで、Morphe MicroG を通して Google ドライブのトークバックアップと復元を使えるようにします。Root Mount では不要です。 |  |
+| [[Fix] Restore location maps via Morphe MicroG](#fix-restore-location-maps-via-morphe-microg) | 再署名したビルドで、OpenFreeMap のタイルを使って地図を再び表示します。Morphe MicroG 7.0.0 以降が必要です。Root Mount では不要です。 |  |
 | [[Fix] Restore push notifications](#fix-restore-push-notifications) | LINE を完全に終了しているとき、再署名したビルドでプッシュ通知が再び動作します。LINE は Firebase Remote Config も再び取得できます。Root Mount でのインストールにはこのパッチは不要です。 |  |
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | LINE の「設定」の「プロフィール」の下に「Andrew's Patch Setting」を追加します。ここで、パッチを再適用せずに一部のパッチをオン/オフでき、クレジットとライセンスも確認できます。 |  |
 | [[General] Block analytics](#general-block-analytics) | LINE が分析サービスに利用イベント(開いた画面やタップしたボタンなど)を送るのを止めます。クラッシュレポートは変わりません。 |  |

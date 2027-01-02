@@ -18,7 +18,7 @@ These are [Morphe](https://github.com/MorpheApp) patches for [LINE](https://line
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
+> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
@@ -67,10 +67,10 @@ These are [Morphe](https://github.com/MorpheApp) patches for [LINE](https://line
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | Keeps messages that others unsend in 1:1 and group chats, with a red "Unsent" label next to the time. OpenChat is not covered. |  |
 | [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | The notification of a chat shows its last 8 messages, and in a group the sender of each one, under the picture of the group. LINE shows only the newest message. A sticker shows as a picture. The buttons of the notification stay. Calls and other notifications do not change. |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | Adds "Read by" to the long-press menu of a message in groups. It lists the members who read the message. |  |
-| [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | Makes "Continue with Google" work on a re-signed build, through MicroG-RE. Root Mount does not need it. |  |
+| [[Fix] Restore Google login via Morphe MicroG](#fix-restore-google-login-via-morphe-microg) | Makes "Continue with Google" work on a re-signed build, through Morphe MicroG. Root Mount does not need it. |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | Biometric login can be linked again on a re-signed build. A Root Mount install does not need this patch. |  |
-| [[Fix] Restore chat backup sign-in via MicroG-RE](#fix-restore-chat-backup-sign-in-via-microg-re) | Makes Google Drive chat backup and restore work on a re-signed build, through MicroG-RE. Root Mount does not need it. |  |
-| [[Fix] Restore location maps via MicroG-RE](#fix-restore-location-maps-via-microg-re) | Shows maps again on a re-signed build, with OpenFreeMap tiles. It needs MicroG-RE 7.0.0 or later. Root Mount does not need it. |  |
+| [[Fix] Restore chat backup sign-in via Morphe MicroG](#fix-restore-chat-backup-sign-in-via-morphe-microg) | Makes Google Drive chat backup and restore work on a re-signed build, through Morphe MicroG. Root Mount does not need it. |  |
+| [[Fix] Restore location maps via Morphe MicroG](#fix-restore-location-maps-via-morphe-microg) | Shows maps again on a re-signed build, with OpenFreeMap tiles. It needs Morphe MicroG 7.0.0 or later. Root Mount does not need it. |  |
 | [[Fix] Restore push notifications](#fix-restore-push-notifications) | When LINE is fully closed, push notifications work again on a re-signed build. LINE also gets its Firebase Remote Config again. A Root Mount install does not need this patch. |  |
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | Adds "Andrew's Patch Setting" to LINE Settings, below "Profile". There you can turn some patches on or off without patching again, and see the credits and licenses. |  |
 | [[General] Block analytics](#general-block-analytics) | Stops LINE from sending usage events to its analytics service, such as the screens you open and the buttons you tap. Crash reports are not changed. |  |

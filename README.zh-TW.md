@@ -21,7 +21,7 @@ Morphe Manager 套用，產生修改過的 APK。
 修補程式的說明由程式自動產生並翻譯。修補程式的名稱維持英文。
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;共 47 個修補
+> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;共 47 個修補
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 個修補</summary>
 <br>
@@ -70,10 +70,10 @@ Morphe Manager 套用，產生修改過的 APK。
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | 保留他人在 1對1 與群組聊天中收回的訊息，並在時間旁顯示紅色「已收回」標籤。不含 OpenChat。 |  |
 | [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | 聊天室的通知會顯示最近 8 則訊息，群組中也會在群組頭貼下方顯示每則訊息的傳送者。LINE 原本只顯示最新一則。貼圖會顯示為圖片。通知上的按鈕會保留。通話與其他通知不變。 |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | 在群組訊息的長按選單中新增「已讀者」，列出已讀該訊息的成員。 |  |
-| [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | 在重新簽署的版本上，透過 MicroG-RE 讓「使用 Google 繼續」可用。Root Mount 不需要此修補。 |  |
+| [[Fix] Restore Google login via Morphe MicroG](#fix-restore-google-login-via-morphe-microg) | 在重新簽署的版本上，透過 Morphe MicroG 讓「使用 Google 繼續」可用。Root Mount 不需要此修補。 |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | 在重新簽署的版本上，可再次綁定生物辨識登入。Root Mount 安裝不需要此修補。 |  |
-| [[Fix] Restore chat backup sign-in via MicroG-RE](#fix-restore-chat-backup-sign-in-via-microg-re) | 在重新簽署的版本上，透過 MicroG-RE 讓 Google 雲端硬碟聊天備份與還原可用。Root Mount 不需要此修補。 |  |
-| [[Fix] Restore location maps via MicroG-RE](#fix-restore-location-maps-via-microg-re) | 在重新簽署的版本上，以 OpenFreeMap 圖磚重新顯示地圖。需要 MicroG-RE 7.0.0 或更新版本。Root Mount 不需要此修補。 |  |
+| [[Fix] Restore chat backup sign-in via Morphe MicroG](#fix-restore-chat-backup-sign-in-via-morphe-microg) | 在重新簽署的版本上，透過 Morphe MicroG 讓 Google 雲端硬碟聊天備份與還原可用。Root Mount 不需要此修補。 |  |
+| [[Fix] Restore location maps via Morphe MicroG](#fix-restore-location-maps-via-morphe-microg) | 在重新簽署的版本上，以 OpenFreeMap 圖磚重新顯示地圖。需要 Morphe MicroG 7.0.0 或更新版本。Root Mount 不需要此修補。 |  |
 | [[Fix] Restore push notifications](#fix-restore-push-notifications) | LINE 完全關閉時，在重新簽署的版本上推播通知會再次運作，LINE 也能重新取得 Firebase Remote Config。Root Mount 安裝不需要此修補。 |  |
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | 在 LINE「設定」中、「個人檔案」下方新增「Andrew's Patch Setting」。你可以在此開關部分修補，無需重新修補，也能查看感謝名單與授權。 |  |
 | [[General] Block analytics](#general-block-analytics) | 阻止 LINE 向分析服務傳送使用事件，例如你開啟的畫面與點擊的按鈕。當機報告不變。 |  |

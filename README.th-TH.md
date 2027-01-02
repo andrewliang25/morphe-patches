@@ -21,7 +21,7 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 คำอธิบายแพตช์สร้างและแปลโดยอัตโนมัติ ชื่อแพตช์ยังเป็นภาษาอังกฤษ
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 47 แพตช์
+> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;รวม 47 แพตช์
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 แพตช์</summary>
 <br>
@@ -70,10 +70,10 @@ Morphe Manager เพื่อใส่แพตช์และสร้าง A
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | เก็บข้อความที่คนอื่นยกเลิกการส่งในแชท 1:1 และแชทกลุ่ม พร้อมป้ายสีแดง "ยกเลิกการส่ง" ข้างเวลา ไม่รวม OpenChat |  |
 | [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | การแจ้งเตือนของแชทจะแสดงข้อความล่าสุด 8 ข้อความ และในกลุ่มจะแสดงผู้ส่งของแต่ละข้อความใต้รูปของกลุ่ม ปกติ LINE แสดงเฉพาะข้อความใหม่ที่สุด สติกเกอร์จะแสดงเป็นรูปภาพ ปุ่มในการแจ้งเตือนยังคงอยู่ การโทรและการแจ้งเตือนอื่นไม่เปลี่ยนแปลง |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | เพิ่ม "อ่านโดย" ในเมนูกดค้างของข้อความในกลุ่ม แสดงรายชื่อสมาชิกที่อ่านข้อความนั้น |  |
-| [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | ทำให้ "ดำเนินการต่อด้วย Google" ใช้ได้บนบิลด์ที่เซ็นชื่อใหม่ ผ่าน MicroG-RE ไม่จำเป็นสำหรับ Root Mount |  |
+| [[Fix] Restore Google login via Morphe MicroG](#fix-restore-google-login-via-morphe-microg) | ทำให้ "ดำเนินการต่อด้วย Google" ใช้ได้บนบิลด์ที่เซ็นชื่อใหม่ ผ่าน Morphe MicroG ไม่จำเป็นสำหรับ Root Mount |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | เชื่อมการเข้าสู่ระบบด้วยไบโอเมตริกซ์ได้อีกครั้งบนบิลด์ที่เซ็นชื่อใหม่ การติดตั้งแบบ Root Mount ไม่ต้องใช้แพตช์นี้ |  |
-| [[Fix] Restore chat backup sign-in via MicroG-RE](#fix-restore-chat-backup-sign-in-via-microg-re) | ทำให้การสำรองและกู้คืนแชทบน Google Drive ใช้ได้บนบิลด์ที่เซ็นชื่อใหม่ ผ่าน MicroG-RE ไม่จำเป็นสำหรับ Root Mount |  |
-| [[Fix] Restore location maps via MicroG-RE](#fix-restore-location-maps-via-microg-re) | แสดงแผนที่อีกครั้งบนบิลด์ที่เซ็นชื่อใหม่ ด้วยแผนที่ OpenFreeMap ต้องใช้ MicroG-RE 7.0.0 ขึ้นไป ไม่จำเป็นสำหรับ Root Mount |  |
+| [[Fix] Restore chat backup sign-in via Morphe MicroG](#fix-restore-chat-backup-sign-in-via-morphe-microg) | ทำให้การสำรองและกู้คืนแชทบน Google Drive ใช้ได้บนบิลด์ที่เซ็นชื่อใหม่ ผ่าน Morphe MicroG ไม่จำเป็นสำหรับ Root Mount |  |
+| [[Fix] Restore location maps via Morphe MicroG](#fix-restore-location-maps-via-morphe-microg) | แสดงแผนที่อีกครั้งบนบิลด์ที่เซ็นชื่อใหม่ ด้วยแผนที่ OpenFreeMap ต้องใช้ Morphe MicroG 7.0.0 ขึ้นไป ไม่จำเป็นสำหรับ Root Mount |  |
 | [[Fix] Restore push notifications](#fix-restore-push-notifications) | เมื่อปิด LINE สนิท การแจ้งเตือนแบบพุชจะกลับมาทำงานบนบิลด์ที่เซ็นชื่อใหม่ และ LINE จะได้รับ Firebase Remote Config อีกครั้ง การติดตั้งแบบ Root Mount ไม่ต้องใช้แพตช์นี้ |  |
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | เพิ่ม "Andrew's Patch Setting" ในการตั้งค่า LINE ใต้ "โปรไฟล์" ที่นี่คุณเปิดหรือปิดบางแพตช์ได้โดยไม่ต้องแพตช์ใหม่ และดูเครดิตกับสัญญาอนุญาต |  |
 | [[General] Block analytics](#general-block-analytics) | หยุด LINE ไม่ให้ส่งเหตุการณ์การใช้งาน เช่น หน้าจอที่คุณเปิดและปุ่มที่คุณแตะ ไปยังบริการวิเคราะห์ รายงานข้อขัดข้องไม่เปลี่ยนแปลง |  |

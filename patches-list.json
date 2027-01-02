@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "5.1.0",
+  "version": "5.1.1-dev.1",
   "patches": [
     {
       "name": "Bypass signature check",
@@ -1200,8 +1200,8 @@
       "options": []
     },
     {
-      "name": "[Fix] Restore Google login via MicroG-RE",
-      "description": "Makes \"Continue with Google\" work on a re-signed build, through MicroG-RE. Root Mount does not need it.",
+      "name": "[Fix] Restore Google login via Morphe MicroG",
+      "description": "Makes \"Continue with Google\" work on a re-signed build, through Morphe MicroG. Root Mount does not need it.",
       "default": true,
       "dependencies": [
         "ResourcePatch",
@@ -1313,8 +1313,8 @@
       "options": []
     },
     {
-      "name": "[Fix] Restore chat backup sign-in via MicroG-RE",
-      "description": "Makes Google Drive chat backup and restore work on a re-signed build, through MicroG-RE. Root Mount does not need it.",
+      "name": "[Fix] Restore chat backup sign-in via Morphe MicroG",
+      "description": "Makes Google Drive chat backup and restore work on a re-signed build, through Morphe MicroG. Root Mount does not need it.",
       "default": true,
       "dependencies": [
         "ResourcePatch",
@@ -1371,8 +1371,8 @@
       "options": []
     },
     {
-      "name": "[Fix] Restore location maps via MicroG-RE",
-      "description": "Shows maps again on a re-signed build, with OpenFreeMap tiles. It needs MicroG-RE 7.0.0 or later. Root Mount does not need it.",
+      "name": "[Fix] Restore location maps via Morphe MicroG",
+      "description": "Shows maps again on a re-signed build, with OpenFreeMap tiles. It needs Morphe MicroG 7.0.0 or later. Root Mount does not need it.",
       "default": true,
       "dependencies": [
         "ResourcePatch",

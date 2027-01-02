@@ -21,7 +21,7 @@ Morphe Manager untuk membuat APK yang dimodifikasi.
 Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam bahasa Inggris.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.0](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;Total 47 patch
+> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;Total 47 patch
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 patch</summary>
 <br>
@@ -70,10 +70,10 @@ Deskripsi patch dibuat dan diterjemahkan secara otomatis. Nama patch tetap dalam
 | [[Chat] Keep unsent messages](#chat-keep-unsent-messages) | Menyimpan pesan yang dibatalkan orang lain di obrolan 1:1 dan grup, dengan label merah "Dibatalkan" di samping waktu. OpenChat tidak tercakup. |  |
 | [[Chat] Show recent messages in notifications](#chat-show-recent-messages-in-notifications) | Pemberitahuan obrolan menampilkan 8 pesan terakhir, dan di grup juga pengirim setiap pesan, di bawah gambar grup. LINE hanya menampilkan pesan terbaru. Stiker ditampilkan sebagai gambar. Tombol pada pemberitahuan tetap ada. Panggilan dan pemberitahuan lain tidak berubah. |  |
 | [[Chat] Show who read messages](#chat-show-who-read-messages) | Menambahkan "Dibaca oleh" ke menu tekan lama pada pesan di grup. Menu itu mencantumkan anggota yang membaca pesan. |  |
-| [[Fix] Restore Google login via MicroG-RE](#fix-restore-google-login-via-microg-re) | Membuat "Lanjutkan dengan Google" berfungsi di build yang ditandatangani ulang, melalui MicroG-RE. Root Mount tidak memerlukannya. |  |
+| [[Fix] Restore Google login via Morphe MicroG](#fix-restore-google-login-via-morphe-microg) | Membuat "Lanjutkan dengan Google" berfungsi di build yang ditandatangani ulang, melalui Morphe MicroG. Root Mount tidak memerlukannya. |  |
 | [[Fix] Restore biometric login](#fix-restore-biometric-login) | Login biometrik dapat ditautkan lagi di build yang ditandatangani ulang. Instalasi Root Mount tidak memerlukan patch ini. |  |
-| [[Fix] Restore chat backup sign-in via MicroG-RE](#fix-restore-chat-backup-sign-in-via-microg-re) | Membuat pencadangan dan pemulihan obrolan Google Drive berfungsi di build yang ditandatangani ulang, melalui MicroG-RE. Root Mount tidak memerlukannya. |  |
-| [[Fix] Restore location maps via MicroG-RE](#fix-restore-location-maps-via-microg-re) | Menampilkan peta lagi di build yang ditandatangani ulang, dengan ubin OpenFreeMap. Memerlukan MicroG-RE 7.0.0 atau lebih baru. Root Mount tidak memerlukannya. |  |
+| [[Fix] Restore chat backup sign-in via Morphe MicroG](#fix-restore-chat-backup-sign-in-via-morphe-microg) | Membuat pencadangan dan pemulihan obrolan Google Drive berfungsi di build yang ditandatangani ulang, melalui Morphe MicroG. Root Mount tidak memerlukannya. |  |
+| [[Fix] Restore location maps via Morphe MicroG](#fix-restore-location-maps-via-morphe-microg) | Menampilkan peta lagi di build yang ditandatangani ulang, dengan ubin OpenFreeMap. Memerlukan Morphe MicroG 7.0.0 atau lebih baru. Root Mount tidak memerlukannya. |  |
 | [[Fix] Restore push notifications](#fix-restore-push-notifications) | Saat LINE ditutup sepenuhnya, notifikasi push berfungsi lagi di build yang ditandatangani ulang. LINE juga mendapat Firebase Remote Config lagi. Instalasi Root Mount tidak memerlukan patch ini. |  |
 | [[General] Andrew's Patch Setting](#general-andrew-s-patch-setting) | Menambahkan "Andrew's Patch Setting" ke Pengaturan LINE, di bawah "Profil". Di sana Anda dapat menyalakan atau mematikan beberapa patch tanpa patch ulang, serta melihat kredit dan lisensi. |  |
 | [[General] Block analytics](#general-block-analytics) | Menghentikan LINE mengirim peristiwa penggunaan ke layanan analitik, seperti layar yang Anda buka dan tombol yang Anda ketuk. Laporan crash tidak berubah. |  |
