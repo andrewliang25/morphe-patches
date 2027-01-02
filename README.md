@@ -18,7 +18,7 @@ These are [Morphe](https://github.com/MorpheApp) patches for [LINE](https://line
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v5.1.1-dev.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
+> **[v5.1.1](https://github.com/andrewliang25/morphe-patches/releases/tag/v5.1.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
 <details open>
 <summary>📦 ProCCD&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
 <br>
