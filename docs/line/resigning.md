@@ -326,7 +326,10 @@ Device test (LINE 26.20.0, Xiaomi, Android 17, 2027-01-02):
 - With only 8.0.2, the first two backups failed and the next two worked with the same cached token.
   LINE did not call `clearToken`, so Google did not reject the token with a 401. The cause is not
   known.
-- Not tested: no Morphe MicroG installed, and a completed Google sign-in.
+- The maintainer linked and unlinked a Google account with 8.0.2, so a completed Google sign-in works.
+- With no Morphe MicroG, LINE uses Play Services and does not crash. The backup shows "An unknown
+  error occurred" and the message "Morphe MicroG is not installed.". The account picker and the
+  Google sign-in screen come from Play Services, and the map is an empty grid.
 
 ### Only the official Morphe MicroG
 
