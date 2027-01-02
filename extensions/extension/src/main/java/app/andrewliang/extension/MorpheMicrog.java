@@ -11,25 +11,25 @@ import android.util.Log;
 import java.security.MessageDigest;
 
 /**
- * Decides whether LINE can hand work to MicroG-RE.
+ * Decides whether LINE can hand work to Morphe MicroG.
  *
- * <p>Any app can use a MicroG-RE package name. The patches give that app Google tokens and, for
+ * <p>Any app can use a Morphe MicroG package name. The patches give that app Google tokens and, for
  * maps, run its code inside LINE's process. So they use it only when it is signed with the key of
- * the official MicroG-RE releases. Get the value again with
- * {@code apksigner verify --print-certs} on a release APK from github.com/MorpheApp/MicroG-RE.
+ * the official Morphe MicroG releases. Get the value again with
+ * {@code apksigner verify --print-certs} on a release APK from github.com/MorpheApp/morphe-microg.
  *
- * <p>When MicroG-RE is missing or not trusted, every backup sign-in value goes back to LINE's
+ * <p>When Morphe MicroG is missing or not trusted, every backup sign-in value goes back to LINE's
  * stock value, so LINE runs as if the patch were off. Do not mix the two sets: Play Services
- * throws a SecurityException for a MicroG-RE account, and LINE does not catch it.
+ * throws a SecurityException for a Morphe MicroG account, and LINE does not catch it.
  */
-public final class MicrogRe {
+public final class MorpheMicrog {
 
-    private MicrogRe() {}
+    private MorpheMicrog() {}
 
-    private static final String TAG = "AndrewMicrogRe";
+    private static final String TAG = "AndrewMicrog";
 
     /**
-     * The base names of MicroG-RE, in the order to try them: 8.0.0 and later, then 7.x. The base
+     * The base names of Morphe MicroG, in the order to try them: 8.0.0 and later, then 7.x. The base
      * name is also the account type, and the package and the actions start with it.
      */
     private static final String[] BASE_NAMES = {"app.morphe", "app.revanced"};
@@ -37,19 +37,19 @@ public final class MicrogRe {
 
     /**
      * The base name in use. It stays the same until LINE closes, because LINE reads some values
-     * only once, and values of two MicroG-RE versions must not mix.
+     * only once, and values of two Morphe MicroG versions must not mix.
      */
     private static String baseName;
 
     private static final String GMS_PACKAGE = "com.google.android.gms";
 
-    /** SHA-256 of the official MicroG-RE signing certificate (same from 6.1.4 to 8.0.1). */
+    /** SHA-256 of the official Morphe MicroG signing certificate (same from 6.1.4 to 8.0.1). */
     private static final String CERT_SHA256 =
             "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7";
 
-    static final String NOT_INSTALLED = "MicroG-RE is not installed.";
+    static final String NOT_INSTALLED = "Morphe MicroG is not installed.";
     static final String NOT_TRUSTED =
-            "MicroG-RE is not trusted. Install the official release from GitHub.";
+            "Morphe MicroG is not trusted. Install the official release from GitHub.";
 
     /** One tap reaches several sites, so show the same message at most once in this time. */
     private static final long MESSAGE_GAP_MILLIS = 5_000L;
@@ -57,9 +57,9 @@ public final class MicrogRe {
     private static long lastMessageAt;
 
     /**
-     * True when the official MicroG-RE is installed. False when the package is missing, is signed
+     * True when the official Morphe MicroG is installed. False when the package is missing, is signed
      * with another key, or on any error. The first two cases log and show their own message.
-     * With the "Check MicroG-RE certificate" switch off, any app with a package name of MicroG-RE
+     * With the "Check Morphe MicroG certificate" switch off, any app with a package name of Morphe MicroG
      * is trusted.
      */
     public static synchronized boolean isTrusted() {
@@ -82,11 +82,11 @@ public final class MicrogRe {
                     return true;
                 }
             }
-            if (!installed) Log.i(TAG, "MicroG-RE is not installed.");
+            if (!installed) Log.i(TAG, "Morphe MicroG is not installed.");
             tell(context, installed ? NOT_TRUSTED : NOT_INSTALLED);
             return false;
         } catch (Throwable t) {
-            Log.w(TAG, "Could not check MicroG-RE.", t);
+            Log.w(TAG, "Could not check Morphe MicroG.", t);
             return false;
         }
     }
@@ -103,7 +103,7 @@ public final class MicrogRe {
             return true;
         }
         Log.w(TAG, name + " is installed, but its certificate is not the one of the official"
-                + " MicroG-RE release. Install MicroG-RE from github.com/MorpheApp/MicroG-RE.");
+                + " Morphe MicroG release. Install Morphe MicroG from github.com/MorpheApp/morphe-microg.");
         return false;
     }
 
@@ -112,9 +112,9 @@ public final class MicrogRe {
      * key counts, as with {@code hasSigningCertificate}.
      *
      * <p>Only a fallback for an app clone (Samsung Dual Messenger). There {@code hasSigningCertificate}
-     * returns false, because MicroG-RE is not installed for the clone's user, but the clone still
-     * finds MicroG-RE through {@code getPackageInfo}. Do not check this first: on a phone with
-     * signature spoofing, {@code getPackageInfo} gives the fake Google certificate of MicroG-RE.
+     * returns false, because Morphe MicroG is not installed for the clone's user, but the clone still
+     * finds Morphe MicroG through {@code getPackageInfo}. Do not check this first: on a phone with
+     * signature spoofing, {@code getPackageInfo} gives the fake Google certificate of Morphe MicroG.
      */
     private static boolean hasOfficialCert(String name, SigningInfo signingInfo, byte[] official)
             throws Exception {
@@ -132,7 +132,7 @@ public final class MicrogRe {
         return false;
     }
 
-    /** The package of the MicroG-RE in use. Call it only after {@link #isTrusted} returned true. */
+    /** The package of the Morphe MicroG in use. Call it only after {@link #isTrusted} returned true. */
     static synchronized String packageName() {
         return baseName + PACKAGE_SUFFIX;
     }
@@ -158,7 +158,7 @@ public final class MicrogRe {
     }
 
     private static void tell(Context context, String english) {
-        synchronized (MicrogRe.class) {
+        synchronized (MorpheMicrog.class) {
             long now = SystemClock.elapsedRealtime();
             if (english.equals(lastMessage) && now - lastMessageAt < MESSAGE_GAP_MILLIS) return;
             lastMessage = english;

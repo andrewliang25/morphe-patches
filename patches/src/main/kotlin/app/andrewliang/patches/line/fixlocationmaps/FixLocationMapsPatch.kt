@@ -1,7 +1,7 @@
 package app.andrewliang.patches.line.fixlocationmaps
 
-import app.andrewliang.patches.line.gmscoreauth.microgReCertSwitchPatch
-import app.andrewliang.patches.line.gmscoreauth.microgReVisibilityPatch
+import app.andrewliang.patches.line.gmscoreauth.morpheMicrogCertSwitchPatch
+import app.andrewliang.patches.line.gmscoreauth.morpheMicrogVisibilityPatch
 import app.andrewliang.patches.shared.Constants.COMPATIBILITY_LINE
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
@@ -12,14 +12,14 @@ private const val EXTENSION_CLASS = "Lapp/andrewliang/extension/LocationMaps;"
 
 @Suppress("unused")
 val fixLocationMapsPatch = bytecodePatch(
-    name = "[Fix] Restore location maps via MicroG-RE",
+    name = "[Fix] Restore location maps via Morphe MicroG",
     description = "Shows maps again on a re-signed build, with OpenFreeMap tiles. It needs " +
-        "MicroG-RE 7.0.0 or later. Root Mount does not need it.",
+        "Morphe MicroG 7.0.0 or later. Root Mount does not need it.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LINE)
 
-    dependsOn(microgReVisibilityPatch, microgReCertSwitchPatch)
+    dependsOn(morpheMicrogVisibilityPatch, morpheMicrogCertSwitchPatch)
 
     extendWith("extensions/extension.mpe")
 
@@ -32,13 +32,13 @@ val fixLocationMapsPatch = bytecodePatch(
     // callers are in `fo/p`, so this one injection covers every map surface in the app.
     //
     // Only this method moves. `DynamiteModule` holds its own "com.google.android.gms" literal, and
-    // rewriting that would send ads, vision, ML Kit and TFLite to MicroG-RE as well — the same trap
-    // "[Fix] Restore chat backup sign-in via MicroG-RE" avoids by overriding one client instead of the shared
-    // base class.
+    // rewriting that would send ads, vision, ML Kit and TFLite to Morphe MicroG as well — the same trap
+    // "[Fix] Restore chat backup sign-in via Morphe MicroG" avoids by overriding one client
+    // instead of the shared base class.
     execute {
         val method = MapsModuleContextFingerprint.method
 
-        // The extension returns null when MicroG-RE is missing, or too old to carry a renderer,
+        // The extension returns null when Morphe MicroG is missing, or too old to carry a renderer,
         // and the branch then falls into the original body, which keeps talking to Play Services.
         // So the patch changes nothing on a device that cannot serve the map.
         //

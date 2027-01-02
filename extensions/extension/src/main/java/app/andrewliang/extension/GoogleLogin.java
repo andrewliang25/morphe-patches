@@ -10,24 +10,24 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Helper for the "[Fix] Restore Google login via MicroG-RE" patch.
+ * Helper for the "[Fix] Restore Google login via Morphe MicroG" patch.
  *
  * <p>"Continue with Google" asks androidx.credentials for a Google ID token. On Android 14 and
  * later, androidx.credentials hands the request to the system Credential Manager, and Play
  * Services checks LINE's real signing certificate there, in its own process. A re-signed build
  * fails that check. The patch sends only this request down the path that LINE's own copy of the
  * Play Services provider runs in LINE's process: its Identity Sign-In client. That client then
- * binds to MicroG-RE, which reports LINE's original certificate.
+ * binds to Morphe MicroG, which reports LINE's original certificate.
  *
  * <p>Every method returns LINE's original value when the request is not a Google ID token request,
- * when the official MicroG-RE is not installed, or on any error.
+ * when the official Morphe MicroG is not installed, or on any error.
  */
 public final class GoogleLogin {
 
     private GoogleLogin() {}
 
     private static final String GMS_PACKAGE = "com.google.android.gms";
-    /** MicroG-RE serves the same service, with its own package at the start of the action. */
+    /** Morphe MicroG serves the same service, with its own package at the start of the action. */
     private static final String SIGN_IN_ACTION_SUFFIX =
             ".auth.api.identity.service.signin.START";
     /** The type of the "Sign in with Google" credential option. */
@@ -48,7 +48,7 @@ public final class GoogleLogin {
      */
     public static boolean usePlayServicesProvider(Object request) {
         try {
-            return isGoogleIdTokenRequest(request) && MicrogRe.isTrusted();
+            return isGoogleIdTokenRequest(request) && MorpheMicrog.isTrusted();
         } catch (Throwable ignored) {
             return false;
         }
@@ -57,11 +57,11 @@ public final class GoogleLogin {
     /**
      * Called with the Play Services provider's "use the newer Identity Credentials API" check. For a
      * Google ID token request, returns false, so the provider uses the Sign-In client, and lets the
-     * next Sign-In client connect to MicroG-RE.
+     * next Sign-In client connect to Morphe MicroG.
      */
     public static boolean useIdentityCredentialsApi(boolean original, Object request) {
         try {
-            if (!isGoogleIdTokenRequest(request) || !MicrogRe.isTrusted()) return original;
+            if (!isGoogleIdTokenRequest(request) || !MorpheMicrog.isTrusted()) return original;
             synchronized (GoogleLogin.class) {
                 armedUntil = SystemClock.elapsedRealtime() + ARM_MILLIS;
             }
@@ -86,12 +86,12 @@ public final class GoogleLogin {
         } catch (Throwable ignored) {
             return GMS_PACKAGE;
         }
-        return routed ? MicrogRe.packageName() : GMS_PACKAGE;
+        return routed ? MorpheMicrog.packageName() : GMS_PACKAGE;
     }
 
     /** The service action the Sign-In client binds to. */
     public static String signInAction(Object client) {
-        return (isRouted(client) ? MicrogRe.packageName() : GMS_PACKAGE) + SIGN_IN_ACTION_SUFFIX;
+        return (isRouted(client) ? MorpheMicrog.packageName() : GMS_PACKAGE) + SIGN_IN_ACTION_SUFFIX;
     }
 
     /**

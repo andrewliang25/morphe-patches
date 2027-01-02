@@ -32,7 +32,7 @@ internal object CredentialProviderChoiceFingerprint : Fingerprint(
 /**
  * The Play Services provider's `onGetCredential` for a get request. It asks whether Play Services
  * is at least [PRE_U_MIN_GMS_APK_VERSION]. If so, it uses the Identity Credentials API, which Play
- * Services answers. If not, it uses the Identity Sign-In client, which the patch moves to MicroG-RE.
+ * Services answers. If not, it uses the Identity Sign-In client, which the patch moves to Morphe MicroG.
  */
 internal object PlayServicesGetCredentialFingerprint : Fingerprint(
     definingClass = PLAY_SERVICES_PROVIDER,
